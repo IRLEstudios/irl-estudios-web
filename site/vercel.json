@@ -39,6 +39,11 @@
       "source": "/turian-boy",
       "destination": "/turian-boy.html",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html",
+      "permanent": true
     }
   ],
   "headers": [
