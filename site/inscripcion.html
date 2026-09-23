@@ -241,6 +241,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="field">
+            <label for="telefono" data-key="label_telefono">Teléfono *</label>
+            <span class="hint" data-key="hint_telefono">Por si no podemos contactarte por email</span>
+            <input type="tel" id="telefono" name="telefono" required>
+          </div>
+
+          <div class="field">
             <label for="dni" data-key="label_dni">DNI/NIE *</label>
             <span class="hint" data-key="hint_dni">Lo necesitamos para emitir la factura del curso</span>
             <input type="text" id="dni" name="dni" required>
@@ -368,6 +374,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       curso: cursoChecked.value,
       horario: Array.prototype.map.call(horarioChecked, function (el) { return el.value; }).join(', '),
       nombre: form.nombre.value,
+      telefono: form.telefono.value,
       dni: form.dni.value,
       autonomo: autonomoChecked.value,
       direccion_fiscal: direccionFiscalInput.value,

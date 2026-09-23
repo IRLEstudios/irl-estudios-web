@@ -27,6 +27,7 @@ async function sendLeadNotification(lead) {
     ['Curso', lead.curso],
   ];
   if (esCompleto) {
+    rows.push(['Teléfono', lead.telefono]);
     rows.push(['DNI/NIE', lead.dni]);
     rows.push(['Horario', lead.horario]);
     rows.push(['Autónomo', lead.autonomo]);

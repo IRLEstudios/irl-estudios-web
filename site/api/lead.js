@@ -2,7 +2,7 @@ const { put } = require('@vercel/blob');
 const crypto = require('crypto');
 const { sendLeadNotification } = require('./_notify');
 
-const REQUIRED_FIELDS = ['email', 'curso', 'horario', 'nombre', 'dni', 'autonomo'];
+const REQUIRED_FIELDS = ['email', 'curso', 'horario', 'nombre', 'telefono', 'dni', 'autonomo'];
 const META_PIXEL_ID = '1683598329599658';
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'IRL Estudios <inscripciones@irlestudios.com>';
 const RESEND_REPLY_TO = process.env.RESEND_REPLY_TO || 'irlestudiosmadrid@gmail.com';
@@ -187,6 +187,7 @@ module.exports = async (req, res) => {
     curso: String(body.curso).trim(),
     horario: String(body.horario).trim(),
     nombre: String(body.nombre).trim(),
+    telefono: String(body.telefono).trim(),
     dni: String(body.dni).trim(),
     autonomo: String(body.autonomo).trim(),
     direccion_fiscal: esAutonomo ? String(body.direccion_fiscal).trim() : '',
