@@ -11,7 +11,7 @@ const CURSO_IMAN_BLOG = 'Imán PDF - Detectar Tonalidad';
 const COURSE_INFO = {
   'Producción Musical Iniciación': { duracion: '8 sesiones a lo largo de 2 meses', esProduccion: true },
   'Producción Musical Avanzada': { duracion: '8 sesiones a lo largo de 2 meses', esProduccion: true },
-  'Diseño Sonoro para audiovisual': { duracion: '8 sesiones a lo largo de 2 meses', esProduccion: false },
+  'Diseño Sonoro para audiovisual': { duracion: '4 sesiones a lo largo de 1 mes', esProduccion: false },
   'Directo en Ableton': { duracion: '4 sesiones a lo largo de 1 mes', esProduccion: false },
 };
 
