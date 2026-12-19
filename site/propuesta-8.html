@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 8 · Sonido — IRL Estudios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--gap:22px;--ease:cubic-bezier(.22,1,.36,1);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{background:#0b0b0b;color:#fff;font:500 13px/1.3 "Inter Tight",system-ui,sans-serif;overflow:hidden;}
+  a,button{color:inherit;text-decoration:none;font:inherit;}
+  button{background:none;border:0;cursor:pointer;}
+
+  /* Entrada: con o sin sonido */
+  .intro{position:fixed;inset:0;z-index:20;background:#0b0b0b;display:grid;place-items:center;text-align:center;transition:opacity .9s ease,visibility .9s;}
+  .intro .mid{display:grid;justify-items:center;gap:22px;}
+  .intro h1{font-weight:600;font-size:15px;letter-spacing:-.01em;}
+  .intro p{color:#8d8d8d;margin-top:4px;}
+  .pulse{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#d9d9d9 18%,#6b6b6b 60%,#1a1a1a 100%);animation:breathe 2.6s ease-in-out infinite;}
+  @keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 40px rgba(255,255,255,.18);}}
+  .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border-radius:40px;padding:11px 18px;font-weight:500;}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#000;}
+  .pill:hover{background:#e6e6e6;}
+  .mute{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:#8d8d8d;font-size:12px;}
+  .mute:hover{color:#fff;}
+  body.in .intro{opacity:0;visibility:hidden;}
+
+  /* Dos fotos a sangre, corte vertical */
+  .split{position:fixed;inset:0;display:flex;}
+  .half{position:relative;flex:1;overflow:hidden;display:block;}
+  .half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 22s ease-in-out infinite alternate;}
+  .half:nth-child(2) img{animation-delay:-11s;}
+  @keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%);}}
+  .half .zoom{position:absolute;inset:0;transition:transform 1.8s var(--ease);}
+  .half:hover .zoom{transform:scale(1.10);}
+  .half::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%),rgba(0,0,0,.12);transition:background-color .6s ease;pointer-events:none;}
+  .split:hover .half:not(:hover)::after{background-color:rgba(0,0,0,.5);}
+  .half + .half{border-left:1px solid rgba(255,255,255,.14);}
+
+  .title{position:absolute;z-index:2;left:var(--gap);bottom:calc(var(--gap) + 4px);right:var(--gap);}
+  .title b{display:block;font-weight:500;font-size:clamp(44px,5vw,84px);line-height:.95;letter-spacing:-.035em;}
+  .title span{display:flex;justify-content:space-between;margin-top:14px;color:rgba(255,255,255,.75);max-width:420px;}
+  .title em{font-style:normal;opacity:0;transform:translateX(-6px);transition:opacity .4s ease,transform .4s ease;}
+  .half:hover .title em{opacity:1;transform:none;}
+
+  /* Barra superior */
+  .brand{position:fixed;z-index:6;top:var(--gap);left:var(--gap);font-weight:600;font-size:15px;letter-spacing:-.01em;}
+  .nav{position:fixed;z-index:6;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:rgba(245,245,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#000;border-radius:8px;padding:4px;font-size:12px;}
+  .nav a{padding:6px 10px;border-radius:5px;}
+  .nav a:hover{background:#fff;}
+  .meta{position:fixed;z-index:6;top:var(--gap);right:var(--gap);display:flex;gap:18px;align-items:center;font-size:12px;}
+  .meta .clock{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75);}
+  .snd{display:inline-flex;align-items:center;gap:7px;}
+  .bars{display:inline-flex;gap:2px;align-items:flex-end;height:10px;}
+  .bars i{width:2px;height:3px;background:#fff;}
+  body.sound .bars i{animation:eq .9s ease-in-out infinite;}
+  body.sound .bars i:nth-child(2){animation-delay:-.3s;} body.sound .bars i:nth-child(3){animation-delay:-.6s;}
+  @keyframes eq{50%{height:10px;}}
+
+  .switch{position:fixed;z-index:9;left:50%;top:64px;transform:translateX(-50%);font:11px/1 ui-monospace,monospace;background:#fff;color:#000;padding:6px 10px;border-radius:20px;opacity:.85;}
+  .switch a{padding:0 4px;} .switch a.on{text-decoration:underline;}
+
+  @media (max-width:900px){
+    .split{flex-direction:column;}
+    .half + .half{border-left:0;border-top:1px solid rgba(255,255,255,.14);}
+    .nav{display:none;}
+    .title span{display:block;} .title em{opacity:1;transform:none;margin-left:10px;}
+    .title{bottom:16px;}
+  }
+</style>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <div class="mid">
+      <div class="pulse"></div>
+      <div><h1>IRL Estudios</h1><p>Escuela de sonido y estudio de grabación · Madrid</p></div>
+      <button class="pill" id="withSound">Entrar con sonido <i></i></button>
+    </div>
+    <button class="mute" id="noSound">Entrar sin sonido</button>
+  </div>
+
+  <a class="brand" href="index.html">IRL Estudios</a>
+  <nav class="nav">
+    <a href="escuela-de-sonido.html">Cursos</a>
+    <a href="estudio-a.html">Estudio</a>
+    <a href="publicidad-audiovisual.html">Trabajos</a>
+    <a href="turian-boy.html">Equipo</a>
+    <a href="blog.html">Blog</a>
+    <a href="inscripcion.html">Inscripciones</a>
+  </nav>
+  <div class="meta"><span>Madrid <span class="clock" id="clock">--:--</span></span><button class="snd" id="toggle"><span class="bars"><i></i><i></i><i></i></span><span id="sndLabel">Sonido off</span></button></div>
+
+  <main class="split">
+    <a class="half" href="escuela-de-sonido.html" data-note="c">
+      <div class="zoom"><img src="assets/home-cursos.jpg" alt=""></div>
+      <div class="title"><b>Cursos</b><span>Escuela de sonido · 4 cursos<em>Entrar →</em></span></div>
+    </a>
+    <a class="half" href="estudio-a.html" data-note="e">
+      <div class="zoom"><img src="assets/produccion-iniciacion.jpg" alt=""></div>
+      <div class="title"><b>Estudio</b><span>Estudio A · Madrid<em>Entrar →</em></span></div>
+    </a>
+  </main>
+
+  <div class="switch">Propuesta <a href="propuesta-1.html">1</a><a href="propuesta-2.html">2</a><a href="propuesta-3.html">3</a><a href="propuesta-4.html">4</a><a href="index.html">5</a><a href="propuesta-6.html">6</a><a href="propuesta-7.html">7</a><a class="on" href="propuesta-8.html">8</a></div>
+
+<script>
+  function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date());}
+  tick(); setInterval(tick,15000);
+
+  // Sonido: un acorde suave al pasar por cada foto (Web Audio, sin archivos)
+  var ctx=null, on=false;
+  var chords={c:[220,261.63,329.63,392],e:[174.61,220,261.63,329.63]};
+  function play(which){
+    if(!on||!ctx) return;
+    var t=ctx.currentTime, out=ctx.createGain(), lp=ctx.createBiquadFilter();
+    lp.type='lowpass'; lp.frequency.setValueAtTime(500,t); lp.frequency.exponentialRampToValueAtTime(1800,t+.6);
+    out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.08,t+.25); out.gain.exponentialRampToValueAtTime(.0001,t+2.6);
+    lp.connect(out); out.connect(ctx.destination);
+    chords[which].forEach(function(f,i){
+      var o=ctx.createOscillator(); o.type=i%2?'triangle':'sine'; o.frequency.value=f; o.detune.value=(i-1.5)*4;
+      o.connect(lp); o.start(t+i*.04); o.stop(t+2.8);
+    });
+  }
+  function setSound(v){
+    on=v;
+    if(on&&!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
+    if(on&&ctx.state==='suspended') ctx.resume();
+    document.body.classList.toggle('sound',on);
+    document.getElementById('sndLabel').textContent=on?'Sonido on':'Sonido off';
+  }
+  function enter(withSound){setSound(withSound); document.body.classList.add('in');}
+  document.getElementById('withSound').onclick=function(){enter(true);};
+  document.getElementById('noSound').onclick=function(){enter(false);};
+  document.getElementById('toggle').onclick=function(){setSound(!on);};
+  document.querySelectorAll('.half').forEach(function(h){h.addEventListener('mouseenter',function(){play(h.dataset.note);});});
+
+  // En la miniatura de propuestas.html se salta la entrada
+  if(/miniatura/.test(location.search)) document.body.classList.add('in');
+</script>
+</body>
+</html>
