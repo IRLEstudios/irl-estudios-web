@@ -133,14 +133,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* Arranca rápido y frena al final (ease-out) */
     transition:transform 1.8s cubic-bezier(.22,1,.36,1), opacity .35s;
   }
-  /* Degradado inferior para que el texto blanco se lea sobre cualquier foto */
+  /* Degradado superior suave para que el texto blanco se lea sobre cualquier foto */
   .split-item::before{
     content:'';
     position:absolute;
-    inset:auto 0 0 0;
-    height:55%;
+    inset:0 0 auto 0;
+    height:35%;
     z-index:1;
-    background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+    background:linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,0));
     pointer-events:none;
   }
   /* Capa que oscurece la foto (hover y menú abierto) */
@@ -160,25 +160,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   body.menu-open .split-item::after{opacity:.65; transition-duration:.6s;}
   body.menu-open .split-item img{transform:scale(1);}
 
-  /* Texto de cada mitad: abajo a la izquierda, a la misma altura en las dos */
-  .split-text{
+  /* Palabra de cada mitad: arriba a la izquierda, a la misma altura en las dos */
+  .split-label{
     position:absolute;
     z-index:2;
     left:3vw;
-    right:3vw;
-    bottom:4.5vh;
+    top:5vh;
     color:#fff;
     text-shadow:0 1px 16px rgba(0,0,0,.35);
-    /* Línea fina encima, como los separadores del menú */
-    border-top:1px solid rgba(255,255,255,.55);
-    padding-top:14px;
-    display:grid;
-    grid-template-columns:1fr auto;
-    column-gap:16px;
-    align-items:baseline;
-    transition:opacity .6s ease;
-  }
-  .split-label{
     font-family:'Archivo', sans-serif;
     font-weight:700;
     font-stretch:75%;
@@ -186,34 +175,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     letter-spacing:-0.02em;
     line-height:1;
     text-transform:uppercase;
+    transition:opacity .6s ease;
   }
-  /* Flecha que avanza un poco al pasar el ratón */
-  .split-label::after{
-    content:'→';
-    display:inline-block;
-    margin-left:.3em;
-    font-weight:400;
-    transition:transform 1.2s cubic-bezier(.22,1,.36,1);
-  }
-  .split-item:hover .split-label::after,
-  .split-item:focus-visible .split-label::after{transform:translateX(.25em);}
-  .split-num{
-    font-family:'JetBrains Mono', ui-monospace, monospace;
-    font-weight:200;
-    font-size:13px;
-    opacity:.8;
-  }
-  .split-sub{
-    grid-column:1 / -1;
-    margin-top:8px;
-    font-family:'JetBrains Mono', ui-monospace, monospace;
-    font-weight:400;
-    font-size:clamp(11px, .85vw, 14px);
-    letter-spacing:.04em;
-    text-transform:uppercase;
-    opacity:.85;
-  }
-  body.menu-open .split-text{opacity:.3;}
+  body.menu-open .split-label{opacity:.3;}
 
   /* ---------- BARRA SUPERIOR ---------- */
   .topbar{
@@ -373,13 +337,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 720px){
     .split{flex-direction:column;}
     .split-item{flex-basis:50%;}
-    .split-text{left:16px; right:16px; bottom:20px;}
+    .split-label{left:16px; top:16px;}
     .split-label{font-size:32px;}
     .location{display:none;}
   }
 
   @media (prefers-reduced-motion: reduce){
-    .split-item img, .split-item img.irl-img-loaded, .split-item::after, .split-text, .split-label::after, .menu-panel, .menu-btn span{transition:none;}
+    .split-item img, .split-item img.irl-img-loaded, .split-item::after, .split-label, .menu-panel, .menu-btn span{transition:none;}
   }
 
   /* focus visibility */
@@ -398,19 +362,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="split">
   <a class="split-item split-cursos" data-key-href="split_cursos_href" href="escuela-de-sonido.html">
     <img data-key-src="split_cursos_image" src="assets/home-cursos.jpg" alt="Portátil con Ableton Live sobre un piano abierto en una clase de producción musical de IRL Estudios">
-    <span class="split-text">
-      <span class="split-label" data-key="split_cursos_label">Cursos</span>
-      <span class="split-num" aria-hidden="true">01</span>
-      <span class="split-sub" data-key="split_cursos_sub">Producción musical · Diseño sonoro · Directo en Ableton</span>
-    </span>
+    <span class="split-label" data-key="split_cursos_label">Cursos</span>
   </a>
   <a class="split-item split-estudio" data-key-href="split_estudio_href" href="estudio-a.html">
     <img data-key-src="split_estudio_image" src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
-    <span class="split-text">
-      <span class="split-label" data-key="split_estudio_label">Estudio</span>
-      <span class="split-num" aria-hidden="true">02</span>
-      <span class="split-sub" data-key="split_estudio_sub">Grabación · Analógico y digital · Piano y sintetizadores</span>
-    </span>
+    <span class="split-label" data-key="split_estudio_label">Estudio</span>
   </a>
 </main>
 
