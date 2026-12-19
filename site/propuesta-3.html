@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta 3 · Revista — IRL Estudios</title>
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#0c0c0c;--fg:#f2f2ee;--acid:#c9f45b;--gap:8px;--bar:38px;--tick:26px;}
+  html,body{height:100%;}
+  body{background:var(--bg);color:var(--fg);font-family:'Archivo',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+
+  /* Barra de revista: tres palabras, nada más */
+  .bar{height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  .bar nav{display:flex;gap:28px;}
+  .bar nav a:hover, .bar button:hover{color:var(--acid);}
+  .bar button{justify-self:end;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;}
+  .bar button i{display:block;width:16px;height:6px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .3s;}
+  body.open .bar button i{transform:scaleY(0);}
+
+  /* Cinta de texto que corre */
+  .ticker{height:var(--tick);background:var(--acid);color:#0c0c0c;overflow:hidden;display:flex;align-items:center;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;}
+  .ticker div{display:flex;animation:run 38s linear infinite;}
+  .ticker span{padding-right:14px;}
+  .ticker:hover div{animation-play-state:paused;}
+  @keyframes run{to{transform:translateX(-50%);}}
+
+  /* Dos fotos con hueco negro entre ellas */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:var(--gap);height:calc(100svh - var(--bar) - var(--tick));}
+  .card{position:relative;overflow:hidden;display:block;border-radius:2px;}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1), filter .8s;}
+  .card:hover img{transform:scale(1.06);}
+  .pair:hover .card:not(:hover) img{filter:brightness(.5) saturate(.6);}
+
+  /* Pegatina: el único bloque de color sobre la foto */
+  .sticker{position:absolute;z-index:2;bottom:18px;width:min(300px,62%);background:var(--acid);color:#0c0c0c;padding:14px 16px 16px;
+    transform:rotate(-1.5deg);transition:transform .7s cubic-bezier(.22,1,.36,1);}
+  .card-cursos .sticker{right:18px;}
+  .card-estudio .sticker{left:18px;transform:rotate(1.5deg);background:var(--fg);}
+  .card:hover .sticker{transform:rotate(0) translateY(-6px);}
+  .sticker h2{font-weight:900;font-stretch:62%;font-size:46px;line-height:.85;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:12px;}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;}
+  .pills span{border:1.2px solid #0c0c0c;border-radius:20px;padding:3px 9px 2px;font-size:11px;font-weight:600;}
+
+  /* Estrella dentada que gira */
+  .star{position:absolute;z-index:3;top:-34px;right:-10px;width:86px;height:86px;animation:spin 18s linear infinite;}
+  .card-estudio .star{display:none;}
+  .star text{font:800 9px 'Archivo',sans-serif;letter-spacing:.04em;}
+  .card:hover .star{animation-duration:4s;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* Menú: panel negro desde la derecha con lista grande condensada */
+  .menu{position:fixed;z-index:6;top:calc(var(--bar) + var(--tick));right:0;bottom:0;width:min(520px,100vw);background:var(--bg);padding:24px 16px;border-left:1px solid #2a2a2a;
+    transform:translateX(100%);transition:transform .6s cubic-bezier(.22,1,.36,1);overflow:auto;}
+  body.open .menu{transform:none;}
+  .menu h3{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acid);margin:18px 0 6px;}
+  .menu ul{list-style:none;}
+  .menu li a{display:block;font-weight:800;font-stretch:62%;font-size:40px;line-height:1;text-transform:uppercase;transition:color .2s, padding .3s;}
+  .menu li a:hover{color:var(--acid);padding-left:10px;}
+  .veil{position:fixed;inset:calc(var(--bar) + var(--tick)) 0 0 0;z-index:5;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .5s, visibility .5s;}
+  body.open .veil{opacity:1;visibility:visible;}
+
+  .switch{position:fixed;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);font:600 11px/1 'Archivo',sans-serif;background:var(--fg);color:#000;padding:6px 10px;border-radius:20px;}
+  .switch a{padding:0 4px;} .switch a.on{text-decoration:underline;}
+
+  @media (max-width:720px){
+    body{overflow:auto;}
+    .bar nav{display:none;} .bar{grid-template-columns:1fr 1fr;}
+    .pair{grid-template-columns:1fr;height:auto;}
+    .card{height:72svh;}
+    .sticker h2{font-size:38px;}
+  }
+  @media (prefers-reduced-motion: reduce){ .ticker div, .star{animation:none;} }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a href="index.html">IRL Estudios</a>
+    <nav><a href="escuela-de-sonido.html">Cursos</a><a href="estudio-a.html">Estudio</a><a href="inscripcion.html">Inscripción</a></nav>
+    <button id="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menú</span><i></i></button>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><div>
+    <span>Producción Musical Iniciación ✳ Producción Musical Avanzada ✳ Diseño Sonoro para audiovisual ✳ Directo en Ableton ✳ Estudio A ✳ Publicidad y audiovisual ✳ Podcast A-7 en Radio Relativa ✳ Madrid ✳</span>
+    <span>Producción Musical Iniciación ✳ Producción Musical Avanzada ✳ Diseño Sonoro para audiovisual ✳ Directo en Ableton ✳ Estudio A ✳ Publicidad y audiovisual ✳ Podcast A-7 en Radio Relativa ✳ Madrid ✳</span>
+  </div></div>
+
+  <main class="pair">
+    <a class="card card-cursos" href="escuela-de-sonido.html">
+      <img src="assets/home-cursos.jpg" alt="Portátil con Ableton sobre un piano abierto">
+      <div class="sticker">
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon fill="#0c0c0c" points="50,0 57,18 75,7 72,27 93,25 81,42 100,50 81,58 93,75 72,73 75,93 57,82 50,100 43,82 25,93 28,73 7,75 19,58 0,50 19,42 7,25 28,27 25,7 43,18"/>
+          <text x="50" y="54" text-anchor="middle" fill="#c9f45b">INSCRÍBETE</text>
+        </svg>
+        <h2>Cursos</h2>
+        <div class="pills"><span>Producción</span><span>Diseño sonoro</span><span>Directo</span><span>Ableton</span></div>
+      </div>
+    </a>
+    <a class="card card-estudio" href="estudio-a.html">
+      <img src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
+      <div class="sticker">
+        <h2>Estudio</h2>
+        <div class="pills"><span>Estudio A</span><span>Producción</span><span>Publicidad</span><span>Audiovisual</span></div>
+      </div>
+    </a>
+  </main>
+
+  <div class="veil" id="veil"></div>
+  <nav class="menu" id="menu" aria-label="Menú">
+    <h3>Escuela de Sonido</h3>
+    <ul>
+      <li><a href="produccion-musical-iniciacion.html">Producción Iniciación</a></li>
+      <li><a href="produccion-musical-avanzada.html">Producción Avanzada</a></li>
+      <li><a href="diseno-sonoro-audiovisual.html">Diseño Sonoro</a></li>
+      <li><a href="directo-en-ableton.html">Directo en Ableton</a></li>
+      <li><a href="opiniones.html">Opiniones</a></li>
+    </ul>
+    <h3>Estudio</h3>
+    <ul>
+      <li><a href="estudio-a.html">Estudio A</a></li>
+      <li><a href="publicidad-audiovisual.html">Publicidad</a></li>
+      <li><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></li>
+    </ul>
+    <h3>Más</h3>
+    <ul>
+      <li><a href="turian-boy.html">turian boy</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </nav>
+
+  <div class="switch">Propuesta <a href="propuesta-1.html">1</a><a href="propuesta-2.html">2</a><a class="on" href="propuesta-3.html">3</a></div>
+
+<script>
+  var btn=document.getElementById('menu-btn');
+  function setOpen(o){document.body.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.firstChild.textContent=o?'Cerrar':'Menú';}
+  btn.addEventListener('click',function(){setOpen(!document.body.classList.contains('open'));});
+  document.getElementById('veil').addEventListener('click',function(){setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+</script>
+</body>
+</html>
