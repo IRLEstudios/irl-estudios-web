@@ -1,6 +1,7 @@
 const { put } = require('@vercel/blob');
 const crypto = require('crypto');
 const { sendLeadNotification } = require('./_notify');
+const { IS_PREVIEW, blobPath } = require('./_env');
 
 const REQUIRED_FIELDS = ['email', 'curso', 'horario', 'nombre', 'telefono', 'dni', 'autonomo'];
 const META_PIXEL_ID = '1683598329599658';
@@ -20,6 +21,7 @@ function escapeHtml(value) {
 }
 
 async function sendConfirmationEmail(lead) {
+  if (IS_PREVIEW) return { skipped: 'preview' };
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { skipped: 'no RESEND_API_KEY configured' };
 
@@ -111,6 +113,7 @@ function getCookie(cookieHeader, name) {
 }
 
 async function sendMetaLeadEvent(req, lead, testEventCode) {
+  if (IS_PREVIEW) return { skipped: 'preview' };
   const token = process.env.META_CAPI_TOKEN;
   if (!token) return { skipped: 'no META_CAPI_TOKEN configured' };
 
@@ -197,7 +200,7 @@ module.exports = async (req, res) => {
   };
 
   const safeEmail = lead.email.replace(/[^a-zA-Z0-9]/g, '_');
-  const key = `leads/${Date.now()}-${safeEmail}.json`;
+  const key = blobPath(`leads/${Date.now()}-${safeEmail}.json`);
 
   try {
     await put(key, JSON.stringify(lead, null, 2), {

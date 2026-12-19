@@ -1,5 +1,6 @@
 const { put, list } = require('@vercel/blob');
 const { requireAuth } = require('./_auth');
+const { blobPath } = require('./_env');
 
 // Registro propio de elecciones de cookies (aceptar/rechazar), guardado
 // como un blob por elección bajo consent/. No sustituye a Google
@@ -24,7 +25,7 @@ module.exports = async (req, res) => {
       pagina: body.pagina ? String(body.pagina).slice(0, 80) : '',
       fecha: new Date().toISOString(),
     };
-    const key = `consent/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`;
+    const key = blobPath(`consent/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`);
 
     try {
       await put(key, JSON.stringify(record), {
@@ -44,7 +45,7 @@ module.exports = async (req, res) => {
     if (!requireAuth(req, res)) return;
 
     try {
-      const { blobs } = await list({ prefix: 'consent/' });
+      const { blobs } = await list({ prefix: blobPath('consent/') });
       const records = await Promise.all(
         blobs.map(async (b) => {
           const response = await fetch(b.url);

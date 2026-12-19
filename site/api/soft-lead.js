@@ -1,5 +1,6 @@
 const { put } = require('@vercel/blob');
 const { sendLeadNotification } = require('./_notify');
+const { IS_PREVIEW, blobPath } = require('./_env');
 
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'IRL Estudios <inscripciones@irlestudios.com>';
 const RESEND_REPLY_TO = process.env.RESEND_REPLY_TO || 'irlestudiosmadrid@gmail.com';
@@ -28,6 +29,7 @@ function escapeHtml(value) {
 }
 
 async function sendWelcomeEmail(lead) {
+  if (IS_PREVIEW) return { skipped: 'preview' };
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { skipped: 'no RESEND_API_KEY configured' };
 
@@ -180,7 +182,7 @@ module.exports = async (req, res) => {
   };
 
   const safeEmail = lead.email.replace(/[^a-zA-Z0-9]/g, '_');
-  const key = `leads/${Date.now()}-soft-${safeEmail}.json`;
+  const key = blobPath(`leads/${Date.now()}-soft-${safeEmail}.json`);
 
   try {
     await put(key, JSON.stringify(lead, null, 2), {

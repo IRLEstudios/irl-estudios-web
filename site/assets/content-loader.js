@@ -342,3 +342,22 @@
       document.dispatchEvent(new CustomEvent('irl:content-ready'));
     });
 })();
+
+// Aviso fijo en las versiones de prueba de Vercel (preview), para no
+// confundirlas con la web real. Solo se pregunta al servidor en
+// *.vercel.app (la web real también tiene alias ahí); nunca sale en
+// irlestudios.com, ni en local, ni dentro del iframe del editor de /admin.
+(function () {
+  if (!/\.vercel\.app$/.test(location.hostname) || window.self !== window.top) return;
+  fetch('/api/session', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (!data || !data.preview) return;
+      var bar = document.createElement('div');
+      bar.textContent = 'VERSIÓN DE PRUEBA · lo que guardes o envíes aquí no afecta a irlestudios.com';
+      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#ffd400;color:#000;' +
+        'font:600 11px/1.4 ui-monospace,Menlo,monospace;text-align:center;padding:6px 12px;pointer-events:none;';
+      document.body.appendChild(bar);
+    })
+    .catch(function () {});
+})();

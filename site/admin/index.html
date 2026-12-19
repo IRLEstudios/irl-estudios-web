@@ -1529,6 +1529,15 @@ fetch('/api/session')
   .then(function (data) {
     if (data.authenticated) showApp();
     else showLogin();
+    // Aviso en las versiones de prueba de Vercel: lo que se guarde aquí
+    // no llega a irlestudios.com (ver api/_env.js).
+    if (data.preview) {
+      var previewBar = document.createElement('div');
+      previewBar.textContent = 'VERSIÓN DE PRUEBA · lo que guardes aquí no cambia irlestudios.com';
+      previewBar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#ffd400;color:#000;' +
+        'font:600 11px/1.4 ui-monospace,Menlo,monospace;text-align:center;padding:6px 12px;pointer-events:none;';
+      document.body.appendChild(previewBar);
+    }
   });
 </script>
 </body>

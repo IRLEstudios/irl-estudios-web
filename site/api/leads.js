@@ -1,5 +1,6 @@
 const { list, del, put } = require('@vercel/blob');
 const { requireAuth } = require('./_auth');
+const { blobPath } = require('./_env');
 
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -9,7 +10,7 @@ module.exports = async (req, res) => {
   if (!requireAuth(req, res)) return;
 
   if (req.method === 'GET') {
-    const { blobs } = await list({ prefix: 'leads/' });
+    const { blobs } = await list({ prefix: blobPath('leads/') });
 
     const leads = await Promise.all(
       blobs.map(async (b) => {

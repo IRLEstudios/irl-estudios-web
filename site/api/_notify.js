@@ -1,5 +1,7 @@
 // Aviso por email a la propia escuela cuando entra un lead (completo o suave).
 // Comparte cuenta y remitente de Resend con la confirmación que recibe el alumno.
+const { IS_PREVIEW } = require('./_env');
+
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'IRL Estudios <inscripciones@irlestudios.com>';
 const NOTIFY_EMAIL = process.env.RESEND_NOTIFY_EMAIL || 'irlestudiosmadrid@gmail.com';
 
@@ -12,6 +14,7 @@ function escapeHtml(value) {
 }
 
 async function sendLeadNotification(lead) {
+  if (IS_PREVIEW) return { skipped: 'preview' };
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { skipped: 'no RESEND_API_KEY configured' };
 

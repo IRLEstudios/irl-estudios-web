@@ -1,5 +1,6 @@
 const { put, head } = require('@vercel/blob');
 const { requireAuth } = require('./_auth');
+const { IS_PREVIEW, blobPath } = require('./_env');
 
 // Nombre del "archivo" dentro de Vercel Blob para cada página.
 function blobKeyFor(page) {
@@ -21,6 +22,19 @@ function readDefaultContent(page) {
   }
 }
 
+// Devuelve el JSON guardado en Blob con ese nombre, o null si no existe.
+async function readBlobJson(key) {
+  const info = await head(key).catch(() => null);
+  if (!info || !info.url) return null;
+  // La URL pública del blob se sirve detrás de una CDN que la
+  // trata como inmutable; al sobrescribir el mismo pathname puede
+  // seguir sirviendo la versión anterior en caché durante un
+  // rato. Se rompe la caché añadiendo un parámetro único.
+  const bustedUrl = info.url + (info.url.includes('?') ? '&' : '?') + '_v=' + (info.uploadedAt ? new Date(info.uploadedAt).getTime() : Date.now());
+  const response = await fetch(bustedUrl, { cache: 'no-store' });
+  return response.json();
+}
+
 module.exports = async (req, res) => {
   const page = (req.query && req.query.page) || '';
   if (!page || !/^[a-z0-9-]+$/.test(page)) {
@@ -32,22 +46,18 @@ module.exports = async (req, res) => {
     const fallback = readDefaultContent(page);
 
     try {
-      const info = await head(blobKeyFor(page)).catch(() => null);
-      if (info && info.url) {
-        // La URL pública del blob se sirve detrás de una CDN que la
-        // trata como inmutable; al sobrescribir el mismo pathname puede
-        // seguir sirviendo la versión anterior en caché durante un
-        // rato. Se rompe la caché añadiendo un parámetro único.
-        const bustedUrl = info.url + (info.url.includes('?') ? '&' : '?') + '_v=' + (info.uploadedAt ? new Date(info.uploadedAt).getTime() : Date.now());
-        const response = await fetch(bustedUrl, { cache: 'no-store' });
-        const blobData = await response.json();
+      const blobData = await readBlobJson(blobKeyFor(page));
+      // En preview se lee primero lo guardado en la web real y encima
+      // lo guardado desde el /admin de la preview, que solo vive ahí.
+      const previewData = IS_PREVIEW ? await readBlobJson(blobPath(blobKeyFor(page))) : null;
+      if (blobData || previewData) {
         // Se combina con el contenido de fábrica en vez de sustituirlo
         // por completo: así, cualquier campo NUEVO que se añada en el
         // código (p. ej. un post de blog nuevo, o una clave añadida a
         // una página ya editada alguna vez) aparece en producción sin
         // tener que volver a guardar esa página desde /admin. Lo que sí
         // se guardó en Blob para una clave concreta sigue mandando.
-        res.status(200).json(Object.assign({}, fallback, blobData));
+        res.status(200).json(Object.assign({}, fallback, blobData, previewData));
         return;
       }
     } catch (err) {
@@ -75,7 +85,7 @@ module.exports = async (req, res) => {
     }
 
     try {
-      await put(blobKeyFor(page), JSON.stringify(body, null, 2), {
+      await put(blobPath(blobKeyFor(page)), JSON.stringify(body, null, 2), {
         access: 'public',
         contentType: 'application/json',
         allowOverwrite: true,

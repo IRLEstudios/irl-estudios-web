@@ -1,5 +1,6 @@
 const { put } = require('@vercel/blob');
 const { requireAuth } = require('./_auth');
+const { blobPath } = require('./_env');
 
 async function handler(req, res) {
   if (!requireAuth(req, res)) return;
@@ -16,7 +17,7 @@ async function handler(req, res) {
   const buffer = Buffer.concat(chunks);
 
   try {
-    const blob = await put(`images/${Date.now()}-${filename}`, buffer, {
+    const blob = await put(blobPath(`images/${Date.now()}-${filename}`), buffer, {
       access: 'public',
       contentType,
       allowOverwrite: true,
