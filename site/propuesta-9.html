@@ -39,9 +39,14 @@
   .tag{position:absolute;z-index:2;right:18px;bottom:14px;color:#fff;font-size:clamp(30px,3vw,52px);font-weight:500;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(0,0,0,.35);}
   .tag-top{right:auto;bottom:auto;left:18px;top:16px;}
 
-  body.going .bands{gap:0;}
-  body.going .band img{transform:scale(1.04);}
-  body.going .tag{opacity:0;transition:opacity .3s;}
+  /* Paso a otra página: la foto se abre a pantalla completa y la barra lateral se retira */
+  @view-transition{navigation:auto;}
+  .side,.bands{transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease,left .65s cubic-bezier(.22,1,.36,1),padding .65s cubic-bezier(.22,1,.36,1),gap .65s cubic-bezier(.22,1,.36,1);}
+  body.going .side{transform:translateX(-40px);opacity:0;}
+  body.going .bands{left:0;padding:0;gap:0;}
+  body.going .band{transition-duration:.65s;}
+  body.going .tag,body.going .switch{opacity:0;transition:opacity .25s;}
+  body.instant *, body.instant *::after{transition:none!important;}
 
   .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
   .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
@@ -109,9 +114,11 @@
   var going=false, acc=0, accT=0;
   function go(b){
     if(going) return; lit(b.dataset.band); going=true;
+    var href=b.getAttribute('href');
+    if(href==='cursos.html'){ try{sessionStorage.setItem('irlFrom','home');}catch(e){} }
     document.body.classList.add('going');
     bands.forEach(function(x){x.style.flexGrow=(x===b)?1:0.0001;});
-    setTimeout(function(){location.href=b.getAttribute('href');},650);
+    setTimeout(function(){location.href=href;},640);
   }
   var wide=matchMedia('(min-width:721px)');
   bands.forEach(function(b){
@@ -125,6 +132,22 @@
     b.addEventListener('touchmove',function(e){if(wide.matches&&y0!==null&&y0-e.touches[0].clientY>60){y0=null;go(b);}},{passive:true});
     b.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); go(b);});
   });
+
+  // Al volver con el botón Atrás del navegador, la portada vuelve a su estado normal
+  addEventListener('pageshow',function(e){ if(e.persisted){ going=false; document.body.classList.remove('going'); bands.forEach(function(x){x.style.flexGrow='';}); lit(null);} });
+
+  // Al volver desde Cursos subiendo: se empieza con la foto a pantalla completa y se vuelve a abrir el díptico
+  (function(){
+    var from=null; try{from=sessionStorage.getItem('irlFrom'); sessionStorage.removeItem('irlFrom');}catch(e){}
+    if(from!=='cursos') return;
+    var b=document.querySelector('.band-cursos');
+    document.body.classList.add('instant','going');
+    bands.forEach(function(x){x.style.flexGrow=(x===b)?1:0.0001;});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      document.body.classList.remove('instant');
+      document.body.classList.remove('going'); bands.forEach(function(x){x.style.flexGrow='';});
+    });});
+  })();
 </script>
 </body>
 </html>
