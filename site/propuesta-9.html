@@ -39,14 +39,10 @@
   .tag{position:absolute;z-index:2;right:18px;bottom:14px;color:#fff;font-size:clamp(30px,3vw,52px);font-weight:500;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(0,0,0,.35);}
   .tag-top{right:auto;bottom:auto;left:18px;top:16px;}
 
-  /* Paso a otra página: la foto se abre a pantalla completa y la barra lateral se retira */
+  /* Paso a Cursos: la página siguiente espera debajo y sube con un desplazamiento continuo */
   @view-transition{navigation:auto;}
-  .side,.bands{transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease,left .65s cubic-bezier(.22,1,.36,1),padding .65s cubic-bezier(.22,1,.36,1),gap .65s cubic-bezier(.22,1,.36,1);}
-  body.going .side{transform:translateX(-40px);opacity:0;}
-  body.going .bands{left:0;padding:0;gap:0;}
-  body.going .band{transition-duration:.65s;}
-  body.going .tag,body.going .switch{opacity:0;transition:opacity .25s;}
-  body.instant *, body.instant *::after{transition:none!important;}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;}
+  .below{position:fixed;z-index:60;left:0;top:0;width:100%;height:100%;border:0;transform:translateY(100%);visibility:hidden;background:#fafaf7;}
 
   .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
   .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
@@ -112,13 +108,25 @@
   // Bajar con la rueda (o deslizar hacia arriba en una pantalla táctil) sobre una foto
   // entra en su página, igual que hacer clic: la foto se abre a todo el ancho y cambia de página.
   var going=false, acc=0, accT=0;
+  // Cursos está "debajo" de la portada: se precarga oculta y, al bajar, las dos páginas suben juntas como un solo scroll
+  var EMBED=/[?&]embed/.test(location.search), below=null;
+  if(EMBED) document.documentElement.classList.add('embed');
+  function preload(){
+    if(EMBED||below) return;
+    below=document.createElement('iframe'); below.className='below'; below.src='cursos.html?embed'; below.setAttribute('aria-hidden','true'); below.tabIndex=-1;
+    document.body.appendChild(below);
+  }
+  addEventListener('load',function(){setTimeout(preload,400);});
+  var SLIDE={duration:900,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'};
   function go(b){
-    if(going) return; lit(b.dataset.band); going=true;
+    if(going||EMBED) return; going=true;
     var href=b.getAttribute('href');
-    if(href==='cursos.html'){ try{sessionStorage.setItem('irlFrom','home');}catch(e){} }
-    document.body.classList.add('going');
-    bands.forEach(function(x){x.style.flexGrow=(x===b)?1:0.0001;});
-    setTimeout(function(){location.href=href;},640);
+    var ready=href==='cursos.html' && below && below.contentDocument && below.contentDocument.readyState==='complete';
+    if(!ready){ location.href=href; return; }
+    try{sessionStorage.setItem('irlSlide','1');}catch(e){}
+    below.style.visibility='visible';
+    document.querySelectorAll('.side,.bands,.switch').forEach(function(el){el.animate([{transform:'translateY(0)'},{transform:'translateY(-100vh)'}],SLIDE);});
+    below.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],SLIDE).finished.then(function(){location.href=href;});
   }
   var wide=matchMedia('(min-width:721px)');
   bands.forEach(function(b){
@@ -134,20 +142,8 @@
   });
 
   // Al volver con el botón Atrás del navegador, la portada vuelve a su estado normal
-  addEventListener('pageshow',function(e){ if(e.persisted){ going=false; document.body.classList.remove('going'); bands.forEach(function(x){x.style.flexGrow='';}); lit(null);} });
+  addEventListener('pageshow',function(e){ if(e.persisted){ going=false; document.querySelectorAll('.side,.bands,.switch').forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});}); if(below){below.getAnimations().forEach(function(a){a.cancel();}); below.style.visibility='hidden';} lit(null);} });
 
-  // Al volver desde Cursos subiendo: se empieza con la foto a pantalla completa y se vuelve a abrir el díptico
-  (function(){
-    var from=null; try{from=sessionStorage.getItem('irlFrom'); sessionStorage.removeItem('irlFrom');}catch(e){}
-    if(from!=='cursos') return;
-    var b=document.querySelector('.band-cursos');
-    document.body.classList.add('instant','going');
-    bands.forEach(function(x){x.style.flexGrow=(x===b)?1:0.0001;});
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-      document.body.classList.remove('instant');
-      document.body.classList.remove('going'); bands.forEach(function(x){x.style.flexGrow='';});
-    });});
-  })();
 </script>
 </body>
 </html>

@@ -12,12 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   // Si se llega con transición entre páginas, la rejilla ya viene animada: sin la subida de columnas
-  // Si se llega desde la portada, se empieza con su foto a pantalla completa (antes de pintar nada)
-  try{ if(sessionStorage.getItem('irlFrom')==='home'){ sessionStorage.removeItem('irlFrom'); if(!location.hash) document.documentElement.classList.add('from-home'); } }catch(e){}
+  // Llegada deslizando desde la portada: la página ya se vio entera durante el desplazamiento, sin animación de entrada
+  try{ if(sessionStorage.getItem('irlSlide')){ sessionStorage.removeItem('irlSlide'); document.documentElement.classList.add('no-intro'); } }catch(e){}
+  // Dentro de la portada (iframe de precarga) no se activa nada interactivo de página
+  if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');
 </script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
-  :root{--side:260px;--ink:#111;--soft:#9a9a96;--line:rgba(0,0,0,.12);--bg:#fafaf7;--card:#efeee8;--accent:#2b66a8;--on-accent:#fff;--ease:cubic-bezier(.22,1,.36,1);}
+  :root{--side:260px;--ink:#111;--soft:#9a9a96;--line:rgba(0,0,0,.12);--bg:#fafaf7;--card:#efeee8;--accent:#1c3566;--on-accent:#fff;--ease:cubic-bezier(.22,1,.36,1);}
   html{scroll-behavior:smooth;}
   body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:14px;line-height:1.35;-webkit-font-smoothing:antialiased;}
   a{color:inherit;text-decoration:none;}
@@ -35,27 +37,14 @@
   .side .foot a:hover{color:var(--ink);}
   .topbar{display:none;}
 
-  main{padding:0 6px;transition:transform .35s var(--ease);}
+  main{padding:0 6px;}
 
-  /* Transición con la portada: la foto de Cursos a pantalla completa se encoge hasta la rejilla */
+  /* Desplazamiento continuo con la portada: la portada está "encima" de esta página */
   @view-transition{navigation:auto;}
-  .morph{position:fixed;z-index:40;left:0;top:0;width:100vw;height:100vh;background:#111 url(assets/home-cursos.jpg) 55% 50%/cover no-repeat;pointer-events:none;display:none;}
-  html.from-home .morph{display:block;}
-  html.from-home .course{animation:none;}
-  html.from-home .bar,html.from-home .head.first{opacity:0;}
-  .bar,.head.first{transition:opacity .5s ease;}
-
-  /* Aviso al tirar hacia arriba para volver a la portada */
-  .pull{position:fixed;z-index:30;left:50%;top:56px;transform:translate(-50%,-10px);opacity:0;background:var(--ink);color:#fff;padding:7px 14px;border-radius:30px;font-size:12px;pointer-events:none;transition:opacity .25s,transform .25s;}
-  .pull.on{opacity:1;transform:translate(-50%,0);}
-
-  /* Selector temporal de color de resaltado */
-  .tone{position:fixed;z-index:26;left:50%;top:9px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;padding:4px 10px;border-radius:30px;box-shadow:0 0 0 1px var(--line);font-size:12px;}
-  .bar .here{visibility:hidden;}
-  html.from-home .tone{opacity:0;}
-  .tone button{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);}
-  .tone button.on{outline:2px solid var(--ink);outline-offset:2px;}
-  .tone #toneName{min-width:96px;color:var(--soft);}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;}
+  html.no-intro .course,html.embed .course{animation:none;}
+  html.embed .enroll.float{display:none;}
+  .above{position:fixed;z-index:60;left:0;top:0;width:100%;height:100%;border:0;transform:translateY(-100%);visibility:hidden;background:var(--bg);}
 
   /* Barra superior fina */
   .bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;padding:0 18px;background:rgba(250,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
@@ -203,7 +192,6 @@
     .bar{grid-template-columns:1fr auto;padding:0 14px;}
     .bar .here{display:none;}
     .bar nav{gap:12px;}
-    .tone{left:12px;right:auto;top:auto;bottom:82px;transform:none;box-shadow:0 4px 18px rgba(0,0,0,.12);}
     .headr{flex-direction:column;align-items:stretch;gap:14px;width:100%;}
     .enroll.inline{width:100%;}
     .enroll{left:12px;right:12px;bottom:12px;min-height:58px;align-items:center;text-align:center;padding:10px 20px;}
@@ -236,9 +224,6 @@
     <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio-a.html">Estudio</a></nav>
   </header>
 
-  <div class="morph" id="morph" aria-hidden="true"></div>
-  <div class="pull" id="pull">Sigue subiendo para volver al inicio</div>
-  <div class="tone" id="tone" aria-label="Color de resaltado (prueba)"><span id="toneName"></span></div>
 
   <a class="enroll float" id="enrollFloat" href="inscripcion.html"><b>Inscríbete</b><span>Próxima convocatoria · febrero 2027</span></a>
 
@@ -361,63 +346,39 @@
   var fl=document.getElementById('enrollFloat');
   new IntersectionObserver(function(es){fl.classList.toggle('show',!es[0].isIntersecting && es[0].boundingClientRect.top<0);}).observe(document.getElementById('enrollTop'));
 
-  // ---- Scroll hacia arriba estando arriba del todo: vuelve a la portada ----
-  var topSince=scrollY<=0?Date.now():0, pullAcc=0, pullT=0, leaving=false, mainEl=document.querySelector('main'), pull=document.getElementById('pull');
-  addEventListener('scroll',function(){ if(scrollY<=0){ if(!topSince) topSince=Date.now(); } else { topSince=0; resetPull(); } },{passive:true});
-  function resetPull(){pullAcc=0; mainEl.style.transform=''; pull.classList.remove('on');}
-  // La foto de la portada sale de la rejilla de cursos y llena la pantalla, y entonces se cambia de página
-  var morph=document.getElementById('morph'), EASE='cubic-bezier(.22,1,.36,1)';
-  function gridBox(){var r=document.getElementById('courses').getBoundingClientRect(); return {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'};}
-  var full={left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px'};
+  // ---- Subir estando arriba del todo: la portada baja desde arriba, como un único scroll ----
+  var EMBED=document.documentElement.classList.contains('embed');
+  var above=null, leaving=false, topSince=scrollY<=0?Date.now():0;
+  var SLIDE={duration:900,easing:'cubic-bezier(.65,0,.25,1)'};
+  function preloadHome(){
+    if(EMBED||above) return;
+    above=document.createElement('iframe'); above.className='above'; above.src='propuesta-9.html?embed'; above.setAttribute('aria-hidden','true'); above.tabIndex=-1;
+    document.body.appendChild(above);
+  }
+  addEventListener('load',function(){setTimeout(preloadHome,400);});
+  addEventListener('scroll',function(){ topSince = scrollY<=0 ? (topSince||Date.now()) : 0; },{passive:true});
   function backHome(){
-    if(leaving) return; leaving=true; pull.classList.remove('on'); mainEl.style.transform='';
-    try{sessionStorage.setItem('irlFrom','cursos');}catch(e){}
-    var g=gridBox(); full={left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px'};
-    morph.style.display='block';
-    morph.animate([Object.assign({opacity:0},g),Object.assign({opacity:1,offset:.35},g),Object.assign({opacity:1},full)],{duration:650,easing:EASE,fill:'forwards'})
+    if(leaving||EMBED) return; leaving=true;
+    try{sessionStorage.setItem('irlSlide','1');}catch(e){}
+    var ready=above && above.contentDocument && above.contentDocument.readyState==='complete';
+    if(!ready){ location.href='propuesta-9.html'; return; }
+    above.style.visibility='visible';
+    var parts=[document.querySelector('.bar'),document.querySelector('main')];
+    parts.forEach(function(el){el.animate([{transform:'translateY(0)'},{transform:'translateY(100vh)'}],Object.assign({fill:'forwards'},SLIDE));});
+    above.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],Object.assign({fill:'forwards'},SLIDE))
       .finished.then(function(){location.href='propuesta-9.html';});
-    document.querySelector('.bar').style.opacity=0;
   }
-  // Entrada desde la portada: de pantalla completa a la rejilla, y se funde con las columnas
-  if(document.documentElement.classList.contains('from-home')){
-    requestAnimationFrame(function(){
-      var g=gridBox(); full={left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px'};
-      var a=morph.animate([Object.assign({opacity:1},full),Object.assign({opacity:1,offset:.62},g),Object.assign({opacity:0},g)],{duration:1050,easing:EASE,fill:'forwards'});
-      setTimeout(function(){document.documentElement.classList.remove('from-home'); morph.style.display='block';},420);
-      a.finished.then(function(){morph.style.display='none'; a.cancel();});
-    });
-  }
-  addEventListener('pageshow',function(e){ if(e.persisted){ leaving=false; morph.getAnimations().forEach(function(x){x.cancel();}); morph.style.display='none'; document.querySelector('.bar').style.opacity=''; } });
-  function feed(amount){
-    pullAcc+=amount; pullT=Date.now();
-    mainEl.style.transform='translateY('+Math.min(pullAcc/3,46)+'px)';
-    pull.classList.toggle('on',pullAcc>20);
-    if(pullAcc>140) backHome();
-    setTimeout(function(){ if(Date.now()-pullT>=280 && !leaving) resetPull(); },300);
-  }
+  var acc=0, accT=0;
   addEventListener('wheel',function(e){
-    // espera un momento arriba del todo para que la inercia del scroll no te saque sin querer
-    if(scrollY>0 || e.deltaY>=0 || !topSince || Date.now()-topSince<350) return;
-    feed(-e.deltaY);
+    // espera un instante arriba del todo para que la inercia del scroll no te saque sin querer
+    if(EMBED||scrollY>0||e.deltaY>=0||!topSince||Date.now()-topSince<300) return;
+    var now=Date.now(); if(now-accT>300) acc=0; accT=now; acc+=-e.deltaY;
+    if(acc>60) backHome();
   },{passive:true});
   var ty=null;
   addEventListener('touchstart',function(e){ty=(scrollY<=0)?e.touches[0].clientY:null;},{passive:true});
-  addEventListener('touchmove',function(e){ if(ty===null||scrollY>0) return; var d=e.touches[0].clientY-ty; if(d>0){ pullAcc=0; feed(d*1.2); } },{passive:true});
-  addEventListener('touchend',function(){ty=null; if(!leaving) resetPull();});
-
-  // ---- Selector temporal de color de resaltado (azules del estudio) ----
-  var TONES=[
-    {n:'Moqueta',c:'#2b66a8',t:'#fff'},
-    {n:'Polysix',c:'#1c3566',t:'#fff'},
-    {n:'Azul eléctrico',c:'#2f49ff',t:'#fff'},
-    {n:'Azul cielo',c:'#b9d3f2',t:'#111'},
-    {n:'Lima (actual)',c:'#c8ff3d',t:'#111'}
-  ];
-  var tone=document.getElementById('tone'), toneName=document.getElementById('toneName');
-  function setTone(i){var t=TONES[i]; document.documentElement.style.setProperty('--accent',t.c); document.documentElement.style.setProperty('--on-accent',t.t);
-    toneName.textContent=t.n; tone.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',i===j);}); try{localStorage.setItem('irlTone',i);}catch(e){} }
-  TONES.forEach(function(t,i){var b=document.createElement('button'); b.style.background=t.c; b.title=t.n; b.onclick=function(){setTone(i);}; tone.insertBefore(b,toneName);});
-  var saved=0; try{saved=+localStorage.getItem('irlTone')||0;}catch(e){} setTone(saved<TONES.length?saved:0);
+  addEventListener('touchmove',function(e){ if(ty!==null&&scrollY<=0&&e.touches[0].clientY-ty>70){ty=null;backHome();} },{passive:true});
+  addEventListener('pageshow',function(e){ if(e.persisted){ leaving=false; document.querySelectorAll('.bar,main').forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});}); if(above){above.getAnimations().forEach(function(a){a.cancel();}); above.style.visibility='hidden';} } });
 
   // Al cambiar el #curso-… de la dirección (enlaces desde la portada) se abre su ficha
   addEventListener('hashchange',function(){var h=location.hash.match(/^#curso-(\w+)/); if(h&&h[1]!==current) openCourse(h[1],true);});
