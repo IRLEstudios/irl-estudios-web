@@ -54,35 +54,90 @@
   .gnav button:hover{color:var(--soft);}
   .gnav .count{font-variant-numeric:tabular-nums;}
 
-  /* ---------- 2 · Nuestros trabajos: dos fotos/botón, como la portada ---------- */
-  .works{display:flex;gap:6px;height:calc(100svh - 170px);min-height:420px;}
-  .work{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;display:block;background:#111;transition:flex-grow 1s var(--ease);}
-  .works:hover .work{flex-grow:.8;} .works .work:hover{flex-grow:1.2;}
+  /* Equipo disponible: se despliega bajo la cabecera del Estudio A */
+  .unfold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease);}
+  .unfold.open{grid-template-rows:1fr;}
+  .unfold > div{overflow:hidden;}
+  .equip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 6px;}
+  .equip .cat{background:var(--card);padding:16px 18px 18px;}
+  .equip h4{font-weight:500;font-size:15px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+  .equip ul{list-style:none;font-size:15px;line-height:1.5;}
+  .equip li span{color:var(--soft);}
+  .pill[aria-expanded="true"]{background:var(--ink);color:#fff;box-shadow:none;}
+  .pill .pm{display:inline-block;transition:transform .4s var(--ease);}
+  .pill[aria-expanded="true"] .pm{transform:rotate(45deg);}
+
+  /* ---------- 2 · Nuestros trabajos: dos fotos/botón; al pulsar se despliegan los ejemplos ---------- */
+  .works{display:flex;gap:6px;height:min(46svh,460px);min-height:300px;}
+  .work{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;display:block;background:#111;text-align:left;transition:flex-grow 1s var(--ease),opacity .5s,filter .5s;}
+  .works:hover .work{flex-grow:.85;} .works .work:hover{flex-grow:1.15;}
+  .works.has-open .work:not(.on){filter:grayscale(1);opacity:.6;}
   .work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),opacity 1s ease;}
   .work:hover img{transform:scale(1.03);}
   .work img.off{opacity:0;}
-  .work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6));pointer-events:none;}
-  .work .t{position:absolute;z-index:2;left:18px;right:18px;top:16px;font-weight:500;font-size:clamp(26px,2.6vw,44px);line-height:1;letter-spacing:-.03em;}
-  .work .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-weight:400;}
+  .work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6));pointer-events:none;}
+  .work .t{position:absolute;z-index:2;left:18px;right:18px;top:16px;font-weight:500;font-size:clamp(24px,2.2vw,38px);line-height:1;letter-spacing:-.03em;}
+  .work .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-weight:400;}
   .work .tags i{font-style:normal;font-size:13px;line-height:1;letter-spacing:0;padding:6px 11px 7px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;}
-  .work .b{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:clamp(15px,1.2vw,19px);letter-spacing:-.01em;}
-  .work .b span{max-width:460px;}
-  .work .go{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:40px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;letter-spacing:0;transition:background .25s,color .25s;}
-  .work:hover .go{background:var(--accent);color:var(--on-accent);}
+  .work .b{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:clamp(15px,1.15vw,18px);letter-spacing:-.01em;}
+  .work .b span{max-width:420px;}
+  .work .go{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:40px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;letter-spacing:0;transition:background .25s,color .25s;}
+  .work:hover .go,.work.on .go{background:var(--accent);color:var(--on-accent);}
+  .work .go .pm{display:inline-block;transition:transform .4s var(--ease);}
+  .work.on .go .pm{transform:rotate(45deg);}
 
-  /* Tira de trabajos de publicidad bajo los dos botones */
-  .strip-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0 10px;}
-  .strip-head h3{font-weight:500;font-size:18px;letter-spacing:-.01em;}
-  .strip-head a{color:var(--soft);} .strip-head a:hover{color:var(--ink);}
-  .strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
-  .strip::-webkit-scrollbar{display:none;}
-  .strip a{flex:0 0 min(300px,70vw);scroll-snap-align:start;}
-  .strip .ph{aspect-ratio:16/10;overflow:hidden;background:var(--card);}
-  .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease);}
-  .strip a:hover img{transform:scale(1.04);}
-  .strip .cap{padding:8px 0 0;font-size:14px;}
-  .strip .cap span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px;}
-  .strip .cap span::first-letter{text-transform:uppercase;}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px 0 12px;}
+  .panel-head h3{font-weight:500;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.02em;}
+  .panel-head p{color:var(--soft);}
+  .panel-head a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+
+  /* Spots: al pasar el cursor suena el vídeo; al pulsar se abre grande */
+  .spots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;}
+  .spot{display:block;text-align:left;cursor:pointer;}
+  .spot .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1b1b1a;}
+  .spot .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease),opacity .4s;}
+  .spot .ph .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:500;font-size:18px;letter-spacing:-.02em;line-height:1.05;}
+  .spot .ph video,.spot .ph iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none;opacity:0;transition:opacity .4s;}
+  .spot .ph .live{opacity:1;}
+  .spot .ph iframe{transform:scale(1.35);} /* recorta la barra y los controles de YouTube en la vista previa */
+  .spot:hover .ph img{transform:scale(1.04);}
+  .spot .badge{position:absolute;z-index:2;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:30px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s;}
+  .spot.playing .badge{opacity:1;background:var(--accent);}
+  .spot .cap{padding:8px 0 0;font-size:14px;}
+  .spot .cap span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px;}
+  .spot .cap span::first-letter{text-transform:uppercase;}
+
+  /* Canciones: al pasar el cursor suena un fragmento */
+  .songs{columns:2;column-gap:6vw;}
+  .song{break-inside:avoid;}
+  .song{display:grid;grid-template-columns:26px 48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:8px 8px 8px 4px;border-bottom:1px solid var(--line);text-align:left;width:100%;cursor:pointer;transition:background .25s;}
+  .song:hover{background:var(--card);}
+  .song .n{color:var(--soft);font-variant-numeric:tabular-nums;font-size:13px;}
+  .song .cv{width:48px;height:48px;background:var(--card);overflow:hidden;}
+  .song .cv img{width:100%;height:100%;object-fit:cover;display:block;}
+  .song .tt{min-width:0;}
+  .song .tt b{display:block;font-weight:500;font-size:16px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .song .tt span{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .song .d{color:var(--soft);font-variant-numeric:tabular-nums;font-size:13px;display:flex;align-items:center;gap:10px;}
+  .song .eq{display:none;align-items:flex-end;gap:2px;height:12px;}
+  .song .eq i{width:3px;background:var(--accent);animation:eq .9s ease-in-out infinite;}
+  .song .eq i:nth-child(2){animation-delay:-.3s;} .song .eq i:nth-child(3){animation-delay:-.6s;}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .song.playing .eq{display:flex;}
+  .song.playing .tt b{color:var(--accent);}
+  .song.nopre{cursor:default;}
+  .song.nopre:hover{background:none;}
+  .on-touch{display:none;}
+  @media (hover:none){ .on-touch{display:inline;} .on-hover{display:none;} }
+  .hint{color:var(--soft);font-size:12.5px;padding-top:12px;}
+
+  /* Vídeo grande al pulsar un spot */
+  .modal{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.92);display:flex;align-items:center;justify-content:center;padding:5vw;opacity:0;pointer-events:none;transition:opacity .35s;}
+  .modal.open{opacity:1;pointer-events:auto;}
+  .modal .box{width:min(1200px,100%);aspect-ratio:16/9;background:#000;}
+  .modal video,.modal iframe{width:100%;height:100%;border:0;display:block;}
+  .modal .x{position:absolute;top:16px;right:18px;color:#fff;font-size:14px;}
+  .modal .ttl{position:absolute;left:18px;top:16px;color:#fff;}
 
   /* ---------- 3 · Equipo humano ---------- */
   .team{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
@@ -118,7 +173,11 @@
     .headr .pill{justify-content:center;}
     .gallery{height:56svh;min-height:0;}
     .works{flex-direction:column;height:auto;}
-    .work{height:62svh;flex:none!important;}
+    .work{height:44svh;flex:none!important;}
+    .equip{grid-template-columns:1fr 1fr;}
+    .spots{grid-template-columns:1fr 1fr;}
+    .songs{columns:1;}
+    .panel-head{flex-direction:column;}
     .work .b{flex-direction:column;align-items:flex-start;}
     .team{grid-template-columns:1fr;}
     .person{grid-template-columns:1fr;}
@@ -141,10 +200,11 @@
         <h2>Estudio A</h2>
         <div class="headr">
           <p>Estudio de grabación y producción musical en Villaverde Alto, Madrid. Aquí se imparten los cursos y nacen los proyectos del estudio.</p>
-          <a class="pill ghost" href="https://www.canva.com/design/DAG6pmDWxkc/rGnuMHsqLRDK9aBPF_FTcQ/view?utm_content=DAG6pmDWxkc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h7bcbbc9e80" target="_blank" rel="noopener">Equipo disponible ↗</a>
+          <button class="pill ghost" id="equipBtn" aria-expanded="false" aria-controls="equip">Equipo disponible <span class="pm">+</span></button>
           <a class="pill" href="mailto:irlestudiosmadrid@gmail.com?subject=Estudio%20A">Reservar el estudio</a>
         </div>
       </div>
+      <div class="unfold" id="equip"><div><div class="equip" id="equipList"></div></div></div>
       <div class="gallery" id="gallery"></div>
       <div class="gnav"><span class="count" id="gcount"></span><span><button id="gprev">Anterior</button> &nbsp;·&nbsp; <button id="gnext">Siguiente</button></span></div>
     </section>
@@ -155,19 +215,26 @@
         <h2>Nuestros trabajos</h2>
         <p>Composición, producción musical y diseño sonoro: para artistas y para marcas.</p>
       </div>
-      <div class="works">
-        <a class="work" href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">
+      <div class="works" id="works">
+        <button class="work" data-panel="musica" aria-expanded="false" aria-controls="panel-musica">
           <img src="assets/estudioa-3.png" alt="Polysix en el Estudio A">
           <span class="t">Producción musical<span class="tags"><i>Pop</i><i>Indie</i><i>Electrónica</i><i>Composición</i></span></span>
-          <span class="b"><span>Producción y composición de música pop, indie y electrónica.</span><span class="go">Escuchar en Tidal ↗</span></span>
-        </a>
-        <a class="work" href="publicidad-audiovisual.html" id="workAd">
+          <span class="b"><span>Producción y composición para artistas: pop, indie y electrónica.</span><span class="go">Escuchar canciones <span class="pm">+</span></span></span>
+        </button>
+        <button class="work" data-panel="spots" id="workAd" aria-expanded="false" aria-controls="panel-spots">
           <span class="t">Publicidad y audiovisual<span class="tags"><i>Spots</i><i>Cortometrajes</i><i>Moda</i><i>Diseño sonoro</i></span></span>
-          <span class="b"><span>Música y sonido para marcas como Nissan, CaixaBank, Baleària, Singularu o Ecovidrio.</span><span class="go">Ver los trabajos</span></span>
-        </a>
+          <span class="b"><span>Música y sonido para marcas como Nissan, CaixaBank, Baleària, Singularu o Ecovidrio.</span><span class="go">Ver spots <span class="pm">+</span></span></span>
+        </button>
       </div>
-      <div class="strip-head"><h3>Algunos trabajos de publicidad y audiovisual</h3><a href="publicidad-audiovisual.html">Ver todos con vídeo →</a></div>
-      <div class="strip" id="strip"></div>
+      <div class="unfold" id="panel-musica"><div>
+        <div class="panel-head"><h3>Canciones producidas en IRL</h3><p><span class="on-hover">Pasa el cursor por una canción para escucharla</span><span class="on-touch">Toca una canción para escucharla</span> · <a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Playlist completa en Tidal ↗</a></p></div>
+        <div class="songs" id="songs"></div>
+        <p class="hint">Fragmentos de 30 segundos de Apple Music.</p>
+      </div></div>
+      <div class="unfold" id="panel-spots"><div>
+        <div class="panel-head"><h3>Spots y audiovisual</h3><p><span class="on-hover">Pasa el cursor por un spot para escucharlo · pulsa para verlo entero</span><span class="on-touch">Toca un spot para verlo entero</span></p></div>
+        <div class="spots" id="spots"></div>
+      </div></div>
     </section>
 
     <!-- 3 · Equipo humano -->
@@ -208,31 +275,124 @@
     </footer>
   </main>
 
+  <div class="modal" id="modal" aria-hidden="true"><span class="ttl" id="mttl"></span><button class="x" id="mx">Cerrar ×</button><div class="box" id="mbox"></div></div>
+
 <script src="irl-shell.js"></script>
 <script>
-  // Datos sacados del contenido publicado (galería del Estudio A y trabajos de publicidad)
-  var GALLERY = ["assets/estudioa-1.jpg", "assets/estudioa-2.png", "assets/estudioa-3.png", "assets/estudioa-4.jpg", "assets/estudioa-5.png", "assets/estudioa-6.png", "assets/estudioa-7.jpg", "assets/estudioa-8.png", "assets/estudioa-9.jpg", "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1788780997993-ProdInicial_Juanma_Meng_Polysix-hlB2GXj5DKgbeEHGJ5JXfSzPJryJvH.jpeg", "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1788781129611-Captura%20de%20pantalla%202026-09-07%20a%20las%2013.37.42-8mDwPHTJMCmcLBFQlr8flMNuItp96a.jpeg", "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1788780930377-Piano%20abierto-7jgg8X7sJnvIca1MtrXm4ASgbVf4IX.jpeg"];
-  var WORKS = [{"t": "Baleària - Spot Verano", "g": "Composición, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494641334-BALEARIA%201-hrfdkcpXni9GtLHPueQxcyOetmBf7y.png"}, {"t": "Nissan Micra x Aitana Bonmatí", "g": "Composición, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494781605-Bonmati-8nQ3GhE0eZ7EgpeXHLM6elmvmY8b5d.png"}, {"t": "Singularu - Gracias Mamá", "g": "Composición, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494746726-Singularu-Bk4vljG0um9lJ7COLyZnBWDAPohdiO.png"}, {"t": "CaixaBank - Carnet jove 2026", "g": "Composición", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494826097-CarnetJove-AA2DK31tWHXlgUO7mDz7ly0OqQM2ZN.png"}, {"t": "Nissan GTR", "g": "Composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496828081-GTR-crH29nIVj5XHBIul12kcmkXUrZd8ah.png"}, {"t": "Velo", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496109694-VELO-xrZWx1UPjFQ0GPGofdSYb1p3V6O5A2.png"}, {"t": "Saona - Feliz Navidad", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785495765486-SAONA-DkBjK1yDhTqqKoLlShANvc0DQE8TKi.png"}, {"t": "Corto Trece Gatos", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494750245-13GATOS-DRw4ta7kuw0IKRxdAZnfZ6z5TQNXCc.png"}, {"t": "Nautalia Viajes - Symphony of the Seas", "g": "Diseño sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496037509-NAUTALIA-sT7Ry56HZhSFDyvlZKhsMH84GiJZtV.png"}, {"t": "EcoVidrio", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785495774704-EXOVIDRIO-Yg0RcYMnpkM2yQAt8BXSujO1aN3l5R.png"}, {"t": "Consum", "g": "Edición Sonora, Diseño Sonoro, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497295017-CONSUM-TZj5fsyuF9VcgU6UsZz0j6QseykkbB.png"}, {"t": "Zona cero: autorretrato de un maltratador de océanos", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494753703-zona0-B1Q7q8zjbqMot2MoMrDdft84i8JGOP.png"}, {"t": "Baleària — Spot 2", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494644853-BALEARIA%202-TBqfDJQYb5XXvaKBtBtFsGOOKcirhW.png"}, {"t": "Caixa Ontinyent", "g": "Diseño sonoro, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497240172-ONTINYENT-jTQCbUTQul1XW0Rwex1JOWG6ZdpFBB.png"}, {"t": "Tank x Akoni", "g": "Diseño Sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785498484063-AKONI-b0HnherqH49iqz23EpSHEhJsinQH1j.png"}, {"t": "Corto", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497689545-CortoDavid-0imKiNAz6tbLqxidaNbVS9rqC2UqpN.png"}, {"t": "PSOE", "g": "Diseño Sonoro, Edición de sonido", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497514459-PSOE-C4URiHLfKEH1uVER2eIqlggyENAplM.png"}, {"t": "Pura Ficción — Jordán", "g": "composición, producción musical, diseño sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496067903-JORDAN-RXyXrtCjhtrOELvUlbGhWH8qLTDffe.png"}, {"t": "Vlex", "g": "producción musical, Diseño Sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497108385-VLEX-SVYbVdknNwGL6GEv1bnNXFEUVed9Ym.png"}];
+  // Datos sacados del contenido publicado: galería del Estudio A, dossier de equipo (Canva),
+  // trabajos de publicidad (con su vídeo) y canciones de la playlist «work: TURIAN BOY» de Tidal
+  var GALLERY = ["assets/estudio/estudio-a-01.jpg", "assets/estudio/estudio-a-02.jpg", "assets/estudio/estudio-a-03.jpg", "assets/estudio/estudio-a-04.jpg", "assets/estudio/estudio-a-05.jpg", "assets/estudio/estudio-a-06.jpg", "assets/estudio/estudio-a-07.jpg", "assets/estudio/estudio-a-08.jpg", "assets/estudio/estudio-a-09.jpg", "assets/estudio/estudio-a-10.jpg", "assets/estudio/estudio-a-11.jpg", "assets/estudio/estudio-a-12.jpg"];
+  var EQUIP = [{"h": "Microfonía", "items": [["Audio-Technica AT4047", ""], ["2× Rode NT5", "cápsulas omni y cardioide"], ["Shure SM58", ""]]}, {"h": "Instrumentos", "items": [["Piano de pared Samick U128", ""], ["Korg Polysix", ""], ["Fender Telecaster Deluxe 72", "guitarra eléctrica"], ["Sigma SDM-18E Limited", "guitarra acústica"], ["Guitarra de nylon", ""], ["Bajo eléctrico", ""]]}, {"h": "Pedales", "items": [["BOSS RE-202 Space Echo", ""], ["MXR M234 Analog Chorus", ""], ["Electro-Harmonix Bad Stone", ""], ["Electro-Harmonix Big Muff Pi Classic", ""], ["TC Electronic Mojo overdrive", ""], ["BOSS DS-1 Distortion", ""]]}, {"h": "Procesamiento analógico", "items": [["Tascam Ministudio Porta One", ""], ["Behringer Spring Reverb", ""], ["Grundig Reel to Reel", "consultar precio por uso"]]}, {"h": "Cajas de ritmo", "items": [["Korg Volca Beats", ""], ["Roland TR-626", ""]]}, {"h": "Auriculares y monitores", "items": [["Focal", ""], ["Sennheiser HD650", ""], ["Audio-Technica M50x", ""]]}, {"h": "Controladores MIDI", "items": [["M-Audio Code 49", ""], ["AKAI MPK mini MK3", ""]]}];
+  var WORKS = [{"t": "Baleària - Spot Verano", "g": "Composición, Producción Musical", "src": "https://dl.dropboxusercontent.com/s/uuqxji3rbrp2lb2/BaleariaFINALparaMiWEB.mp4", "p": "assets/estudio/spot-01.jpg"}, {"t": "Nissan Micra x Aitana Bonmatí", "g": "Composición, Producción Musical", "src": "https://www.youtube.com/watch?v=8gMiAnLGXok", "p": "assets/estudio/spot-02.jpg"}, {"t": "Singularu - Gracias Mamá", "g": "Composición, Producción Musical", "src": "https://www.youtube.com/watch?v=WmyLqRhU5zw", "p": "assets/estudio/spot-03.jpg"}, {"t": "CaixaBank - Carnet jove 2026", "g": "Composición", "src": "https://www.youtube.com/watch?v=yylYgQ8J_Ag", "p": "assets/estudio/spot-04.jpg"}, {"t": "Nissan x Hurley", "g": "Diseño Sonoro, selección musical", "src": "https://dl.dropboxusercontent.com/s/5ygt3rot55tlxok/NISSANfinalparaMiWEB.mp4"}, {"t": "Nissan GTR", "g": "Composición, producción musical", "src": "https://www.instagram.com/reel/DQrjf4rCHWq/", "p": "assets/estudio/spot-06.jpg"}, {"t": "Velo", "g": "composición, producción musical", "src": "https://www.youtube.com/watch?v=e5KQdTE6DkY", "p": "assets/estudio/spot-07.jpg"}, {"t": "Saona - Feliz Navidad", "g": "composición, producción musical", "src": "https://dl.dropboxusercontent.com/s/ziyfpt9u0t23p5u/SAONAFINAL.mp4", "p": "assets/estudio/spot-08.jpg"}, {"t": "Corto Trece Gatos", "g": "composición, producción musical", "src": "https://www.youtube.com/watch?v=wQGqSP0GZro", "p": "assets/estudio/spot-09.jpg"}, {"t": "Orbit", "g": "composición, producción musical, Diseño sonoro", "src": "https://dl.dropboxusercontent.com/s/98eltv8uwvdsl7y/Orbit.MiWEB.mp4"}, {"t": "Nautalia Viajes - Symphony of the Seas", "g": "Diseño sonoro", "src": "https://youtu.be/ttZzMPHQaPU", "p": "assets/estudio/spot-11.jpg"}, {"t": "EcoVidrio", "g": "composición, producción musical", "src": "https://dl.dropboxusercontent.com/s/14m45xcysb5q5nw/EcoVidrio.NOISE.29J.v4.mp4", "p": "assets/estudio/spot-12.jpg"}, {"t": "Consum", "g": "Edición Sonora, Diseño Sonoro, Producción Musical", "src": "https://dl.dropboxusercontent.com/s/a27r4xxiednz2sl/CONSUM%20FINAL.mp4", "p": "assets/estudio/spot-13.jpg"}, {"t": "Zona cero: autorretrato de un maltratador de océanos", "g": "composición, producción musical", "src": "https://www.youtube.com/watch?v=mFawHdbXpIk", "p": "assets/estudio/spot-14.jpg"}, {"t": "Baleària — Spot 2", "g": "composición, producción musical", "src": "https://dl.dropboxusercontent.com/s/i1rd1fjv5n3fgxq/BaleariaSPOT2.Mix2.mp4", "p": "assets/estudio/spot-15.jpg"}, {"t": "Caixa Ontinyent", "g": "Diseño sonoro, Producción Musical", "src": "https://dl.dropboxusercontent.com/s/nd5uxnne2pit7fv/CaixaO.miWEB.mp4", "p": "assets/estudio/spot-16.jpg"}, {"t": "MMMAD", "g": "composición, producción musical", "src": "https://dl.dropboxusercontent.com/s/fja92r92mpr8af8/MMMAD.Obras%2BMusic1.mp4"}, {"t": "Tank x Akoni", "g": "Diseño Sonoro", "src": "https://dl.dropboxusercontent.com/s/f11n8nphdv2znz9/Export-MiWEB.mp4", "p": "assets/estudio/spot-18.jpg"}, {"t": "Corto", "g": "composición, producción musical", "src": "https://dl.dropboxusercontent.com/s/lxffjth6rvadoob/CORTO.FINAL.mp4", "p": "assets/estudio/spot-19.jpg"}, {"t": "PSOE", "g": "Diseño Sonoro, Edición de sonido", "src": "https://dl.dropboxusercontent.com/s/q95oy2zoigu72ut/PSOEparaMiWEB.mp4", "p": "assets/estudio/spot-20.jpg"}, {"t": "Pura Ficción — Jordán", "g": "composición, producción musical, diseño sonoro", "src": "https://www.youtube.com/watch?v=8JYkFUKeTiA", "p": "assets/estudio/spot-21.jpg"}, {"t": "Vlex & Reflash — Cápsula 2021", "g": "producción musical, Diseño Sonoro", "src": "https://youtu.be/TnYwH9GVBD0"}, {"t": "Impias Fashion Film", "g": "composición, producción musical, diseño sonoro", "src": "https://www.youtube.com/watch?v=2a9rRiYxdqs"}, {"t": "Vlex", "g": "producción musical, Diseño Sonoro", "src": "https://www.instagram.com/p/CGFPHi8K2-T/", "p": "assets/estudio/spot-24.jpg"}];
+  var SONGS = [{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": null, "d": "2:37"}, {"t": "jardín privado", "a": "Turian Boy, Cabiria", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/a4/ad/dba4ad6c-e738-3d4c-4a9e-1f4cb9b3247b/mzaf_7837123141787730972.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/bb/a4/48bba4c1-9fec-3703-7e1f-f5cbc056c0da/820200239297.jpg/400x400bb.jpg", "d": "2:20"}, {"t": "nada que hacer", "a": "Turian Boy, Casero", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/30/ef/1a30efdb-4c09-345c-4718-3d3dc9a9bdda/mzaf_12941207811645012057.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/ea/78/9bea782a-0154-469a-ffba-b5bb9bdaf3be/199538862492.jpg/400x400bb.jpg", "d": "3:45"}, {"t": "A TODA MECHA", "a": "valverdina, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/94/88/2494882d-644e-b896-f76f-3a22b88294ba/mzaf_6751637505081279047.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/32/c1/7732c169-769b-386e-0d1f-0a855ebb7a83/7333466444761.jpg/400x400bb.jpg", "d": "2:30"}, {"t": "tu nombre", "a": "Turian Boy, Averzzo", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/6f/94/8c6f9498-753b-4480-36dc-d9c537e99264/mzaf_5003650391385849475.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/d1/7c/68d17c77-d8e6-c8fb-97cf-50e08ae7f760/198846774411.jpg/400x400bb.jpg", "d": "2:42"}, {"t": "see me 4 the first time (TURIAN BOY Remix)", "a": "aLex vs aLex", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/3c/57/ae3c575c-973e-c640-9e97-f71f168af0e4/mzaf_13749246325906575918.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/4b/da/084bda59-fbda-b2c1-8169-901aa1e2221b/artwork.jpg/400x400bb.jpg", "d": "3:18"}, {"t": "Cuando me acuerdo de ti", "a": "Borja Niut, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/42/cf/e942cf95-ea00-d43f-5015-526bb4bccd29/mzaf_8269520232575473439.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6d/ce/95/6dce95fa-717b-17fc-273c-e8e45d8fabed/8447053227374.jpg/400x400bb.jpg", "d": "3:06"}, {"t": "Extrarradio (Más Fuerte Que El Odio)", "a": "Megane Mercury", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/2e/d2/d22ed272-642a-55c9-b304-be25fbf6dcf9/mzaf_13213099885780236738.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/aa/77/a7aa7714-b488-b3db-59c8-58becf18c060/artwork.jpg/400x400bb.jpg", "d": "3:09"}, {"t": "postal de verano </3", "a": "valverdina, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/e2/46/86e2464a-ae9b-f058-0830-1bbdc37af1c6/mzaf_9081510924378842698.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/84/a7/a084a7eb-26b4-6356-3db3-ad2a02dd2379/198588754900.jpg/400x400bb.jpg", "d": "2:39"}, {"t": "Perder La Cabeza", "a": "María Centeno", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/bb/cc/10bbcce5-02f7-c0d8-95c7-f4f27448bd24/mzaf_5529776494756941011.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/b2/f6/b7b2f6e7-96f7-38b8-d2f9-f8be6ef5dae1/25UMGIM29908.rgb.jpg/400x400bb.jpg", "d": "1:56"}, {"t": "Conmigo y contra mí", "a": "O'Cristo", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/52/77/665277e6-fa60-d86c-939d-50a99d9e2a37/mzaf_5862421697820627493.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/54/8d/c0548d14-a8fb-b5fe-3aa2-7f0a3b51cc2d/199350917783.jpg/400x400bb.jpg", "d": "3:19"}, {"t": "dime, ¿por qué?", "a": "Borja Niut, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/e6/f1/dbe6f1f3-54fa-d53f-d257-b89232b336d2/mzaf_9870808793784761244.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/74/bc/aa/74bcaa66-fedd-6bcb-42ca-961cc9cdd442/199806548486.jpg/400x400bb.jpg", "d": "2:36"}, {"t": "CUANDO ESTÉS DELANTE", "a": "valverdina, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/e5/d2/98e5d238-cbd3-c806-3b6a-5bdce69b921c/mzaf_16673619524701039092.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/84/a7/a084a7eb-26b4-6356-3db3-ad2a02dd2379/198588754900.jpg/400x400bb.jpg", "d": "3:29"}, {"t": "BRILLO EN LOS DIENTES", "a": "LUSILLON", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/2e/7c/092e7c13-3876-464c-ee79-e15633c9b335/mzaf_5475062864019365466.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/79/76/a0/7976a0ba-ad57-e173-d7f4-87d5eb476149/196922485503.png/400x400bb.jpg", "d": "2:19"}, {"t": "Lo de Nosotros", "a": "Angie, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/e8/32/d4e832bf-4f9b-df60-1566-5da913a8713f/mzaf_276835561020932108.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/d4/3b/73d43b7c-401e-32a6-ee2c-e5088f91e98a/8447053156995.jpg/400x400bb.jpg", "d": "2:38"}, {"t": "Desvelhada", "a": "restinga, dieglitter", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/8f/47/f98f47aa-4e6c-49a3-0a26-56f107125d9a/mzaf_4906468385523318732.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2f/a8/ac/2fa8aca4-a3a4-8df9-5640-6ff9d8ce7e77/8447053318331.jpg/400x400bb.jpg", "d": "2:23"}, {"t": "angelito", "a": "Borja Niut, Turian Boy", "p": null, "img": null, "d": "3:26"}, {"t": "En Otra Ciudad", "a": "Sofía Amores", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/e8/7d/17e87dde-175f-721c-c0f7-7b35159a4cb9/mzaf_9215826702208023003.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c9/75/ec/c975ec12-85ed-ab4c-1bb7-e33fd89dde1a/196922873379.png/400x400bb.jpg", "d": "2:46"}, {"t": "AVAQS?", "a": "Lil Ella, Turian Boy", "p": null, "img": null, "d": "1:52"}, {"t": "VOLVER A INTENTARLO", "a": "valverdina, Ervin River, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/b3/94/a6b39435-05e7-fecf-aea9-bc7c4aefab8b/mzaf_13699386248549906226.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/84/a7/a084a7eb-26b4-6356-3db3-ad2a02dd2379/198588754900.jpg/400x400bb.jpg", "d": "2:40"}, {"t": "tu gotelé", "a": "valverdina, Turian Boy", "p": null, "img": null, "d": "2:39"}, {"t": "Ya no me preguntas :(", "a": "caramelo, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/4c/72/f4/4c72f447-1d74-b8dd-bcbb-7473f7170377/mzaf_339026233867568797.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/df/e0/3b/dfe03b6b-157f-77e2-841a-8c4859ade160/8445162812931.jpg/400x400bb.jpg", "d": "2:58"}, {"t": "Ninja Love", "a": "Cabiria", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/a8/53/a4a8539c-00d9-0929-e605-85a1c81f132e/mzaf_16220651793289665606.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/34/25/14/342514d5-5d97-4b75-2d98-9e80460e2d7e/5026854540771.jpg/400x400bb.jpg", "d": "3:45"}, {"t": "IRREMPLAZABLE", "a": "La Garfield, María Centeno", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/b1/f0/20b1f07c-7af4-8a0d-4e2e-cb10ab373759/mzaf_6350015088379629908.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/40/b0/5a40b036-095d-4695-0986-eafd6d7d83cb/5063807560011_cover.jpg/400x400bb.jpg", "d": "2:43"}, {"t": "Eso q quiero", "a": "MI$HA", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/c5/02/f0c502eb-08af-1c37-01e8-48a56b5d3dbe/mzaf_18349416866903816459.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/52/51/ee5251dd-b25f-a4e2-7e54-53e293b66ecb/0.jpg/400x400bb.jpg", "d": "3:05"}, {"t": "No lo digo muy alto", "a": "el momento incómodo", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/2e/25/7d2e2576-7cd1-c3c3-3693-5952b329d525/mzaf_10040308899431063831.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/8c/11/088c113c-b1ca-5464-069c-8597b30860a6/artwork.jpg/400x400bb.jpg", "d": "3:15"}, {"t": "Dos", "a": "flavia marsano, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/13/95/c0/1395c049-5980-9a06-5354-74028d30d181/mzaf_5074241849098645016.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/92/d1/c0/92d1c03a-265f-55db-b4b1-20c9da4eac58/197186960638.jpg/400x400bb.jpg", "d": "2:55"}, {"t": "tan bien", "a": "Turian Boy, Stephen Please", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/0b/11/73/0b1173a2-1c68-ef9a-0a4c-b86a83503608/mzaf_3572404809920016709.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e7/f2/34/e7f23451-3629-4502-6626-b3ff5590962f/8445162832847.jpg/400x400bb.jpg", "d": "3:01"}, {"t": "FFANTASÍAAX2", "a": "dieglitter, Turian Boy", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/b8/8e/efb88e1c-efb4-2ab3-399b-662a0c368c7f/mzaf_14306464817711590755.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/c6/ab/4dc6abb8-3ed5-b49c-e9a7-1b1ecc3f07fe/8447053205747_cover.jpg/400x400bb.jpg", "d": "2:52"}, {"t": "nada más", "a": "Borja Niut, Turian Boy", "p": null, "img": null, "d": "2:50"}, {"t": "Del hambre y la pena", "a": "el momento incómodo", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/58/c5/c158c526-6db9-caae-f8b7-bc05d7a4ed2d/mzaf_5196955157512800999.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/8c/11/088c113c-b1ca-5464-069c-8597b30860a6/artwork.jpg/400x400bb.jpg", "d": "2:27"}, {"t": "Que se Jodan", "a": "Megane Mercury", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/b2/95/46b29513-56a8-b454-d212-ea0d16068187/mzaf_6099398657313496577.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/aa/77/a7aa7714-b488-b3db-59c8-58becf18c060/artwork.jpg/400x400bb.jpg", "d": "2:51"}, {"t": "Melodramatic", "a": "Castro28002", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/5f/03/8b/5f038b1d-2572-f048-43c7-769366198322/mzaf_137135398337786048.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d3/20/5e/d3205eb6-36c4-1879-cad1-d8bc846c9f6e/0.jpg/400x400bb.jpg", "d": "3:08"}, {"t": "en mi habitación", "a": "Borja Niut", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/6c/39/2d6c39b3-f55e-5881-e3e8-2bf937bce0a3/mzaf_7817843712060188805.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/6d/03/cc6d0369-70f4-4d7d-f3cd-773754f889c3/8447721155510.jpg/400x400bb.jpg", "d": "3:18"}, {"t": "Nighttime", "a": "Borja Niut, Turian Boy", "p": null, "img": null, "d": "3:12"}, {"t": "dame 1 señal ☆‧₊˚", "a": "Turian Boy, valverdina", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/d7/f3/b8d7f344-12f9-0f39-083d-95b2b697a273/mzaf_12363238943179978098.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/e0/51/aae0516c-e2da-404d-213f-efa290d8e46f/8445162752794.jpg/400x400bb.jpg", "d": "3:08"}, {"t": "Cora", "a": "Turian Boy, flavia marsano", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/1a/58/a6/1a58a627-0587-5d01-eda5-d105b98621e1/mzaf_8258586848656131213.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e0/97/60/e0976019-9c38-2594-2937-a8e23b2633c9/8445162545075.jpg/400x400bb.jpg", "d": "3:21"}, {"t": "lloro", "a": "maria mestre, Turian Boy", "p": null, "img": null, "d": "2:42"}, {"t": "Subir las apuestas", "a": "O'Cristo, Kike Vera Fauna", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/e4/a9/e6e4a95e-bbdc-300d-ee20-4c7b586d4fe0/mzaf_279362988485704200.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/05/06/990506ff-7b70-1e4d-dab7-eb9404dc8197/199538945935.jpg/400x400bb.jpg", "d": "3:01"}, {"t": "Deshacer el mundo (y hacerlo de nuevo)", "a": "O'Cristo, Latorre", "p": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b0/eb/f1/b0ebf12e-0e0c-9836-aa2f-ea1c4c903ade/mzaf_12468622903536321049.plus.aac.p.m4a", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/96/d2/ff96d2d9-0e21-5989-8166-ca8d4b585058/820200019684.jpg/400x400bb.jpg", "d": "4:07"}];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var EMBED=document.documentElement.classList.contains('embed');
+  function live(){ return !window.IRL || IRL.active; }
 
   // ---- 1 · Galería del Estudio A ----
   var gal=document.getElementById('gallery'), gcount=document.getElementById('gcount');
-  gal.innerHTML=GALLERY.map(function(src,i){return '<figure><img src="'+esc(src)+'" alt="Estudio A, foto '+(i+1)+'"'+(i>2?' loading="lazy"':'')+'></figure>';}).join('');
+  gal.innerHTML=GALLERY.map(function(src,i){return '<figure><img src="'+esc(src)+'" alt="Estudio A, foto '+(i+1)+'"'+(i>2?' loading="lazy"':'')+' decoding="async"></figure>';}).join('');
   function gstep(d){var f=gal.querySelector('figure'); gal.scrollBy({left:d*(f.offsetWidth+6),behavior:'smooth'});}
   document.getElementById('gprev').onclick=function(){gstep(-1);};
   document.getElementById('gnext').onclick=function(){gstep(1);};
   function gupd(){var f=gal.querySelector('figure'); var i=Math.round(gal.scrollLeft/(f.offsetWidth+6)); gcount.textContent=String(i+1).padStart(2,'0')+' / '+String(GALLERY.length).padStart(2,'0');}
   gal.addEventListener('scroll',gupd,{passive:true}); gupd();
 
-  // ---- 2 · Publicidad: la foto del botón va pasando por las portadas de los trabajos ----
-  var ad=document.getElementById('workAd'), shots=WORKS.slice(0,8).map(function(w,i){
-    var im=document.createElement('img'); im.src=w.p; im.alt=''; if(i) im.className='off'; ad.insertBefore(im,ad.firstChild); return im;
-  }).reverse(), cur=0;
-  setInterval(function(){ if(document.hidden) return; shots[cur].classList.add('off'); cur=(cur+1)%shots.length; shots[cur].classList.remove('off'); },2600);
-
-  document.getElementById('strip').innerHTML=WORKS.map(function(w){
-    return '<a href="publicidad-audiovisual.html"><div class="ph"><img src="'+esc(w.p)+'" alt="" loading="lazy"></div><div class="cap">'+esc(w.t)+'<span>'+esc(w.g)+'</span></div></a>';
+  // ---- Equipo disponible: se despliega en la página ----
+  document.getElementById('equipList').innerHTML=EQUIP.map(function(c){
+    return '<div class="cat"><h4>'+esc(c.h)+'</h4><ul>'+c.items.map(function(i){return '<li>'+esc(i[0])+(i[1]?' <span>'+esc(i[1])+'</span>':'')+'</li>';}).join('')+'</ul></div>';
   }).join('');
+  var eb=document.getElementById('equipBtn'), eq=document.getElementById('equip');
+  eb.onclick=function(){ var o=!eq.classList.contains('open'); eq.classList.toggle('open',o); eb.setAttribute('aria-expanded',o); };
+
+  // ---- 2 · Trabajos: cada foto despliega sus ejemplos debajo ----
+  var works=document.getElementById('works'), panels={musica:document.getElementById('panel-musica'),spots:document.getElementById('panel-spots')};
+  works.querySelectorAll('.work').forEach(function(w){
+    w.addEventListener('click',function(){
+      var k=w.dataset.panel, o=!panels[k].classList.contains('open');
+      Object.keys(panels).forEach(function(x){panels[x].classList.toggle('open',o&&x===k);});
+      works.querySelectorAll('.work').forEach(function(x){var on=o&&x===w; x.classList.toggle('on',on); x.setAttribute('aria-expanded',on);});
+      works.classList.toggle('has-open',o);
+      if(!o) stopAll();
+      if(o) setTimeout(function(){ panels[k].scrollIntoView({behavior:'smooth',block:'start'}); },120);
+    });
+  });
+
+  // la foto de Publicidad va pasando por las portadas (solo cuando la página se está viendo)
+  var ad=document.getElementById('workAd'), shots=WORKS.filter(function(w){return w.p;}).slice(0,6).map(function(w,i){
+    var im=document.createElement('img'); im.src=w.p; im.alt=''; if(i){im.className='off'; im.loading='lazy';} ad.insertBefore(im,ad.firstChild); return im;
+  }).reverse(), cur=0;
+  setInterval(function(){ if(document.hidden||!live()) return; shots[cur].classList.add('off'); cur=(cur+1)%shots.length; shots[cur].classList.remove('off'); },2600);
+
+  // ---- Sonido al pasar el cursor (solo uno a la vez) ----
+  var hover=matchMedia('(hover:hover)').matches, playingEl=null, audio=new Audio(); audio.preload='none';
+  function stopAll(){
+    audio.pause(); if(playingEl){ playingEl.classList.remove('playing'); var m=playingEl.querySelector('.live'); if(m){ if(m.tagName==='VIDEO'){m.pause();} m.remove(); } } playingEl=null;
+  }
+  function fadeIn(media){ media.volume=0; var v=0, t=setInterval(function(){ v=Math.min(1,v+.08); try{media.volume=v;}catch(e){} if(v>=1) clearInterval(t); },40); }
+
+  // Canciones
+  var songsEl=document.getElementById('songs');
+  songsEl.innerHTML=SONGS.map(function(s,i){
+    return '<div class="song'+(s.p?'':' nopre')+'" data-i="'+i+'" role="button" tabindex="0">'+
+      '<span class="n">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span class="cv">'+(s.img?'<img src="'+esc(s.img)+'" alt="" loading="lazy">':'')+'</span>'+
+      '<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'+
+      '<span class="d"><span class="eq"><i></i><i></i><i></i></span>'+esc(s.d)+'</span></div>';
+  }).join('');
+  function playSong(row){
+    var s=SONGS[+row.dataset.i]; if(!s.p||playingEl===row) return;
+    stopAll(); playingEl=row; row.classList.add('playing');
+    audio.src=s.p; audio.currentTime=0; fadeIn(audio); audio.play().catch(function(){ row.classList.remove('playing'); });
+  }
+  songsEl.querySelectorAll('.song').forEach(function(row){
+    if(hover){ row.addEventListener('mouseenter',function(){playSong(row);}); row.addEventListener('mouseleave',function(){ if(playingEl===row) stopAll(); }); }
+    row.addEventListener('click',function(){ if(playingEl===row&&!hover) stopAll(); else playSong(row); });
+  });
+  audio.addEventListener('ended',stopAll);
+
+  // Spots
+  function yt(u){ var m=u.match(/(?:v=|youtu\.be\/)([\w-]{11})/); return m?m[1]:null; }
+  function kind(u){ return /\.mp4/.test(u)?'mp4':yt(u)?'yt':'link'; }
+  var spotsEl=document.getElementById('spots');
+  spotsEl.innerHTML=WORKS.map(function(w,i){
+    var k=kind(w.src);
+    return '<div class="spot" data-i="'+i+'" role="button" tabindex="0"><div class="ph">'+
+      (w.p?'<img src="'+esc(w.p)+'" alt="" loading="lazy">':'<span class="noimg">'+esc(w.t)+'</span>')+
+      '<span class="badge">'+(k==='link'?'Instagram ↗':'Sonando')+'</span></div>'+
+      '<div class="cap">'+esc(w.t)+'<span>'+esc(w.g)+'</span></div></div>';
+  }).join('');
+  function previewSpot(card){
+    var w=WORKS[+card.dataset.i], k=kind(w.src); if(k==='link'||playingEl===card) return;
+    stopAll(); playingEl=card; card.classList.add('playing');
+    var ph=card.querySelector('.ph'), m;
+    if(k==='mp4'){ m=document.createElement('video'); m.src=w.src; m.playsInline=true; m.preload='auto';
+      m.addEventListener('playing',function(){m.classList.add('live');}); ph.appendChild(m); m.className='live'; m.style.opacity=0;
+      m.addEventListener('playing',function(){m.style.opacity=1;}); fadeIn(m); m.play().catch(function(){}); }
+    else { m=document.createElement('iframe'); m.allow='autoplay; encrypted-media'; m.className='live'; m.style.opacity=0;
+      m.src='https://www.youtube-nocookie.com/embed/'+yt(w.src)+'?autoplay=1&controls=0&modestbranding=1&playsinline=1&rel=0';
+      m.onload=function(){ setTimeout(function(){m.style.opacity=1;},500); }; ph.appendChild(m); }
+  }
+  var modal=document.getElementById('modal'), mbox=document.getElementById('mbox');
+  function openSpot(card){
+    var w=WORKS[+card.dataset.i], k=kind(w.src);
+    if(k==='link'){ window.open(w.src,'_blank','noopener'); return; }
+    stopAll();
+    mbox.innerHTML = k==='mp4' ? '<video src="'+esc(w.src)+'" controls autoplay playsinline></video>'
+      : '<iframe src="https://www.youtube-nocookie.com/embed/'+yt(w.src)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+    document.getElementById('mttl').textContent=w.t; modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); setTimeout(function(){mbox.innerHTML='';},350); }
+  document.getElementById('mx').onclick=closeModal;
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+  spotsEl.querySelectorAll('.spot').forEach(function(card){
+    if(hover){ card.addEventListener('mouseenter',function(){previewSpot(card);}); card.addEventListener('mouseleave',function(){ if(playingEl===card) stopAll(); }); }
+    card.addEventListener('click',function(){openSpot(card);});
+  });
+  // si la página deja de verse (vuelta a la portada), se para el sonido
+  addEventListener('message',function(e){ if(e.data==='irl:off') stopAll(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) stopAll(); });
 </script>
 </body>
 </html>
