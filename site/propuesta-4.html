@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta 4 · Franjas — IRL Estudios</title>
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--side:260px;--ink:#111;--soft:#9a9a96;--bg:#fafaf7;}
+  html,body{height:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:14px;line-height:1.3;overflow:hidden;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+
+  /* Barra lateral fija: el menú siempre visible, en texto pequeño */
+  .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px;display:flex;flex-direction:column;gap:22px;overflow:auto;}
+  .side .brand{font-weight:500;}
+  .side h3{font-weight:400;margin-bottom:2px;}
+  .side ul{list-style:none;padding-left:14px;}
+  .side li a{color:var(--soft);transition:color .25s;}
+  .side li a:hover, .side li a.lit{color:var(--ink);}
+  .side h3 a{transition:color .25s;}
+  .side .foot{margin-top:auto;color:var(--soft);display:flex;gap:14px;}
+  .side .foot a:hover{color:var(--ink);}
+
+  /* Dos franjas horizontales que se reparten la altura */
+  .bands{position:fixed;left:var(--side);right:0;top:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:6px 6px 6px 0;}
+  .band{position:relative;flex:1 1 0;overflow:hidden;transition:flex-grow 1s cubic-bezier(.22,1,.36,1);}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1);}
+  .band-cursos img{object-position:50% 45%;}
+  .band-estudio img{object-position:50% 40%;}
+  .bands:hover .band{flex-grow:.55;}
+  .bands:hover .band:hover{flex-grow:1.45;}
+  .band:hover img{transform:scale(1.04);}
+  .tag{position:absolute;right:14px;bottom:12px;color:#fff;font-size:14px;mix-blend-mode:difference;}
+
+  .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
+  .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
+
+  @media (max-width:720px){
+    body{overflow:auto;}
+    .side{position:static;width:auto;}
+    .bands{position:static;height:110svh;padding:0 6px 6px;}
+    .switch{position:static;padding:0 18px 18px;}
+  }
+</style>
+</head>
+<body>
+  <aside class="side">
+    <a class="brand" href="index.html">IRL Estudios</a>
+    <div>
+      <h3><a href="escuela-de-sonido.html" data-band="cursos">Cursos</a></h3>
+      <ul>
+        <li><a href="produccion-musical-iniciacion.html" data-band="cursos">Producción Iniciación</a></li>
+        <li><a href="produccion-musical-avanzada.html" data-band="cursos">Producción Avanzada</a></li>
+        <li><a href="diseno-sonoro-audiovisual.html" data-band="cursos">Diseño Sonoro</a></li>
+        <li><a href="directo-en-ableton.html" data-band="cursos">Directo en Ableton</a></li>
+        <li><a href="opiniones.html" data-band="cursos">Opiniones</a></li>
+        <li><a href="inscripcion.html" data-band="cursos">Inscripción</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="estudio-a.html" data-band="estudio">Estudio</a></h3>
+      <ul>
+        <li><a href="estudio-a.html" data-band="estudio">Estudio A</a></li>
+        <li><a href="publicidad-audiovisual.html" data-band="estudio">Publicidad y audiovisual</a></li>
+        <li><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener" data-band="estudio">Podcast A-7</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Equipo</h3>
+      <ul><li><a href="turian-boy.html">turian boy</a></li></ul>
+    </div>
+    <div class="foot"><span>Madrid</span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a><a href="blog.html">Blog</a></div>
+  </aside>
+
+  <main class="bands">
+    <a class="band band-cursos" href="escuela-de-sonido.html" data-band="cursos">
+      <img src="assets/home-cursos.jpg" alt="Portátil con Ableton sobre un piano abierto">
+      <span class="tag">Cursos</span>
+    </a>
+    <a class="band band-estudio" href="estudio-a.html" data-band="estudio">
+      <img src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
+      <span class="tag">Estudio</span>
+    </a>
+  </main>
+
+  <div class="switch">Propuesta <a href="propuesta-1.html">1</a><a href="propuesta-2.html">2</a><a href="propuesta-3.html">3</a><a class="on" href="propuesta-4.html">4</a><a href="propuesta-5.html">5</a><a href="propuesta-6.html">6</a></div>
+
+<script>
+  // Al pasar por una franja se encienden sus enlaces en la barra lateral, y al revés
+  var bands=document.querySelectorAll('.band'), links=document.querySelectorAll('.side a[data-band]');
+  function lit(name){links.forEach(function(l){l.classList.toggle('lit',l.dataset.band===name);});
+    bands.forEach(function(b){b.style.flexGrow=name?(b.dataset.band===name?1.45:.55):'';});}
+  bands.forEach(function(b){b.addEventListener('mouseenter',function(){lit(b.dataset.band);});b.addEventListener('mouseleave',function(){lit(null);});});
+  links.forEach(function(l){l.addEventListener('mouseenter',function(){lit(l.dataset.band);});l.addEventListener('mouseleave',function(){lit(null);});});
+</script>
+</body>
+</html>

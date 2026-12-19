@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta 5 · Mesa — IRL Estudios</title>
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{background:#d8d5ce;color:#151515;font-family:'IBM Plex Mono',monospace;font-size:12px;overflow:hidden;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px);background-size:4px 4px;}
+  a{color:inherit;text-decoration:none;}
+
+  .corner{position:fixed;z-index:50;top:16px;text-transform:uppercase;letter-spacing:.04em;}
+  .c-left{left:18px;font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;}
+  .c-right{right:18px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;letter-spacing:.04em;}
+  .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);opacity:.55;text-transform:uppercase;letter-spacing:.04em;}
+
+  /* Dos copias impresas sobre la mesa */
+  .print{position:absolute;display:block;width:min(36vw,560px);background:#fbfaf6;padding:14px 14px 0;cursor:grab;user-select:none;-webkit-user-drag:none;touch-action:none;
+    box-shadow:0 1px 2px rgba(0,0,0,.18), 0 12px 30px rgba(0,0,0,.16);
+    transition:box-shadow .5s ease, transform .6s cubic-bezier(.22,1,.36,1);}
+  .print img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;}
+  .print .cap{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 16px;}
+  .print .cap b{font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;}
+  .print .cap span{opacity:.6;text-align:right;}
+  .print:hover{box-shadow:0 2px 4px rgba(0,0,0,.18), 0 28px 60px rgba(0,0,0,.25);}
+  .print.dragging{cursor:grabbing;transition:box-shadow .3s ease;}
+
+  #p-cursos{left:16vw;top:9vh;transform:rotate(-4deg);}
+  #p-estudio{left:48vw;top:13vh;transform:rotate(3deg);}
+  #p-cursos:hover, #p-estudio:hover{transform:rotate(0deg) scale(1.02);}
+
+  /* Trozo de cinta adhesiva arriba de cada copia */
+  .print::before{content:'';position:absolute;top:-12px;left:50%;width:110px;height:26px;transform:translateX(-50%) rotate(-2deg);background:rgba(240,236,220,.75);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+
+  /* Menú: una nota de papel */
+  .note{position:fixed;z-index:60;top:44px;right:18px;width:300px;background:#fbfaf6;padding:18px 18px 20px;box-shadow:0 12px 30px rgba(0,0,0,.2);
+    transform:translateY(-10px) rotate(1.5deg);opacity:0;visibility:hidden;transition:all .35s ease;}
+  body.open .note{transform:rotate(1.5deg);opacity:1;visibility:visible;}
+  .note h3{font-weight:400;text-transform:uppercase;opacity:.5;margin:12px 0 4px;}
+  .note h3:first-child{margin-top:0;}
+  .note ul{list-style:none;}
+  .note li a{font-family:'Archivo',sans-serif;font-weight:500;font-size:16px;line-height:1.45;}
+  .note li a:hover{text-decoration:underline;}
+
+  .switch{position:fixed;z-index:50;left:18px;bottom:16px;}
+  .switch a{padding:0 3px;} .switch a.on{text-decoration:underline;}
+
+  @media (max-width:720px){
+    body{overflow:auto;height:auto;}
+    .print{position:relative;width:auto;margin:60px 20px 0;left:auto!important;top:auto!important;}
+    .hint{display:none;}
+    .switch{position:static;padding:30px 20px;}
+  }
+</style>
+</head>
+<body>
+  <a class="corner c-left" href="index.html">IRL Estudios</a>
+  <button class="corner c-right" id="menu-btn" aria-expanded="false" aria-controls="note">Menú</button>
+
+  <a class="print" id="p-cursos" href="escuela-de-sonido.html" draggable="false">
+    <img src="assets/home-cursos.jpg" alt="Portátil con Ableton sobre un piano abierto">
+    <div class="cap"><b>Cursos</b><span>Escuela de sonido</span></div>
+  </a>
+  <a class="print" id="p-estudio" href="estudio-a.html" draggable="false">
+    <img src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
+    <div class="cap"><b>Estudio</b><span>Estudio A · Madrid</span></div>
+  </a>
+
+  <nav class="note" id="note" aria-label="Menú">
+    <h3>Escuela de Sonido</h3>
+    <ul>
+      <li><a href="produccion-musical-iniciacion.html">Producción Musical Iniciación</a></li>
+      <li><a href="produccion-musical-avanzada.html">Producción Musical Avanzada</a></li>
+      <li><a href="diseno-sonoro-audiovisual.html">Diseño Sonoro</a></li>
+      <li><a href="directo-en-ableton.html">Directo en Ableton</a></li>
+      <li><a href="opiniones.html">Opiniones</a> · <a href="inscripcion.html">Inscripción</a></li>
+    </ul>
+    <h3>Estudio</h3>
+    <ul>
+      <li><a href="estudio-a.html">Estudio A</a></li>
+      <li><a href="publicidad-audiovisual.html">Publicidad y audiovisual</a></li>
+      <li><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></li>
+    </ul>
+    <h3>Más</h3>
+    <ul>
+      <li><a href="turian-boy.html">turian boy</a> · <a href="blog.html">Blog</a> · <a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </nav>
+
+  <p class="hint">Arrastra las fotos · Pulsa para entrar</p>
+  <div class="switch">Propuesta <a href="propuesta-1.html">1</a><a href="propuesta-2.html">2</a><a href="propuesta-3.html">3</a><a href="propuesta-4.html">4</a><a class="on" href="propuesta-5.html">5</a><a href="propuesta-6.html">6</a></div>
+
+<script>
+  var btn=document.getElementById('menu-btn');
+  function setOpen(o){document.body.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'Cerrar':'Menú';}
+  btn.addEventListener('click',function(){setOpen(!document.body.classList.contains('open'));});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+
+  // Copias arrastrables: si se mueven, no se abre el enlace; si solo se pulsa, sí
+  var z=10;
+  if(window.matchMedia('(min-width:721px)').matches){
+    document.querySelectorAll('.print').forEach(function(p){
+      var sx,sy,ox,oy,moved=false,down=false;
+      p.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sy=e.clientY;ox=p.offsetLeft;oy=p.offsetTop;p.style.zIndex=++z;p.setPointerCapture(e.pointerId);});
+      p.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+        if(!moved&&Math.hypot(dx,dy)>5){moved=true;p.classList.add('dragging');}
+        if(moved){p.style.left=(ox+dx)+'px';p.style.top=(oy+dy)+'px';}});
+      p.addEventListener('pointerup',function(){down=false;p.classList.remove('dragging');});
+      p.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;}});
+    });
+  }
+</script>
+</body>
+</html>
