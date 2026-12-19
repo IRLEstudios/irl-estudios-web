@@ -30,7 +30,11 @@
   .side .foot a:hover{color:var(--ink);}
   .topbar{display:none;}
 
-  main{margin-left:var(--side);padding:6px 6px 0 0;}
+  main{padding:6px 6px 0;}
+  .hero-nav{position:absolute;z-index:3;top:18px;right:22px;left:auto;display:flex;gap:28px;font-size:14px;}
+  .hero-nav > a{font-weight:600;}
+  .hero-nav span{display:flex;gap:18px;color:rgba(255,255,255,.85);}
+  .hero-nav a:hover{color:#fff;opacity:.7;}
   section{scroll-margin-top:6px;}
 
   /* ---------- Cabecera de módulo ---------- */
@@ -145,12 +149,10 @@
 
   /* ---------- Móvil ---------- */
   @media (max-width:900px){
-    .topbar{display:flex;position:fixed;z-index:30;left:0;right:0;top:0;height:48px;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(250,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-    .topbar b{font-size:18px;letter-spacing:-.02em;}
-    .side{width:auto;right:0;top:48px;padding-top:18px;transform:translateY(-110%);transition:transform .5s var(--ease);}
-    .side .brand{display:none;}
-    body.menu .side{transform:none;}
-    main{margin-left:0;padding:54px 6px 0;}
+    .hero-nav{left:16px;right:16px;justify-content:space-between;gap:12px;font-size:13px;}
+    .hero-nav span{gap:12px;}
+    .hero-nav span a:nth-child(2),.hero-nav span a:nth-child(3){display:none;}
+    .hero h1{top:52px;left:16px;}
     .head{padding-top:64px;flex-direction:column;align-items:flex-start;}
     .head p{text-align:left;}
     .hero{height:78svh;min-height:460px;}
@@ -170,41 +172,10 @@
 </style>
 </head>
 <body>
-  <div class="topbar"><b>IRL Estudios</b><button id="menuBtn" aria-expanded="false">Menú</button></div>
-
-  <aside class="side" id="side">
-    <a class="brand" href="propuesta-9.html">IRL Estudios</a>
-    <div>
-      <h3><a href="#portada">Escuela de sonido</a></h3>
-      <ul>
-        <li><a href="#cursos" data-spy="cursos">Cursos</a></li>
-        <li><a href="#curso-iniciacion" data-course="iniciacion">Producción Iniciación</a></li>
-        <li><a href="#curso-avanzada" data-course="avanzada">Producción Avanzada</a></li>
-        <li><a href="#curso-diseno" data-course="diseno">Diseño Sonoro</a></li>
-        <li><a href="#curso-directo" data-course="directo">Directo en Ableton</a></li>
-        <li><a href="#opiniones" data-spy="opiniones">Opiniones</a></li>
-        <li><a href="#preguntas" data-spy="preguntas">Preguntas frecuentes</a></li>
-        <li><a href="inscripcion.html">Inscripción</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3><a href="estudio-a.html">Estudio</a></h3>
-      <ul>
-        <li><a href="estudio-a.html">Estudio A</a></li>
-        <li><a href="publicidad-audiovisual.html">Publicidad y audiovisual</a></li>
-        <li><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Equipo</h3>
-      <ul><li><a href="turian-boy.html">turian boy</a></li></ul>
-    </div>
-    <div class="foot"><span>Madrid</span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a><a href="blog.html">Blog</a></div>
-  </aside>
-
   <main>
     <!-- 1 · Portada -->
     <section class="hero" id="portada">
+      <nav class="hero-nav"><a href="propuesta-9.html">IRL Estudios</a><span><a href="#cursos">Cursos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="inscripcion.html">Inscríbete</a></span></nav>
       <img src="https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1786995266342-ProdInicial_Juanma_Meng-Kj4kBIRwsugHzkNFn063yVdpoujV0P.jpeg" alt="Clase de producción musical en el Estudio A de IRL Estudios">
       <h1>Escuela<br>de sonido</h1>
       <div class="bottom">
@@ -306,7 +277,6 @@
     if(e.target.closest('[data-close]')) closeCourse();
     var o=e.target.closest('[data-open]'); if(o) openCourse(o.dataset.open,true);
   });
-  document.querySelectorAll('.side a[data-course]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();closeMenu();openCourse(a.dataset.course,true);});});
   var m=location.hash.match(/^#curso-(\w+)/); if(m) openCourse(m[1],true);
 
   // ---- Opiniones ----
@@ -331,17 +301,8 @@
     });
   });
 
-  // ---- Menú lateral: resalta el módulo visible ----
-  var spies=document.querySelectorAll('.side a[data-spy]');
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
-    spies.forEach(function(a){a.classList.toggle('lit',a.dataset.spy===en.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
-  ['cursos','opiniones','preguntas'].forEach(function(id){io.observe(document.getElementById(id));});
-
-  // ---- Menú en móvil ----
-  var btn=document.getElementById('menuBtn');
-  function closeMenu(){document.body.classList.remove('menu');btn.setAttribute('aria-expanded','false');btn.textContent='Menú';}
-  btn.onclick=function(){var o=document.body.classList.toggle('menu');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Cerrar':'Menú';};
-  document.querySelectorAll('.side a[href^="#"]').forEach(function(a){a.addEventListener('click',closeMenu);});
+  // Al cambiar el #curso-… de la dirección (enlaces desde la portada) se abre su ficha
+  addEventListener('hashchange',function(){var h=location.hash.match(/^#curso-(\w+)/); if(h&&h[1]!==current) openCourse(h[1],true);});
 </script>
 </body>
 </html>
