@@ -39,6 +39,10 @@
   .tag{position:absolute;z-index:2;right:18px;bottom:14px;color:#fff;font-size:clamp(30px,3vw,52px);font-weight:500;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(0,0,0,.35);}
   .tag-top{right:auto;bottom:auto;left:18px;top:16px;}
 
+  body.going .bands{gap:0;}
+  body.going .band img{transform:scale(1.04);}
+  body.going .tag{opacity:0;transition:opacity .3s;}
+
   .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
   .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
 
@@ -95,10 +99,32 @@
 <script>
   // Al pasar por una columna se encienden sus enlaces en la barra lateral, y al revés
   var bands=document.querySelectorAll('.band'), links=document.querySelectorAll('.side a[data-band]');
-  function lit(name){links.forEach(function(l){l.classList.toggle('lit',l.dataset.band===name);});
+  function lit(name){if(going) return; links.forEach(function(l){l.classList.toggle('lit',l.dataset.band===name);});
     bands.forEach(function(b){b.style.flexGrow=name?(b.dataset.band===name?1.45:.55):'';});}
   bands.forEach(function(b){b.addEventListener('mouseenter',function(){lit(b.dataset.band);});b.addEventListener('mouseleave',function(){lit(null);});});
   links.forEach(function(l){l.addEventListener('mouseenter',function(){lit(l.dataset.band);});l.addEventListener('mouseleave',function(){lit(null);});});
+
+  // Bajar con la rueda (o deslizar hacia arriba en una pantalla táctil) sobre una foto
+  // entra en su página, igual que hacer clic: la foto se abre a todo el ancho y cambia de página.
+  var going=false, acc=0, accT=0;
+  function go(b){
+    if(going) return; lit(b.dataset.band); going=true;
+    document.body.classList.add('going');
+    bands.forEach(function(x){x.style.flexGrow=(x===b)?1:0.0001;});
+    setTimeout(function(){location.href=b.getAttribute('href');},650);
+  }
+  var wide=matchMedia('(min-width:721px)');
+  bands.forEach(function(b){
+    b.addEventListener('wheel',function(e){
+      if(!wide.matches) return;
+      var now=Date.now(); if(now-accT>400) acc=0; accT=now;
+      if(e.deltaY>0){acc+=e.deltaY; e.preventDefault(); if(acc>40) go(b);}
+    },{passive:false});
+    var y0=null;
+    b.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});
+    b.addEventListener('touchmove',function(e){if(wide.matches&&y0!==null&&y0-e.touches[0].clientY>60){y0=null;go(b);}},{passive:true});
+    b.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); go(b);});
+  });
 </script>
 </body>
 </html>
