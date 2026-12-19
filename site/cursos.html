@@ -151,8 +151,8 @@
   .ctrl button:hover{color:var(--ink);}
 
   /* ---------- 4 · Preguntas frecuentes ---------- */
-  .faq{display:grid;grid-template-columns:1fr 2fr;gap:6vw;padding:0 0 40px;}
-  .faq .aside{color:var(--soft);padding-top:14px;}
+  .faq{display:grid;grid-template-columns:2fr 1fr;gap:6vw;padding:0 0 40px;}
+  .faq .aside{order:2;color:var(--soft);padding-top:14px;text-align:right;}
   .faq .aside a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
   .faq details{border-bottom:1px solid var(--line);}
   .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:16px 0;font-size:18px;letter-spacing:-.01em;}
@@ -197,6 +197,7 @@
     .sheet .left{position:static;}
     .sheet .cols{grid-template-columns:1fr;}
     .faq{grid-template-columns:1fr;gap:10px;}
+    .faq .aside{text-align:left;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}}
 </style>
