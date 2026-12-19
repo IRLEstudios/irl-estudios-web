@@ -99,12 +99,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   /* ---------- PORTADA PARTIDA: CURSOS / ESTUDIO ---------- */
+  :root{--bar-h:44px;}
   .split{
     position:relative;
     display:flex;
     width:100%;
-    height:100vh;
-    height:100svh;
+    margin-top:var(--bar-h);
+    height:calc(100vh - var(--bar-h));
+    height:calc(100svh - var(--bar-h));
     overflow:hidden;
   }
   .split-item{
@@ -213,92 +215,92 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   body.menu-open .split-text{opacity:.3;}
 
-  /* ---------- MENÚ DESPLEGABLE ---------- */
-  .menu-wrap{
+  /* ---------- BARRA SUPERIOR ---------- */
+  .topbar{
     position:fixed;
     z-index:20;
-    top:24px;
-    left:50%;
-    transform:translateX(-50%);
-    max-width:calc(100vw - 32px);
-  }
-  .panel{
+    top:0;
+    left:0;
+    right:0;
+    height:var(--bar-h);
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    padding:0 16px;
     background:var(--paper);
-    width:fit-content;
-    max-width:100%;
-    padding:12px 14px 10px;
-    border-radius:12.8px;
-    border:1.6px solid rgba(0,0,0,0.15);
-    box-shadow:0 10px 40px rgba(0,0,0,.25);
+    border-bottom:1px solid var(--line);
   }
-  .panel-toggle{
-    display:block;
-    width:100%;
-    background:none;
-    border:0;
-    padding:0;
-    color:inherit;
-    text-align:left;
-    cursor:pointer;
-    font:inherit;
-  }
-  .panel-header{
+  .menu-btn{
+    justify-self:start;
+    width:36px;
+    height:36px;
+    margin-left:-8px;
     display:flex;
     flex-direction:column;
-    align-items:flex-start;
-    position:relative;
+    justify-content:center;
+    align-items:center;
+    gap:4px;
+    background:none;
+    border:0;
+    cursor:pointer;
+    color:var(--ink);
   }
+  /* Las tres rayitas se convierten en una X al abrir */
+  .menu-btn span{
+    display:block;
+    width:18px;
+    height:2px;
+    background:currentColor;
+    transition:transform .35s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+  }
+  body.menu-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  body.menu-open .menu-btn span:nth-child(2){opacity:0;}
+  body.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
   .brand{
+    grid-column:2;
     font-family: 'Archivo', sans-serif;
     font-weight:700;
     font-stretch:75%;
-    font-size:clamp(40px, 5.2vw, 72px);
-    letter-spacing:-0.02em;
+    font-size:21px;
+    letter-spacing:-0.01em;
     line-height:1;
     white-space:nowrap;
-    transform:scaleY(1.14);
-    transform-origin:left top;
-    margin-bottom:10px;
   }
-  .panel-meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    width:100%;
-  }
-  .chevron{
-    width:14px;
-    height:14px;
-    transition:transform .35s ease;
-  }
-  body.menu-open .chevron{transform:rotate(180deg);}
   .location{
+    grid-column:3;
+    justify-self:end;
     font-size:12px;
     font-weight:200;
     letter-spacing:0.02em;
     white-space:nowrap;
   }
 
-  /* El contenido se pliega animando la altura (0fr → 1fr) */
-  .panel-body{
-    display:grid;
-    grid-template-rows:0fr;
-    transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1);
-  }
-  body.menu-open .panel-body{grid-template-rows:1fr;}
-  .panel-body-inner{
-    overflow:hidden;
-    min-height:0;
+  /* ---------- DESPLEGABLE (bajo la barra, a la izquierda) ---------- */
+  .menu-panel{
+    position:fixed;
+    z-index:19;
+    top:var(--bar-h);
+    left:0;
+    width:min(400px, 100vw);
+    max-height:calc(100svh - var(--bar-h));
+    overflow-y:auto;
+    background:var(--paper);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:6px 16px 14px;
+    transform:translateY(-12px);
     opacity:0;
-    /* visibility evita que los enlaces plegados reciban el foco con Tab */
     visibility:hidden;
-    transition:opacity .3s ease, visibility 0s linear .45s;
+    /* visibility evita que los enlaces plegados reciban el foco con Tab */
+    transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .3s ease, visibility 0s linear .45s;
   }
-  body.menu-open .panel-body-inner{opacity:1; visibility:visible; transition:opacity .3s ease .1s, visibility 0s;}
-  .panel-body-inner > :first-child{
-    margin-top:10px;
-    border-top:1px solid var(--line-light);
+  body.menu-open .menu-panel{
+    transform:none;
+    opacity:1;
+    visibility:visible;
+    transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .3s ease, visibility 0s;
   }
+  .menu-panel > .nav-block:first-child{border-top:none;}
 
   .nav-block{
     border-top:1px solid var(--line-light);
@@ -373,13 +375,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .split-item{flex-basis:50%;}
     .split-text{left:16px; right:16px; bottom:20px;}
     .split-label{font-size:32px;}
-    .menu-wrap{top:16px; width:calc(100vw - 32px);}
-    .panel{width:100%;}
-    .brand{font-size:44px;}
+    .location{display:none;}
   }
 
   @media (prefers-reduced-motion: reduce){
-    .split-item img, .split-item img.irl-img-loaded, .split-item::after, .split-text, .split-label::after, .panel-body, .panel-body-inner, .chevron{transition:none;}
+    .split-item img, .split-item img.irl-img-loaded, .split-item::after, .split-text, .split-label::after, .menu-panel, .menu-btn span{transition:none;}
   }
 
   /* focus visibility */
@@ -416,20 +416,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="menu-backdrop" aria-hidden="true"></div>
 
-<nav class="menu-wrap" aria-label="Menú principal">
-    <div class="panel">
-      <div class="panel-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="menu-body">
-        <div class="panel-header">
-          <h1 class="brand" data-key="brand_title">IRL Estudios</h1>
-          <div class="panel-meta">
-            <svg class="chevron" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            <span class="location" data-key="location">Madrid</span>
-          </div>
-        </div>
-      </div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel">
+    <span></span><span></span><span></span>
+  </button>
+  <h1 class="brand" data-key="brand_title">IRL Estudios</h1>
+  <span class="location" data-key="location">Madrid</span>
+</header>
 
-      <div class="panel-body" id="menu-body">
-      <div class="panel-body-inner">
+<nav class="menu-panel" id="menu-panel" aria-label="Menú principal">
 
       <div class="nav-block">
         <div class="nav-title" data-key="section_1_title">Espacios</div>
@@ -479,26 +474,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a data-key="contact_ig_label" data-key-href="contact_ig_href" href="https://instagram.com" target="_blank" rel="noopener">IG</a>
         <a data-key="contact_blog_label" data-key-href="contact_blog_href" href="blog.html">Blog</a>
       </div>
-      </div>
-      </div>
-    </div>
 </nav>
 
 <script>
-// Menú plegable: empieza cerrado; al abrirlo se oscurecen las fotos.
-// Dentro del editor de /admin (iframe) empieza abierto para poder editarlo.
+// Menú desplegable: se abre con las tres rayitas; al abrirlo se oscurecen
+// las fotos. Dentro del editor de /admin (iframe) empieza abierto para
+// poder editarlo.
 (function () {
-  var toggle = document.querySelector('.panel-toggle');
+  var toggle = document.querySelector('.menu-btn');
   var backdrop = document.querySelector('.menu-backdrop');
   function setOpen(open) {
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   }
   toggle.addEventListener('click', function () {
     setOpen(!document.body.classList.contains('menu-open'));
-  });
-  toggle.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
   });
   backdrop.addEventListener('click', function () { setOpen(false); });
   document.addEventListener('keydown', function (e) {
