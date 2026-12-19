@@ -42,7 +42,6 @@
   /* Paso a Cursos: la página siguiente espera debajo y sube con un desplazamiento continuo */
   @view-transition{navigation:auto;}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;}
-  .below{position:fixed;z-index:60;left:0;top:0;width:100%;height:100%;border:0;transform:translateY(100%);visibility:hidden;background:#fafaf7;}
 
   .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
   .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
@@ -55,7 +54,7 @@
   }
 </style>
 </head>
-<body>
+<body data-page="home" data-slide=".side,.bands,.switch">
   <aside class="side">
     <a class="brand" href="index.html">IRL Estudios</a>
     <div>
@@ -97,6 +96,7 @@
 
   <div class="switch">Propuesta <a href="propuesta-2.html">2</a><a href="propuesta-3.html">3</a><a href="propuesta-4.html">4</a><a href="index.html">5</a><a href="propuesta-6.html">6</a><a href="propuesta-7.html">7</a><a href="propuesta-8.html">8</a><a class="on" href="propuesta-9.html">9</a></div>
 
+<script src="irl-shell.js"></script>
 <script>
   // Al pasar por una columna se encienden sus enlaces en la barra lateral, y al revés
   var bands=document.querySelectorAll('.band'), links=document.querySelectorAll('.side a[data-band]');
@@ -108,25 +108,12 @@
   // Bajar con la rueda (o deslizar hacia arriba en una pantalla táctil) sobre una foto
   // entra en su página, igual que hacer clic: la foto se abre a todo el ancho y cambia de página.
   var going=false, acc=0, accT=0;
-  // Cursos está "debajo" de la portada: se precarga oculta y, al bajar, las dos páginas suben juntas como un solo scroll
-  var EMBED=/[?&]embed/.test(location.search), below=null;
-  if(EMBED) document.documentElement.classList.add('embed');
-  function preload(){
-    if(EMBED||below) return;
-    below=document.createElement('iframe'); below.className='below'; below.src='cursos.html?embed'; below.setAttribute('aria-hidden','true'); below.tabIndex=-1;
-    document.body.appendChild(below);
-  }
-  addEventListener('load',function(){setTimeout(preload,400);});
-  var SLIDE={duration:900,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'};
+  // Cursos está "debajo" de la portada (irl-shell.js): al bajar, las dos se desplazan juntas, sin recargar
   function go(b){
-    if(going||EMBED) return; going=true;
+    if(going) return; going=true;
     var href=b.getAttribute('href');
-    var ready=href==='cursos.html' && below && below.contentDocument && below.contentDocument.readyState==='complete';
-    if(!ready){ location.href=href; return; }
-    try{sessionStorage.setItem('irlSlide','1');}catch(e){}
-    below.style.visibility='visible';
-    document.querySelectorAll('.side,.bands,.switch').forEach(function(el){el.animate([{transform:'translateY(0)'},{transform:'translateY(-100vh)'}],SLIDE);});
-    below.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],SLIDE).finished.then(function(){location.href=href;});
+    if(href==='cursos.html'){ IRL.toOther(); return; }
+    (IRL.embed?top:window).location.href=href;
   }
   var wide=matchMedia('(min-width:721px)');
   bands.forEach(function(b){
@@ -141,8 +128,8 @@
     b.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); go(b);});
   });
 
-  // Al volver con el botón Atrás del navegador, la portada vuelve a su estado normal
-  addEventListener('pageshow',function(e){ if(e.persisted){ going=false; document.querySelectorAll('.side,.bands,.switch').forEach(function(el){el.getAnimations().forEach(function(a){a.cancel();});}); if(below){below.getAnimations().forEach(function(a){a.cancel();}); below.style.visibility='hidden';} lit(null);} });
+  IRL.reset=function(){ going=false; acc=0; lit(null); };
+  addEventListener('pageshow',function(e){ if(e.persisted) IRL.reset(); });
 
 </script>
 </body>
