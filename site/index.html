@@ -76,7 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@200;300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@200;300;400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#232323;
@@ -133,16 +133,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* Arranca rápido y frena al final (ease-out) */
     transition:transform 1.8s cubic-bezier(.22,1,.36,1), opacity .35s;
   }
-  /* Degradado superior suave para que el texto blanco se lea sobre cualquier foto */
-  .split-item::before{
-    content:'';
-    position:absolute;
-    inset:0 0 auto 0;
-    height:35%;
-    z-index:1;
-    background:linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,0));
-    pointer-events:none;
-  }
   /* Capa que oscurece la foto (hover y menú abierto) */
   .split-item::after{
     content:'';
@@ -160,24 +150,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   body.menu-open .split-item::after{opacity:.65; transition-duration:.6s;}
   body.menu-open .split-item img{transform:scale(1);}
 
-  /* Palabra de cada mitad: arriba a la izquierda, a la misma altura en las dos */
+  /* Palabra de cada mitad: centrada, aparece al pasar el ratón */
   .split-label{
     position:absolute;
     z-index:2;
-    left:3vw;
-    top:5vh;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, calc(-50% + 10px));
     color:#fff;
-    text-shadow:0 1px 16px rgba(0,0,0,.35);
+    text-shadow:0 1px 20px rgba(0,0,0,.3);
     font-family:'Archivo', sans-serif;
-    font-weight:700;
-    font-stretch:75%;
-    font-size:clamp(30px, 3.4vw, 58px);
-    letter-spacing:-0.02em;
+    font-weight:400;
+    font-size:clamp(28px, 3vw, 52px);
+    letter-spacing:.01em;
     line-height:1;
     text-transform:uppercase;
-    transition:opacity .6s ease;
+    white-space:nowrap;
+    opacity:0;
+    transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
   }
-  body.menu-open .split-label{opacity:.3;}
+  .split-item:hover .split-label,
+  .split-item:focus-visible .split-label{
+    opacity:1;
+    transform:translate(-50%, -50%);
+  }
+  body.menu-open .split-label{opacity:0;}
+  /* En pantallas táctiles no hay "pasar el ratón": se ve siempre */
+  @media (hover: none){
+    .split-label{opacity:1; transform:translate(-50%, -50%);}
+    .split-item::after{opacity:.2;}
+  }
 
   /* ---------- BARRA SUPERIOR ---------- */
   .topbar{
@@ -337,8 +339,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 720px){
     .split{flex-direction:column;}
     .split-item{flex-basis:50%;}
-    .split-label{left:16px; top:16px;}
-    .split-label{font-size:32px;}
+    .split-label{font-size:28px;}
     .location{display:none;}
   }
 
