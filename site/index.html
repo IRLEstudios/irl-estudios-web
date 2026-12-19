@@ -128,7 +128,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      que si no sustituiría a esta transición */
   .split-item img,
   .split-item img.irl-img-loaded{
-    transition:transform 2.8s cubic-bezier(.33,0,.2,1), opacity .35s;
+    /* Arranca rápido y frena al final (ease-out) */
+    transition:transform 1.8s cubic-bezier(.22,1,.36,1), opacity .35s;
   }
   /* Degradado inferior para que el texto blanco se lea sobre cualquier foto */
   .split-item::before{
@@ -147,7 +148,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     inset:0;
     background:#000;
     opacity:0;
-    transition:opacity 2s cubic-bezier(.33,0,.2,1);
+    transition:opacity 1.4s cubic-bezier(.22,1,.36,1);
     pointer-events:none;
   }
   .split-item:hover img,
@@ -165,30 +166,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     right:3vw;
     bottom:4.5vh;
     color:#fff;
-    text-shadow:0 2px 24px rgba(0,0,0,.35);
+    text-shadow:0 1px 16px rgba(0,0,0,.35);
+    /* Línea fina encima, como los separadores del menú */
+    border-top:1px solid rgba(255,255,255,.55);
+    padding-top:14px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    column-gap:16px;
+    align-items:baseline;
     transition:opacity .6s ease;
   }
   .split-label{
-    display:block;
     font-family:'Archivo', sans-serif;
     font-weight:700;
     font-stretch:75%;
-    font-size:clamp(56px, 9vw, 180px);
-    letter-spacing:-0.03em;
-    line-height:.82;
+    font-size:clamp(30px, 3.4vw, 58px);
+    letter-spacing:-0.02em;
+    line-height:1;
     text-transform:uppercase;
-    transform:scaleY(1.14);
-    transform-origin:left bottom;
+  }
+  /* Flecha que avanza un poco al pasar el ratón */
+  .split-label::after{
+    content:'→';
+    display:inline-block;
+    margin-left:.3em;
+    font-weight:400;
+    transition:transform 1.2s cubic-bezier(.22,1,.36,1);
+  }
+  .split-item:hover .split-label::after,
+  .split-item:focus-visible .split-label::after{transform:translateX(.25em);}
+  .split-num{
+    font-family:'JetBrains Mono', ui-monospace, monospace;
+    font-weight:200;
+    font-size:13px;
+    opacity:.8;
   }
   .split-sub{
-    display:block;
-    margin-top:1.4vh;
+    grid-column:1 / -1;
+    margin-top:8px;
     font-family:'JetBrains Mono', ui-monospace, monospace;
     font-weight:400;
-    font-size:clamp(11px, .95vw, 15px);
+    font-size:clamp(11px, .85vw, 14px);
     letter-spacing:.04em;
     text-transform:uppercase;
-    opacity:.9;
+    opacity:.85;
   }
   body.menu-open .split-text{opacity:.3;}
 
@@ -351,14 +372,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .split{flex-direction:column;}
     .split-item{flex-basis:50%;}
     .split-text{left:16px; right:16px; bottom:20px;}
-    .split-label{font-size:64px;}
+    .split-label{font-size:32px;}
     .menu-wrap{top:16px; width:calc(100vw - 32px);}
     .panel{width:100%;}
     .brand{font-size:44px;}
   }
 
   @media (prefers-reduced-motion: reduce){
-    .split-item img, .split-item::after, .split-text, .panel-body, .panel-body-inner, .chevron{transition:none;}
+    .split-item img, .split-item img.irl-img-loaded, .split-item::after, .split-text, .split-label::after, .panel-body, .panel-body-inner, .chevron{transition:none;}
   }
 
   /* focus visibility */
@@ -379,13 +400,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <img data-key-src="split_cursos_image" src="assets/home-cursos.jpg" alt="Portátil con Ableton Live sobre un piano abierto en una clase de producción musical de IRL Estudios">
     <span class="split-text">
       <span class="split-label" data-key="split_cursos_label">Cursos</span>
+      <span class="split-num" aria-hidden="true">01</span>
       <span class="split-sub" data-key="split_cursos_sub">Producción musical · Diseño sonoro · Directo en Ableton</span>
     </span>
   </a>
   <a class="split-item split-estudio" data-key-href="split_estudio_href" href="estudio-a.html">
-    <img data-key-src="split_estudio_image" src="assets/hero.jpg" alt="Sintetizador Polysix y mesa de grabación Grundig TS1000 en el Estudio A de IRL Estudios">
+    <img data-key-src="split_estudio_image" src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
     <span class="split-text">
       <span class="split-label" data-key="split_estudio_label">Estudio</span>
+      <span class="split-num" aria-hidden="true">02</span>
       <span class="split-sub" data-key="split_estudio_sub">Grabación · Analógico y digital · Piano y sintetizadores</span>
     </span>
   </a>
