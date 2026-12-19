@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuestas de inicio — IRL Estudios</title>
+<link rel="icon" href="/assets/favicon-32.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#111;color:#eee;font:14px/1.4 -apple-system,system-ui,sans-serif;padding:20px;}
+  h1{font-size:15px;font-weight:600;margin-bottom:4px;}
+  p.sub{color:#888;margin-bottom:18px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:20px;}
+  a.card{display:block;color:inherit;text-decoration:none;}
+  .frame{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid #2a2a2a;border-radius:4px;background:#000;}
+  .frame iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none;}
+  .meta{display:flex;justify-content:space-between;padding:8px 2px;}
+  .meta b{font-weight:600;} .meta span{color:#888;}
+  a.card:hover .frame{border-color:#fff;}
+</style>
+</head>
+<body>
+  <h1>IRL Estudios · Propuestas de página de inicio</h1>
+  <p class="sub">Pulsa una para abrirla a pantalla completa. Dentro, el selector de abajo pasa de una a otra.</p>
+  <div class="grid">
+    <a class="card" href="propuesta-1.html"><div class="frame"><iframe src="propuesta-1.html" loading="lazy" tabindex="-1" title="Propuesta 1"></iframe></div><div class="meta"><b>1 · Díptico</b><span>Fotos a sangre, texto en las esquinas</span></div></a>
+    <a class="card" href="propuesta-2.html"><div class="frame"><iframe src="propuesta-2.html" loading="lazy" tabindex="-1" title="Propuesta 2"></iframe></div><div class="meta"><b>2 · Ficha</b><span>Rejilla editorial en papel</span></div></a>
+    <a class="card" href="propuesta-3.html"><div class="frame"><iframe src="propuesta-3.html" loading="lazy" tabindex="-1" title="Propuesta 3"></iframe></div><div class="meta"><b>3 · Revista</b><span>Fondo negro, cinta y pegatinas lima</span></div></a>
+    <a class="card" href="propuesta-4.html"><div class="frame"><iframe src="propuesta-4.html" loading="lazy" tabindex="-1" title="Propuesta 4"></iframe></div><div class="meta"><b>4 · Franjas</b><span>Menú lateral siempre visible</span></div></a>
+    <a class="card" href="propuesta-6.html"><div class="frame"><iframe src="propuesta-6.html" loading="lazy" tabindex="-1" title="Propuesta 6"></iframe></div><div class="meta"><b>6 · Ableton</b><span>Vista Arrangement</span></div></a>
+  </div>
+<script>
+  // Escala cada miniatura para que la página entera quepa en la tarjeta
+  function fit(){document.querySelectorAll('.frame').forEach(function(f){f.querySelector('iframe').style.transform='scale('+(f.clientWidth/1440)+')';});}
+  addEventListener('resize',fit); fit();
+</script>
+</body>
+</html>
