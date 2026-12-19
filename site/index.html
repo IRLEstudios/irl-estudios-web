@@ -452,7 +452,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') setOpen(false);
   });
-  if (window.self !== window.top) setOpen(true);
+  // (no en la miniatura de propuestas.html, que la carga con ?miniatura)
+  if (window.self !== window.top && !/miniatura/.test(location.search)) setOpen(true);
 })();
 </script>
 
