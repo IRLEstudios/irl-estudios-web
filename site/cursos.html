@@ -16,7 +16,8 @@
   // Llegada deslizando desde la portada: la página ya se vio entera durante el desplazamiento, sin animación de entrada
   try{ if(sessionStorage.getItem('irlSlide')){ sessionStorage.removeItem('irlSlide'); document.documentElement.classList.add('no-intro'); } }catch(e){}
   // Dentro de la portada (iframe de precarga) no se activa nada interactivo de página
-  if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');
+  // (también sin animación de entrada: ya se ve entera mientras se desliza, no debe volver a animarse al activarse)
+  if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed','no-intro');
 </script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
