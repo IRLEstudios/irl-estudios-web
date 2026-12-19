@@ -225,7 +225,7 @@
   <header class="bar">
     <a class="brand" href="propuesta-9.html">IRL Estudios</a>
     <span class="here">Escuela de sonido</span>
-    <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio-a.html">Estudio</a></nav>
+    <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
   </header>
 
 
@@ -361,19 +361,7 @@
   var fl=document.getElementById('enrollFloat');
   new IntersectionObserver(function(es){fl.classList.toggle('show',!es[0].isIntersecting && es[0].boundingClientRect.top<0);}).observe(document.getElementById('enrollTop'));
 
-  // ---- Subir estando arriba del todo: la portada baja desde arriba, como un único scroll (irl-shell.js) ----
-  var topSince=scrollY<=0?Date.now():0, acc=0, accT=0;
-  IRL.reset=function(){ acc=0; topSince=scrollY<=0?Date.now():0; };
-  addEventListener('scroll',function(){ topSince = scrollY<=0 ? (topSince||Date.now()) : 0; },{passive:true});
-  addEventListener('wheel',function(e){
-    // espera un instante arriba del todo para que la inercia del scroll no te saque sin querer
-    if(!IRL.active||scrollY>0||e.deltaY>=0||!topSince||Date.now()-topSince<300) return;
-    var now=Date.now(); if(now-accT>300) acc=0; accT=now; acc+=-e.deltaY;
-    if(acc>60){ acc=-1e9; IRL.toOther(); }
-  },{passive:true});
-  var ty=null;
-  addEventListener('touchstart',function(e){ty=(scrollY<=0)?e.touches[0].clientY:null;},{passive:true});
-  addEventListener('touchmove',function(e){ if(IRL.active&&ty!==null&&scrollY<=0&&e.touches[0].clientY-ty>70){ty=null;IRL.toOther();} },{passive:true});
+  // (subir desde arriba del todo para volver a la portada: lo hace irl-shell.js)
 
   // Al cambiar el #curso-… de la dirección (enlaces desde la portada) se abre su ficha
   addEventListener('hashchange',function(){var h=location.hash.match(/^#curso-(\w+)/); if(h&&h[1]!==current) openCourse(h[1],true);});

@@ -69,10 +69,10 @@
       </ul>
     </div>
     <div>
-      <h3><a href="estudio-a.html" data-band="estudio">Estudio</a></h3>
+      <h3><a href="estudio.html" data-band="estudio">Estudio</a></h3>
       <ul>
-        <li><a href="estudio-a.html" data-band="estudio">Estudio A</a></li>
-        <li><a href="publicidad-audiovisual.html" data-band="estudio">Publicidad y audiovisual</a></li>
+        <li><a href="estudio.html#estudio-a" data-band="estudio">Estudio A</a></li>
+        <li><a href="estudio.html#trabajos" data-band="estudio">Publicidad y audiovisual</a></li>
         <li><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener" data-band="estudio">Podcast A-7</a></li>
       </ul>
     </div>
@@ -88,7 +88,7 @@
       <img src="assets/home-cursos.jpg" alt="Portátil con Ableton sobre un piano abierto">
       <span class="tag tag-top">Cursos</span>
     </a>
-    <a class="band band-estudio" href="estudio-a.html" data-band="estudio">
+    <a class="band band-estudio" href="estudio.html" data-band="estudio">
       <img src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
       <span class="tag tag-top">Estudio</span>
     </a>
@@ -112,7 +112,7 @@
   function go(b){
     if(going) return; going=true;
     var href=b.getAttribute('href');
-    if(href==='cursos.html'){ IRL.toOther(); return; }
+    if(href==='cursos.html'||href==='estudio.html'){ IRL.toOther(href); return; }
     (IRL.embed?top:window).location.href=href;
   }
   var wide=matchMedia('(min-width:721px)');

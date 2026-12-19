@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estudio · Estudio A, trabajos y equipo — IRL Estudios</title>
+<meta name="description" content="El Estudio A de IRL Estudios en Madrid, nuestros trabajos de producción musical, publicidad y audiovisual, y el equipo.">
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Dentro de la portada (marco de precarga) no se activa nada interactivo de página
+  if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--ink:#111;--soft:#9a9a96;--line:rgba(0,0,0,.12);--bg:#fafaf7;--card:#efeee8;--accent:#1c3566;--on-accent:#fff;--ease:cubic-bezier(.22,1,.36,1);}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:14px;line-height:1.35;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+  b,strong{font-weight:600;}
+  main{padding:0 6px;}
+  section{scroll-margin-top:54px;}
+
+  /* Barra superior fina (la misma de Cursos) */
+  .bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;padding:0 18px;background:rgba(250,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .bar .brand{font-weight:600;font-size:18px;letter-spacing:-.02em;}
+  .bar .here{color:var(--soft);}
+  .bar nav{justify-self:end;display:flex;gap:18px;}
+  .bar a:hover{color:var(--soft);}
+
+  /* Cabecera de cada módulo */
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:96px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px;}
+  .head.first{padding-top:22px;}
+  .head h2{font-weight:500;font-size:clamp(34px,3.4vw,56px);line-height:1;letter-spacing:-.03em;}
+  .head p{color:var(--soft);text-align:right;max-width:520px;}
+  .headr{display:flex;align-items:center;gap:22px;}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:40px;background:var(--accent);color:var(--on-accent);font-weight:500;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s;}
+  .pill:hover{background:var(--ink);}
+  .pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+  .pill.ghost:hover{background:var(--ink);color:#fff;}
+
+  /* ---------- 1 · Estudio A: fotos en fila, a la altura de la pantalla ---------- */
+  .gallery{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:calc(100svh - 170px);min-height:380px;}
+  .gallery::-webkit-scrollbar{display:none;}
+  .gallery figure{flex:none;height:100%;aspect-ratio:3/2;scroll-snap-align:start;overflow:hidden;background:var(--card);}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease);}
+  .gallery figure:hover img{transform:scale(1.03);}
+  .gnav{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;color:var(--soft);}
+  .gnav button{color:var(--ink);}
+  .gnav button:hover{color:var(--soft);}
+  .gnav .count{font-variant-numeric:tabular-nums;}
+
+  /* ---------- 2 · Nuestros trabajos: dos fotos/botón, como la portada ---------- */
+  .works{display:flex;gap:6px;height:calc(100svh - 170px);min-height:420px;}
+  .work{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;display:block;background:#111;transition:flex-grow 1s var(--ease);}
+  .works:hover .work{flex-grow:.8;} .works .work:hover{flex-grow:1.2;}
+  .work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),opacity 1s ease;}
+  .work:hover img{transform:scale(1.03);}
+  .work img.off{opacity:0;}
+  .work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6));pointer-events:none;}
+  .work .t{position:absolute;z-index:2;left:18px;right:18px;top:16px;font-weight:500;font-size:clamp(26px,2.6vw,44px);line-height:1;letter-spacing:-.03em;}
+  .work .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-weight:400;}
+  .work .tags i{font-style:normal;font-size:13px;line-height:1;letter-spacing:0;padding:6px 11px 7px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;}
+  .work .b{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:clamp(15px,1.2vw,19px);letter-spacing:-.01em;}
+  .work .b span{max-width:460px;}
+  .work .go{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:40px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;letter-spacing:0;transition:background .25s,color .25s;}
+  .work:hover .go{background:var(--accent);color:var(--on-accent);}
+
+  /* Tira de trabajos de publicidad bajo los dos botones */
+  .strip-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0 10px;}
+  .strip-head h3{font-weight:500;font-size:18px;letter-spacing:-.01em;}
+  .strip-head a{color:var(--soft);} .strip-head a:hover{color:var(--ink);}
+  .strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .strip::-webkit-scrollbar{display:none;}
+  .strip a{flex:0 0 min(300px,70vw);scroll-snap-align:start;}
+  .strip .ph{aspect-ratio:16/10;overflow:hidden;background:var(--card);}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease);}
+  .strip a:hover img{transform:scale(1.04);}
+  .strip .cap{padding:8px 0 0;font-size:14px;}
+  .strip .cap span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px;}
+  .strip .cap span::first-letter{text-transform:uppercase;}
+
+  /* ---------- 3 · Equipo humano ---------- */
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .person{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--card);}
+  .person .ph{aspect-ratio:4/5;overflow:hidden;}
+  .person .ph img{width:100%;height:100%;object-fit:cover;display:block;}
+  .person .tx{padding:20px 22px;display:flex;flex-direction:column;gap:14px;}
+  .person h3{font-weight:500;font-size:clamp(26px,2.4vw,40px);line-height:1;letter-spacing:-.03em;}
+  .person .role{color:#6f6e69;margin-top:6px;font-size:15px;}
+  .person p{font-size:15.5px;line-height:1.42;color:#33322e;}
+  .person .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;}
+  .person .links a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:40px;box-shadow:inset 0 0 0 1px var(--ink);font-size:13px;transition:background .25s,color .25s;}
+  .person .links a:hover{background:var(--accent);color:var(--on-accent);box-shadow:none;}
+  .join{background:transparent;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;min-height:260px;}
+  .join h3{font-weight:500;font-size:clamp(26px,2.4vw,40px);line-height:1;letter-spacing:-.03em;}
+  .join p{color:var(--soft);font-size:15.5px;max-width:380px;margin-top:12px;}
+  .join .mail{font-size:clamp(16px,1.3vw,20px);text-decoration:underline;text-underline-offset:4px;}
+
+  /* Pie (el mismo de Cursos) */
+  .footer{margin-top:60px;padding:18px 18px 10px;background:var(--ink);color:#fff;}
+  .footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:rgba(255,255,255,.7);}
+  .footer .row a:hover{color:#fff;}
+  .footer .word{font-weight:600;font-size:clamp(64px,13.5vw,250px);line-height:.85;letter-spacing:-.055em;margin-top:60px;white-space:nowrap;}
+
+  @media (max-width:900px){
+    .bar{grid-template-columns:1fr auto;padding:0 14px;}
+    .bar .here{display:none;}
+    .bar nav{gap:12px;}
+    .head{padding-top:64px;flex-direction:column;align-items:flex-start;}
+    .head.first{padding-top:14px;}
+    .head p{text-align:left;}
+    .headr{flex-direction:column;align-items:stretch;gap:14px;width:100%;}
+    .headr .pill{justify-content:center;}
+    .gallery{height:56svh;min-height:0;}
+    .works{flex-direction:column;height:auto;}
+    .work{height:62svh;flex:none!important;}
+    .work .b{flex-direction:column;align-items:flex-start;}
+    .team{grid-template-columns:1fr;}
+    .person{grid-template-columns:1fr;}
+    .person .ph{aspect-ratio:1/1;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body data-page="estudio" data-slide=".bar,main">
+  <header class="bar">
+    <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+    <span class="here">Estudio</span>
+    <nav><a href="#trabajos">Trabajos</a><a href="#equipo">Equipo</a><a href="cursos.html">Cursos</a></nav>
+  </header>
+
+  <main>
+    <!-- 1 · Estudio A -->
+    <section id="estudio-a">
+      <div class="head first">
+        <h2>Estudio A</h2>
+        <div class="headr">
+          <p>Estudio de grabación y producción musical en Villaverde Alto, Madrid. Aquí se imparten los cursos y nacen los proyectos del estudio.</p>
+          <a class="pill ghost" href="https://www.canva.com/design/DAG6pmDWxkc/rGnuMHsqLRDK9aBPF_FTcQ/view?utm_content=DAG6pmDWxkc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h7bcbbc9e80" target="_blank" rel="noopener">Equipo disponible ↗</a>
+          <a class="pill" href="mailto:irlestudiosmadrid@gmail.com?subject=Estudio%20A">Reservar el estudio</a>
+        </div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <div class="gnav"><span class="count" id="gcount"></span><span><button id="gprev">Anterior</button> &nbsp;·&nbsp; <button id="gnext">Siguiente</button></span></div>
+    </section>
+
+    <!-- 2 · Nuestros trabajos -->
+    <section id="trabajos">
+      <div class="head">
+        <h2>Nuestros trabajos</h2>
+        <p>Composición, producción musical y diseño sonoro: para artistas y para marcas.</p>
+      </div>
+      <div class="works">
+        <a class="work" href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">
+          <img src="assets/estudioa-3.png" alt="Polysix en el Estudio A">
+          <span class="t">Producción musical<span class="tags"><i>Pop</i><i>Indie</i><i>Electrónica</i><i>Composición</i></span></span>
+          <span class="b"><span>Producción y composición de música pop, indie y electrónica.</span><span class="go">Escuchar en Tidal ↗</span></span>
+        </a>
+        <a class="work" href="publicidad-audiovisual.html" id="workAd">
+          <span class="t">Publicidad y audiovisual<span class="tags"><i>Spots</i><i>Cortometrajes</i><i>Moda</i><i>Diseño sonoro</i></span></span>
+          <span class="b"><span>Música y sonido para marcas como Nissan, CaixaBank, Baleària, Singularu o Ecovidrio.</span><span class="go">Ver los trabajos</span></span>
+        </a>
+      </div>
+      <div class="strip-head"><h3>Algunos trabajos de publicidad y audiovisual</h3><a href="publicidad-audiovisual.html">Ver todos con vídeo →</a></div>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <!-- 3 · Equipo humano -->
+    <section id="equipo">
+      <div class="head">
+        <h2>Equipo humano</h2>
+        <p>Las personas detrás del estudio y de la escuela.</p>
+      </div>
+      <div class="team">
+        <article class="person">
+          <div class="ph"><img src="assets/turian-boy.jpg" alt="turian boy"></div>
+          <div class="tx">
+            <div><h3>turian boy</h3><div class="role">Alex Vidal · Fundador, productor, compositor y docente</div></div>
+            <p>Compositor, <b>productor musical</b>, docente y artista multidisciplinar. En su música navega entre el pop, el indie y la electrónica, siempre con lo orgánico en el centro.</p>
+            <p>Es <b>docente de Diseño Sonoro en IED Madrid</b> y trabaja como compositor, diseñador sonoro y productor para marcas como <b>Nissan, CaixaBank, Baleària o Singularu</b>.</p>
+            <p>Con más de 10 años en producción musical y más de 5 como docente, fundó IRL Estudios como un espacio para la creación y el aprendizaje.</p>
+            <div class="links">
+              <a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Prod by turian boy ↗</a>
+              <a href="https://alexvidal4c.wixsite.com/home" target="_blank" rel="noopener">Audiovisual ↗</a>
+              <a href="https://www.instagram.com/turianboy/" target="_blank" rel="noopener">Instagram ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="join">
+          <div><h3>¿Trabajamos juntos?</h3><p>Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto.</p></div>
+          <a class="mail" href="mailto:irlestudiosmadrid@gmail.com">irlestudiosmadrid@gmail.com</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="row">
+        <span>Calle Lenguas 14 · Villaverde Alto · Madrid</span>
+        <span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a href="mailto:irlestudiosmadrid@gmail.com">Mail</a></span>
+        <span><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></span>
+      </div>
+      <div class="word">IRL Estudios</div>
+    </footer>
+  </main>
+
+<script src="irl-shell.js"></script>
+<script>
+  // Datos sacados del contenido publicado (galería del Estudio A y trabajos de publicidad)
+  var GALLERY = ["assets/estudioa-1.jpg", "assets/estudioa-2.png", "assets/estudioa-3.png", "assets/estudioa-4.jpg", "assets/estudioa-5.png", "assets/estudioa-6.png", "assets/estudioa-7.jpg", "assets/estudioa-8.png", "assets/estudioa-9.jpg", "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1788780997993-ProdInicial_Juanma_Meng_Polysix-hlB2GXj5DKgbeEHGJ5JXfSzPJryJvH.jpeg", "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1788781129611-Captura%20de%20pantalla%202026-09-07%20a%20las%2013.37.42-8mDwPHTJMCmcLBFQlr8flMNuItp96a.jpeg", "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1788780930377-Piano%20abierto-7jgg8X7sJnvIca1MtrXm4ASgbVf4IX.jpeg"];
+  var WORKS = [{"t": "Baleària - Spot Verano", "g": "Composición, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494641334-BALEARIA%201-hrfdkcpXni9GtLHPueQxcyOetmBf7y.png"}, {"t": "Nissan Micra x Aitana Bonmatí", "g": "Composición, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494781605-Bonmati-8nQ3GhE0eZ7EgpeXHLM6elmvmY8b5d.png"}, {"t": "Singularu - Gracias Mamá", "g": "Composición, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494746726-Singularu-Bk4vljG0um9lJ7COLyZnBWDAPohdiO.png"}, {"t": "CaixaBank - Carnet jove 2026", "g": "Composición", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494826097-CarnetJove-AA2DK31tWHXlgUO7mDz7ly0OqQM2ZN.png"}, {"t": "Nissan GTR", "g": "Composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496828081-GTR-crH29nIVj5XHBIul12kcmkXUrZd8ah.png"}, {"t": "Velo", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496109694-VELO-xrZWx1UPjFQ0GPGofdSYb1p3V6O5A2.png"}, {"t": "Saona - Feliz Navidad", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785495765486-SAONA-DkBjK1yDhTqqKoLlShANvc0DQE8TKi.png"}, {"t": "Corto Trece Gatos", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494750245-13GATOS-DRw4ta7kuw0IKRxdAZnfZ6z5TQNXCc.png"}, {"t": "Nautalia Viajes - Symphony of the Seas", "g": "Diseño sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496037509-NAUTALIA-sT7Ry56HZhSFDyvlZKhsMH84GiJZtV.png"}, {"t": "EcoVidrio", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785495774704-EXOVIDRIO-Yg0RcYMnpkM2yQAt8BXSujO1aN3l5R.png"}, {"t": "Consum", "g": "Edición Sonora, Diseño Sonoro, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497295017-CONSUM-TZj5fsyuF9VcgU6UsZz0j6QseykkbB.png"}, {"t": "Zona cero: autorretrato de un maltratador de océanos", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494753703-zona0-B1Q7q8zjbqMot2MoMrDdft84i8JGOP.png"}, {"t": "Baleària — Spot 2", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785494644853-BALEARIA%202-TBqfDJQYb5XXvaKBtBtFsGOOKcirhW.png"}, {"t": "Caixa Ontinyent", "g": "Diseño sonoro, Producción Musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497240172-ONTINYENT-jTQCbUTQul1XW0Rwex1JOWG6ZdpFBB.png"}, {"t": "Tank x Akoni", "g": "Diseño Sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785498484063-AKONI-b0HnherqH49iqz23EpSHEhJsinQH1j.png"}, {"t": "Corto", "g": "composición, producción musical", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497689545-CortoDavid-0imKiNAz6tbLqxidaNbVS9rqC2UqpN.png"}, {"t": "PSOE", "g": "Diseño Sonoro, Edición de sonido", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497514459-PSOE-C4URiHLfKEH1uVER2eIqlggyENAplM.png"}, {"t": "Pura Ficción — Jordán", "g": "composición, producción musical, diseño sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785496067903-JORDAN-RXyXrtCjhtrOELvUlbGhWH8qLTDffe.png"}, {"t": "Vlex", "g": "producción musical, Diseño Sonoro", "p": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/images/1785497108385-VLEX-SVYbVdknNwGL6GEv1bnNXFEUVed9Ym.png"}];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // ---- 1 · Galería del Estudio A ----
+  var gal=document.getElementById('gallery'), gcount=document.getElementById('gcount');
+  gal.innerHTML=GALLERY.map(function(src,i){return '<figure><img src="'+esc(src)+'" alt="Estudio A, foto '+(i+1)+'"'+(i>2?' loading="lazy"':'')+'></figure>';}).join('');
+  function gstep(d){var f=gal.querySelector('figure'); gal.scrollBy({left:d*(f.offsetWidth+6),behavior:'smooth'});}
+  document.getElementById('gprev').onclick=function(){gstep(-1);};
+  document.getElementById('gnext').onclick=function(){gstep(1);};
+  function gupd(){var f=gal.querySelector('figure'); var i=Math.round(gal.scrollLeft/(f.offsetWidth+6)); gcount.textContent=String(i+1).padStart(2,'0')+' / '+String(GALLERY.length).padStart(2,'0');}
+  gal.addEventListener('scroll',gupd,{passive:true}); gupd();
+
+  // ---- 2 · Publicidad: la foto del botón va pasando por las portadas de los trabajos ----
+  var ad=document.getElementById('workAd'), shots=WORKS.slice(0,8).map(function(w,i){
+    var im=document.createElement('img'); im.src=w.p; im.alt=''; if(i) im.className='off'; ad.insertBefore(im,ad.firstChild); return im;
+  }).reverse(), cur=0;
+  setInterval(function(){ if(document.hidden) return; shots[cur].classList.add('off'); cur=(cur+1)%shots.length; shots[cur].classList.remove('off'); },2600);
+
+  document.getElementById('strip').innerHTML=WORKS.map(function(w){
+    return '<a href="publicidad-audiovisual.html"><div class="ph"><img src="'+esc(w.p)+'" alt="" loading="lazy"></div><div class="cap">'+esc(w.t)+'<span>'+esc(w.g)+'</span></div></a>';
+  }).join('');
+</script>
+</body>
+</html>
