@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
   :root{--side:260px;--ink:#111;--soft:#9a9a96;--bg:#fafaf7;}
@@ -18,7 +18,7 @@
 
   /* Barra lateral fija: el menú siempre visible, en texto pequeño */
   .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px;display:flex;flex-direction:column;gap:22px;overflow:auto;}
-  .side .brand{font-weight:500;}
+  .side .brand{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;}
   .side h3{font-weight:400;margin-bottom:2px;}
   .side ul{list-style:none;padding-left:14px;}
   .side li a{color:var(--soft);transition:color .25s;}
@@ -36,7 +36,8 @@
   .bands:hover .band{flex-grow:.55;}
   .bands:hover .band:hover{flex-grow:1.45;}
   .band:hover img{transform:scale(1.04);}
-  .tag{position:absolute;right:14px;bottom:12px;color:#fff;font-size:14px;mix-blend-mode:difference;}
+  .tag{position:absolute;z-index:2;right:18px;bottom:14px;color:#fff;font-size:clamp(30px,3vw,52px);font-weight:500;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(0,0,0,.35);}
+  .tag-top{right:auto;bottom:auto;left:18px;top:16px;}
 
   .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
   .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
@@ -85,7 +86,7 @@
     </a>
     <a class="band band-estudio" href="estudio-a.html" data-band="estudio">
       <img src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
-      <span class="tag">Estudio</span>
+      <span class="tag tag-top">Estudio</span>
     </a>
   </main>
 
