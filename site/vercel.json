@@ -7,27 +7,22 @@
   "redirects": [
     {
       "source": "/espacios",
-      "destination": "/estudio-a.html",
-      "permanent": true
-    },
-    {
-      "source": "/estudio-a",
-      "destination": "/estudio-a.html",
+      "destination": "/estudio.html#estudio-a",
       "permanent": true
     },
     {
       "source": "/curso-producci(.*)n-intermedio",
-      "destination": "/produccion-musical-avanzada.html",
+      "destination": "/cursos.html#curso-avanzada",
       "permanent": true
     },
     {
       "source": "/curso-dise(.*)o-sonoro",
-      "destination": "/diseno-sonoro-audiovisual.html",
+      "destination": "/cursos.html#curso-diseno",
       "permanent": true
     },
     {
       "source": "/curso-directo-en-ableton",
-      "destination": "/directo-en-ableton.html",
+      "destination": "/cursos.html#curso-directo",
       "permanent": true
     },
     {
@@ -36,13 +31,88 @@
       "permanent": true
     },
     {
-      "source": "/turian-boy",
-      "destination": "/turian-boy.html",
+      "source": "/blog",
+      "destination": "/blog.html",
       "permanent": true
     },
     {
-      "source": "/blog",
-      "destination": "/blog.html",
+      "source": "/produccion-musical-iniciacion",
+      "destination": "/cursos.html#curso-iniciacion",
+      "permanent": true
+    },
+    {
+      "source": "/produccion-musical-iniciacion.html",
+      "destination": "/cursos.html#curso-iniciacion",
+      "permanent": true
+    },
+    {
+      "source": "/produccion-musical-avanzada",
+      "destination": "/cursos.html#curso-avanzada",
+      "permanent": true
+    },
+    {
+      "source": "/produccion-musical-avanzada.html",
+      "destination": "/cursos.html#curso-avanzada",
+      "permanent": true
+    },
+    {
+      "source": "/diseno-sonoro-audiovisual",
+      "destination": "/cursos.html#curso-diseno",
+      "permanent": true
+    },
+    {
+      "source": "/diseno-sonoro-audiovisual.html",
+      "destination": "/cursos.html#curso-diseno",
+      "permanent": true
+    },
+    {
+      "source": "/directo-en-ableton",
+      "destination": "/cursos.html#curso-directo",
+      "permanent": true
+    },
+    {
+      "source": "/directo-en-ableton.html",
+      "destination": "/cursos.html#curso-directo",
+      "permanent": true
+    },
+    {
+      "source": "/escuela-de-sonido",
+      "destination": "/cursos.html",
+      "permanent": true
+    },
+    {
+      "source": "/escuela-de-sonido.html",
+      "destination": "/cursos.html",
+      "permanent": true
+    },
+    {
+      "source": "/estudio-a",
+      "destination": "/estudio.html#estudio-a",
+      "permanent": true
+    },
+    {
+      "source": "/estudio-a.html",
+      "destination": "/estudio.html#estudio-a",
+      "permanent": true
+    },
+    {
+      "source": "/publicidad-audiovisual",
+      "destination": "/estudio.html#trabajos",
+      "permanent": true
+    },
+    {
+      "source": "/publicidad-audiovisual.html",
+      "destination": "/estudio.html#trabajos",
+      "permanent": true
+    },
+    {
+      "source": "/turian-boy",
+      "destination": "/estudio.html#equipo",
+      "permanent": true
+    },
+    {
+      "source": "/turian-boy.html",
+      "destination": "/estudio.html#equipo",
       "permanent": true
     }
   ],
@@ -50,11 +120,26 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
         {
           "key": "Content-Security-Policy-Report-Only",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.instagram.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://www.dropbox.com https://*.dropboxusercontent.com; frame-src 'self' https://www.dropbox.com https://www.youtube-nocookie.com https://www.instagram.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.public.blob.vercel-storage.com https://www.instagram.com; frame-ancestors 'self'"
