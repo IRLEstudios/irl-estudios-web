@@ -46,8 +46,9 @@
       busy=false; var w=frame.contentWindow;
       if(open){
         shown=url;
-        if(push) history.pushState({irl:url},'',url);
+        // primero el título: Google Analytics cuenta la visita al cambiar la dirección y lee el título en ese momento
         try{ document.title=frame.contentDocument.title; }catch(e){}
+        if(push) history.pushState({irl:url},'',url);
         frame.removeAttribute('aria-hidden'); frame.tabIndex=0; w.postMessage('irl:on','*'); frame.focus();
       }else{
         shown=null; document.title=ownTitle; frame.setAttribute('aria-hidden','true'); frame.tabIndex=-1;
