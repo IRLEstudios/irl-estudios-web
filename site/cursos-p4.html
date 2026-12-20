@@ -80,7 +80,7 @@
       '<div class="top"><span class="lab">'+esc(c.title)+'</span><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div>'+
       '<div class="bot"><div class="price">'+esc(c.price)+'</div><div class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div></div>';
   }).join('');
-  function open(id){ cur=id; var c=P.course(id); sin.innerHTML=P.sheetHTML(c,{next:true}); sheet.classList.add('shown'); cols.classList.add('has-open');
+  function open(id){ cur=id; var c=P.course(id); sin.innerHTML=P.sheetHTML(c,{next:true,shots:false}); sheet.classList.add('shown'); cols.classList.add('has-open');
     document.getElementById('sheetN').textContent='Curso '+(D.COURSES.indexOf(c)+1)+' de '+D.COURSES.length;
     cols.querySelectorAll('.col').forEach(function(x){x.classList.toggle('on',x.dataset.id===id);});
     history.replaceState(null,'','#curso-'+id);

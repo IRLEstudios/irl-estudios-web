@@ -81,7 +81,7 @@
       '<div class="bot"><div><div class="price">'+esc(c.price)+'</div><div class="facts">'+esc(c.dur)+' · '+esc(c.sesiones)+' · '+esc(c.formato)+'</div></div>'+
       '<div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div></div>';
   }).join('');
-  function open(id){ cur=id; sin.innerHTML=P.sheetHTML(P.course(id),{next:true}); sheet.classList.add('shown');
+  function open(id){ cur=id; sin.innerHTML=P.sheetHTML(P.course(id),{next:true,shots:false}); sheet.classList.add('shown');
     grid.querySelectorAll('.tile').forEach(function(x){x.classList.toggle('on',x.dataset.id===id);});
     setTimeout(function(){ scrollTo({top:sheet.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },150); }
   function close(){ cur=null; sheet.classList.remove('shown'); grid.querySelectorAll('.tile').forEach(function(x){x.classList.remove('on');}); }
