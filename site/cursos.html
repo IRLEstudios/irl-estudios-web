@@ -12,7 +12,7 @@
 <!-- No pintar la página hasta que exista la rejilla de cursos: así no hay un fotograma vacío al llegar desde la portada -->
 <link rel="expect" href="#courses-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="propuestas-base.css?v=3">
+<link rel="stylesheet" href="propuestas-base.css?v=4">
 <style>
   /* Página de Cursos (versión Columnas): cuatro columnas de foto fijas, con la animación de Mosaico
      (al pasar por una, las demás se oscurecen y la foto se acerca) y la ficha en ventana que sube */
@@ -36,7 +36,7 @@
 
   /* galería del estudio en deslizamiento continuo, bajo las opiniones */
   /* avanza solo; se para con el cursor encima; se puede mover con el trackpad o arrastrando; al pulsar una foto se amplía */
-  .reel{margin-top:56px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overscroll-behavior-x:contain} .reel::-webkit-scrollbar{display:none}
+  .reel{margin-top:56px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overflow-y:hidden;overscroll-behavior:auto;overscroll-behavior-x:contain} .reel::-webkit-scrollbar{display:none}
   .reel.drag{cursor:grabbing} .reel .tr{display:flex;gap:var(--g);width:max-content}
   .reel button{flex:none;display:block;padding:0;overflow:hidden;cursor:zoom-in} .reel.drag button{cursor:grabbing}
   .reel img{height:min(34svh,300px);width:auto;display:block;pointer-events:none;transition:transform 1.2s var(--ease)} .reel button:hover img{transform:scale(1.03)}
@@ -60,31 +60,34 @@
   .page .acts .btn:not(.g)::after{content:'→';display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--accent);transition:transform .6s var(--ease)}
   .page .acts .btn:not(.g):hover{background:var(--ink);transform:translateY(-1px)} .page .acts .btn:not(.g):hover::after{transform:rotate(-45deg)}
 
-  /* ---- Blog bajo las preguntas: tarjetas de foto en scroll lateral; la que tiene el cursor se agranda
-     como un artículo destacado (sin cursor, la primera queda destacada) ---- */
-  #blog{padding-bottom:80px}
-  #blog .head h2 .sub{display:inline-block;margin-left:.45em;font-size:.36em;letter-spacing:-.02em;line-height:1.1;color:var(--soft);vertical-align:.25em;max-width:12em}
-  #blog .head p a{border-bottom:1px solid currentColor} #blog .head p a:hover{color:var(--accent)}
-  .blx{display:flex;gap:var(--g);overflow-x:auto;padding:0 var(--g);height:min(60svh,540px);scrollbar-width:none;cursor:grab;user-select:none;overscroll-behavior-x:contain} .blx::-webkit-scrollbar{display:none}
-  .blx.drag{cursor:grabbing}
-  .blx a{position:relative;flex:0 0 clamp(240px,21vw,320px);overflow:hidden;color:#fff;transition:flex-basis .9s var(--ease)}
-  .blx a:hover,.blx:not(:hover) a.ft{flex-basis:clamp(420px,46vw,680px)}
-  .blx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.6s var(--ease),filter .6s}
-  .blx:hover a:not(:hover) img{filter:brightness(.72) saturate(.85)} .blx a:hover img{transform:scale(1.03)}
-  .blx a::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.66),transparent 58%),linear-gradient(to bottom,rgba(0,0,0,.3),transparent 30%);pointer-events:none}
-  .blx .k{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:14px;display:flex;gap:6px;flex-wrap:wrap}
-  .blx .k i{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .blx .bt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:16px}
-  .blx b{display:block;font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;line-height:1.05;text-shadow:0 1px 18px rgba(0,0,0,.35);transition:font-size .9s var(--ease)}
-  .blx a:hover b,.blx:not(:hover) a.ft b{font-size:clamp(26px,2.6vw,40px)}
-  .blx .ex{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .9s var(--ease),opacity .5s} .blx .ex>div{overflow:hidden}
-  .blx .ex p{padding-top:12px;max-width:520px;color:rgba(255,255,255,.88);font-size:15px;line-height:1.4}
-  .blx .ex span{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500}
-  .blx a:hover .ex,.blx:not(:hover) a.ft .ex{grid-template-rows:1fr;opacity:1;transition-delay:.15s}
-  .blx a.all{display:flex;flex-direction:column;justify-content:space-between;padding:16px var(--pad);background:var(--accent)} .blx a.all::after{display:none}
-  .blx a.all b{font-size:clamp(26px,2.4vw,38px);text-shadow:none} .blx a.all span{font-size:26px;transition:transform .6s var(--ease)} .blx a.all:hover span{transform:translateX(8px)}
-  .blctl{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 0;color:var(--soft)} .blctl button{color:var(--ink)} .blctl button:hover{color:var(--accent)}
-  @media (max-width:900px){#blog .head h2 .sub{display:block;margin:10px 0 0;font-size:.42em;vertical-align:0}.blx{height:62svh}.blx a,.blx a:hover,.blx:not(:hover) a.ft{flex-basis:80vw}.blx .ex{grid-template-rows:1fr;opacity:1}}
+  /* ---- Blog bajo las preguntas: cuatro propuestas ligeras (cursos.html?blog=1…4) ---- */
+  #blog{padding:56px var(--pad) 72px}
+  .bh{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+  .bh h2{font-weight:500;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em;line-height:1}
+  .bh h2 span{margin-left:.5em;font-size:.55em;letter-spacing:-.015em;color:var(--soft)}
+  .bh a{font-weight:500;transition:color .3s} .bh a:hover{color:var(--accent)}
+  /* 1 · Lista breve: los 4 últimos, solo texto */
+  .bk1 a{display:grid;grid-template-columns:44px minmax(0,1fr) 160px 24px;gap:var(--pad);align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);transition:color .3s}
+  .bk1 a .n,.bk1 a .c{color:var(--soft);font-size:14px} .bk1 a b{font-weight:500;font-size:19px;letter-spacing:-.02em} .bk1 a .go{text-align:right;transition:transform .5s var(--ease)}
+  .bk1 a:hover{color:var(--accent)} .bk1 a:hover .go{transform:translateX(4px)}
+  /* 2 · Tarjetas de texto en scroll lateral, del mismo tamaño, se ponen azules como las opiniones */
+  .bk2{display:flex;gap:var(--g);overflow-x:auto;overflow-y:hidden;margin:16px calc(var(--pad)*-1) 0;padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain} .bk2::-webkit-scrollbar{display:none}
+  .bk2 a{flex:0 0 min(300px,78vw);min-height:190px;display:flex;flex-direction:column;gap:10px;padding:14px var(--pad) 16px;background:var(--card);transition:background .35s,color .35s}
+  .bk2 small{color:var(--soft);transition:color .35s} .bk2 b{font-weight:500;font-size:19px;letter-spacing:-.02em;line-height:1.15} .bk2 p{font-size:14px;line-height:1.4;color:#55544f;transition:color .35s} .bk2 .go{margin-top:auto}
+  .bk2 a:hover{background:var(--accent);color:#fff} .bk2 a:hover small,.bk2 a:hover p{color:rgba(255,255,255,.8)}
+  .bk2ctl{display:flex;justify-content:flex-end;gap:14px;padding-top:10px} .bk2ctl button:hover{color:var(--accent)}
+  /* 3 · Cinta: los títulos pasan en una línea, como un teletipo */
+  .bk3{overflow:hidden;margin:0 calc(var(--pad)*-1);padding:16px 0;border-bottom:1px solid var(--line)}
+  .bk3 .tr{display:flex;width:max-content;animation:tick 60s linear infinite} .bk3:hover .tr{animation-play-state:paused}
+  .bk3 a{display:flex;align-items:baseline;gap:12px;padding:0 28px;white-space:nowrap;font-weight:500;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.025em;transition:color .3s}
+  .bk3 a small{font-weight:400;font-size:13px;letter-spacing:0;color:var(--soft)} .bk3 a::after{content:'✳';margin-left:28px;color:var(--soft);font-size:.6em} .bk3 a:hover{color:var(--accent)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  /* 4 · Tres columnas de texto: el último de cada tema */
+  .bk4{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
+  .bk4 a{display:flex;flex-direction:column;gap:8px;padding:16px 0 0;border-top:1px solid transparent;transition:color .3s}
+  .bk4 small{color:var(--soft)} .bk4 b{font-weight:500;font-size:20px;letter-spacing:-.025em;line-height:1.12} .bk4 p{font-size:14px;line-height:1.4;color:#55544f} .bk4 .go{font-weight:500}
+  .bk4 a:hover{color:var(--accent)} .bk4 a:hover .go{text-decoration:underline}
+  @media (max-width:900px){.bk1 a{grid-template-columns:30px 1fr 20px}.bk1 a .c{display:none}.bk4{grid-template-columns:1fr}}
 
   /* botón Inscríbete: esquinas redondeadas, brillo que lo recorre de vez en cuando, punto «en directo» y flecha en círculo */
   .big{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 14px 34px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease),box-shadow .5s}
@@ -152,7 +155,7 @@
     </section>
 
     <section id="blog">
-      <div class="head"><h2>Blog <span class="sub">Empieza ya a aprender con nuestro blog</span></h2><p>Lo que enseñamos en clase, por escrito.<br><a href="blog.html">Ver todos los artículos →</a></p></div>
+      <div class="bh"><h2>Blog<span>Empieza ya a aprender con nuestro blog</span></h2><a href="blog.html">Ver todos los artículos →</a></div>
       <div id="blogIn"></div>
     </section>
 
@@ -166,7 +169,7 @@
   <div class="page" id="page" role="dialog" aria-label="Información del curso" data-own-scroll></div>
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=4"></script>
+<script src="propuestas-paginas.js?v=5"></script>
 <script src="irl-shell.js?v=3"></script>
 <script>
   var P=IRLP, D=P.D, esc=P.esc;
@@ -231,22 +234,24 @@
   })();
   P.faq2(document.getElementById('faq'),document.getElementById('pane'));
 
-  // ---- Blog: tarjetas en scroll lateral; la que tiene el cursor se agranda ----
+  // ---- Blog: cuatro propuestas ligeras (cursos.html?blog=1, 2, 3 o 4) ----
   (function(){
-    var B=D.BLOG, el=document.getElementById('blogIn');
-    el.innerHTML='<div class="blx" id="blx" data-own-scroll>'+B.map(function(b,i){ return '<a href="'+b.h+'"'+(i?'':' class="ft"')+'><img src="'+b.img+'" alt="" loading="lazy"><div class="k"><i>'+esc(b.cat)+'</i><i>'+esc(b.lv)+'</i></div><div class="bt"><b>'+esc(b.t)+'</b><div class="ex"><div><p>'+esc(b.ex)+'</p><span>Leer artículo →</span></div></div></div></a>'; }).join('')+
-      '<a class="all" href="blog.html"><b>Todos los artículos del blog</b><span>→</span></a></div>'+
-      '<div class="blctl"><span>'+B.length+' artículos</span><span><button id="blp">← Anterior</button> &nbsp; <button id="bln">Siguiente →</button></span></div>';
-    var r=document.getElementById('blx');
-    function st(d){ r.scrollBy({left:d*r.clientWidth*.6,behavior:'smooth'}); }
-    document.getElementById('blp').onclick=function(){st(-1);}; document.getElementById('bln').onclick=function(){st(1);};
-    // arrastrar con el ratón sin que el clic abra el artículo
-    var down=false,x0=0,l0=0,moved=false;
-    r.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; down=true; moved=false; x0=e.clientX; l0=r.scrollLeft; });
-    addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-x0; if(Math.abs(dx)>5){ moved=true; r.classList.add('drag'); } if(moved) r.scrollLeft=l0-dx; });
-    addEventListener('pointerup',function(){ down=false; r.classList.remove('drag'); });
-    r.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
-    r.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    var B=D.BLOG, v=(location.search.match(/[?&]blog=(\d)/)||[])[1]||'1', el=document.getElementById('blogIn'), h='';
+    if(v==='2'){
+      h='<div class="bk2" id="bk2">'+B.map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+' · '+esc(b.lv)+'</small><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>'+
+        '<div class="bk2ctl"><button data-d="-1">← Anterior</button><button data-d="1">Siguiente →</button></div>';
+    } else if(v==='3'){
+      var one=B.map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+'</small>'+esc(b.t)+'</a>'; }).join('');
+      h='<div class="bk3"><div class="tr">'+one+one+'</div></div>';
+    } else if(v==='4'){
+      var seen={}, pick=[]; B.forEach(function(b){ if(!seen[b.cat]){ seen[b.cat]=1; pick.push(b); } }); B.forEach(function(b){ if(pick.length<3&&pick.indexOf(b)<0) pick.push(b); });
+      h='<div class="bk4">'+pick.slice(0,3).map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+' · '+esc(b.lv)+'</small><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>';
+    } else {
+      h='<div class="bk1">'+B.slice(0,4).map(function(b,i){ return '<a href="'+b.h+'"><span class="n">'+P.pad(i+1)+'</span><b>'+esc(b.t)+'</b><span class="c">'+esc(b.cat)+'</span><span class="go">→</span></a>'; }).join('')+'</div>';
+    }
+    el.innerHTML=h;
+    var r=document.getElementById('bk2');
+    if(r) el.querySelectorAll('.bk2ctl button').forEach(function(bt){ bt.onclick=function(){ r.scrollBy({left:+bt.dataset.d*r.clientWidth*.7,behavior:'smooth'}); }; });
   })();
   P.float(); P.mail();
 </script>

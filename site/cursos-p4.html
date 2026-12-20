@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="propuestas-base.css">
+<link rel="stylesheet" href="propuestas-base.css?v=4">
 <style>
   /* Propuesta 4 · Columnas (versión elegida): cuatro columnas de foto fijas, con la animación de Mosaico
      (al pasar por una, las demás se oscurecen y la foto se acerca) y la ficha en ventana que sube */
@@ -33,7 +33,7 @@
 
   /* galería del estudio en deslizamiento continuo, bajo las opiniones */
   /* avanza solo; se para con el cursor encima; se puede mover con el trackpad o arrastrando; al pulsar una foto se amplía */
-  .reel{margin-top:56px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overscroll-behavior-x:contain} .reel::-webkit-scrollbar{display:none}
+  .reel{margin-top:56px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overflow-y:hidden;overscroll-behavior:auto;overscroll-behavior-x:contain} .reel::-webkit-scrollbar{display:none}
   .reel.drag{cursor:grabbing} .reel .tr{display:flex;gap:var(--g);width:max-content}
   .reel button{flex:none;display:block;padding:0;overflow:hidden;cursor:zoom-in} .reel.drag button{cursor:grabbing}
   .reel img{height:min(34svh,300px);width:auto;display:block;pointer-events:none;transition:transform 1.2s var(--ease)} .reel button:hover img{transform:scale(1.03)}
