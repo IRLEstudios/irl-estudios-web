@@ -79,7 +79,7 @@
     return '<div class="band" data-id="'+c.id+'" id="curso-'+c.id+'"><span class="n">'+P.pad(i+1)+'</span><div class="mid"><h3>'+esc(c.title)+'</h3><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div>'+
       '<div class="meta"><div class="price">'+esc(c.price)+'</div><div class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div>'+
       '<div class="ph"><img src="'+c.img+'" alt="" decoding="async"></div></div>'+
-      '<div class="unfold" id="s-'+c.id+'"><div>'+P.sheetHTML(c,{next:true})+'</div></div>';
+      '<div class="unfold" id="s-'+c.id+'"><div>'+P.sheetHTML(c,{next:true,shots:false})+'</div></div>';
   }).join('');
   function open(id,force){ var b=document.getElementById('curso-'+id), s=document.getElementById('s-'+id), o=force||!s.classList.contains('shown');
     bands.querySelectorAll('.unfold').forEach(function(x){x.classList.remove('shown');}); bands.querySelectorAll('.band').forEach(function(x){x.classList.remove('on');});

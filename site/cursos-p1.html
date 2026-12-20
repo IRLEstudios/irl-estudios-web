@@ -77,7 +77,7 @@
     return '<div class="item" data-id="'+c.id+'" id="curso-'+c.id+'"><div class="strip"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high">'+
       '<span class="lab t">'+esc(c.title)+'</span><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div><span class="lab p">'+esc(c.price)+'</span></div>'+
       '<div class="line"><span>'+P.pad(i+1)+'</span><span>'+P.LEVEL[c.id]+'</span><span>'+esc(c.sesiones)+'</span><span class="du">'+esc(c.dur)+'</span><span class="fo">'+esc(c.formato)+' · grupos de 4</span><span class="go">+</span></div>'+
-      '<div class="unfold"><div>'+P.sheetHTML(c,{next:true})+'</div></div></div>';
+      '<div class="unfold"><div>'+P.sheetHTML(c,{next:true,shots:false})+'</div></div></div>';
   }).join('');
   function toggle(it,force){ var u=it.querySelector('.unfold'), o=force!==undefined?force:!u.classList.contains('shown');
     list.querySelectorAll('.item').forEach(function(x){ x.classList.remove('on'); x.querySelector('.unfold').classList.remove('shown'); });
