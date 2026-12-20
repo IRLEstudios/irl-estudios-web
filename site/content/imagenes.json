@@ -1,0 +1,24 @@
+{
+  "portada_cursos": "assets/galeria/analogicas-adripiano-ordenatop-menosbrillo.jpg",
+  "portada_estudio": "assets/galeria/analogicas-diego-piano.jpg",
+  "curso_iniciacion": "assets/galeria/analogicas-diego-piano.jpg",
+  "curso_avanzada": "assets/curso-avanzada-2.jpg",
+  "curso_diseno": "assets/diseno-sonoro.jpg",
+  "curso_directo": "assets/galeria/analogicas-cables-pantall.jpg",
+  "galeria_estudio": [
+    "assets/galeria/joaco-estudioa-tascam.jpg",
+    "assets/galeria/joaco-estudioa-piano.jpg",
+    "assets/galeria/analogicas-polysix2.jpg",
+    "assets/galeria/analogicas-polysix1.jpg",
+    "assets/galeria/joaco-estudioa-alexgt.jpg",
+    "assets/galeria/joaco-estudioa-piano-gt.jpg",
+    "assets/galeria/joaco-mg-4418.jpg",
+    "assets/galeria/joaco-estudioa.jpg",
+    "assets/galeria/joaco-mg-4354.jpg",
+    "assets/galeria/analogicas-prodinicial-juanma-meng-polysix.jpg",
+    "assets/galeria/joaco-salon1.jpg",
+    "assets/galeria/analogicas-piano-abierto.jpg"
+  ],
+  "equipo_turian": "assets/turian-boy.jpg",
+  "encuadres": {}
+}

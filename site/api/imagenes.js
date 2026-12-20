@@ -1,0 +1,29 @@
+// Imágenes de la web nueva (portada, Cursos, Estudio) elegidas desde el /admin.
+// Se sirve como JavaScript que se carga de forma bloqueante antes de pintar
+// la página, para que las fotos salgan ya correctas (sin parpadeo ni doble
+// descarga). Lo que se guarda en el admin es la página de contenido
+// "imagenes" (api/content.js); aquí solo se lee.
+const { head } = require('@vercel/blob');
+const { IS_PREVIEW, blobPath } = require('./_env');
+
+async function readBlobJson(key) {
+  const info = await head(key).catch(() => null);
+  if (!info || !info.url) return null;
+  const url = info.url + (info.url.includes('?') ? '&' : '?') + '_v=' + (info.uploadedAt ? new Date(info.uploadedAt).getTime() : Date.now());
+  const r = await fetch(url, { cache: 'no-store' });
+  return r.ok ? r.json() : null;
+}
+
+module.exports = async (req, res) => {
+  let data = {};
+  try { data = Object.assign({}, require('../content/imagenes.json')); } catch (e) {}
+  try {
+    const live = await readBlobJson('content/imagenes.json');
+    const prev = IS_PREVIEW ? await readBlobJson(blobPath('content/imagenes.json')) : null;
+    Object.assign(data, live, prev);
+  } catch (e) { /* si Blob falla, se quedan las de fábrica */ }
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  // La CDN la guarda 30 s: tras guardar en el admin, el cambio sale en menos de un minuto.
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=600');
+  res.status(200).send('window.IRLIMG=' + JSON.stringify(data).replace(/</g, '\\u003c') + ';');
+};

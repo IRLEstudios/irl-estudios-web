@@ -1,0 +1,306 @@
+[
+ {
+  "src": "assets/galeria/joaco-estudioa.jpg",
+  "min": "assets/galeria/min/joaco-estudioa.jpg",
+  "nombre": "EstudioA",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-estudioa-alexgt.jpg",
+  "min": "assets/galeria/min/joaco-estudioa-alexgt.jpg",
+  "nombre": "EstudioA_AlexGt",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-estudioa-piano-gt.jpg",
+  "min": "assets/galeria/min/joaco-estudioa-piano-gt.jpg",
+  "nombre": "EstudioA_Piano+GT",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-estudioa-piano.jpg",
+  "min": "assets/galeria/min/joaco-estudioa-piano.jpg",
+  "nombre": "EstudioA_Piano",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-estudioa-tascam.jpg",
+  "min": "assets/galeria/min/joaco-estudioa-tascam.jpg",
+  "nombre": "EstudioA_Tascam",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-salon1.jpg",
+  "min": "assets/galeria/min/joaco-salon1.jpg",
+  "nombre": "Salón1",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-mg-4354.jpg",
+  "min": "assets/galeria/min/joaco-mg-4354.jpg",
+  "nombre": "_MG_4354",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/joaco-mg-4418.jpg",
+  "min": "assets/galeria/min/joaco-mg-4418.jpg",
+  "nombre": "_MG_4418",
+  "carpeta": "Joaco",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-3162-14.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-3162-14.jpg",
+  "nombre": "ALEJANDRO V500T 3162_14",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1349
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-3162-15.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-3162-15.jpg",
+  "nombre": "ALEJANDRO V500T 3162_15",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1349
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-3162-16.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-3162-16.jpg",
+  "nombre": "ALEJANDRO V500T 3162_16",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1349
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-3162-17.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-3162-17.jpg",
+  "nombre": "ALEJANDRO V500T 3162_17",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1349
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-3162-21.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-3162-21.jpg",
+  "nombre": "ALEJANDRO V500T 3162_21",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1349
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-ahu-6073-1.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-ahu-6073-1.jpg",
+  "nombre": "ALEJANDRO V500T AHU 6073_1",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-alejandro-v500t-ahu-6073-8.jpg",
+  "min": "assets/galeria/min/analogicas-alejandro-v500t-ahu-6073-8.jpg",
+  "nombre": "ALEJANDRO V500T AHU 6073_8",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-alex-ultramax-3169.jpg",
+  "min": "assets/galeria/min/analogicas-alex-ultramax-3169.jpg",
+  "nombre": "ALEX ULTRAMAX 3169",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/analogicas-adripiano-ordenatop-menosbrillo.jpg",
+  "min": "assets/galeria/min/analogicas-adripiano-ordenatop-menosbrillo.jpg",
+  "nombre": "AdriPiano_OrdenaTOP_MenosBrillo",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1347
+ },
+ {
+  "src": "assets/galeria/analogicas-borja-pantalla.jpg",
+  "min": "assets/galeria/min/analogicas-borja-pantalla.jpg",
+  "nombre": "Borja_Pantalla",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-cables-pantall.jpg",
+  "min": "assets/galeria/min/analogicas-cables-pantall.jpg",
+  "nombre": "Cables_Pantall",
+  "carpeta": "Analógicas",
+  "w": 1818,
+  "h": 1228
+ },
+ {
+  "src": "assets/galeria/analogicas-diego-gtac.jpg",
+  "min": "assets/galeria/min/analogicas-diego-gtac.jpg",
+  "nombre": "Diego_GTAC",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-diego-piano.jpg",
+  "min": "assets/galeria/min/analogicas-diego-piano.jpg",
+  "nombre": "Diego_Piano",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1333
+ },
+ {
+  "src": "assets/galeria/analogicas-gtac-volca.jpg",
+  "min": "assets/galeria/min/analogicas-gtac-volca.jpg",
+  "nombre": "GTAC_Volca",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1352
+ },
+ {
+  "src": "assets/galeria/analogicas-juanma-pantalla.jpg",
+  "min": "assets/galeria/min/analogicas-juanma-pantalla.jpg",
+  "nombre": "Juanma_Pantalla",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-meng-pantalla.jpg",
+  "min": "assets/galeria/min/analogicas-meng-pantalla.jpg",
+  "nombre": "Meng_Pantalla",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-micro-piano-2.jpg",
+  "min": "assets/galeria/min/analogicas-micro-piano-2.jpg",
+  "nombre": "Micro_Piano 2",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-micro-piano.jpg",
+  "min": "assets/galeria/min/analogicas-micro-piano.jpg",
+  "nombre": "Micro_Piano",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-piano-abierto.jpg",
+  "min": "assets/galeria/min/analogicas-piano-abierto.jpg",
+  "nombre": "Piano abierto",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1350
+ },
+ {
+  "src": "assets/galeria/analogicas-poly-ocristo.jpg",
+  "min": "assets/galeria/min/analogicas-poly-ocristo.jpg",
+  "nombre": "Poly_Ocristo",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-polysix1.jpg",
+  "min": "assets/galeria/min/analogicas-polysix1.jpg",
+  "nombre": "Polysix1",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-polysix2.jpg",
+  "min": "assets/galeria/min/analogicas-polysix2.jpg",
+  "nombre": "Polysix2",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-prodinicial-juanma-meng.jpg",
+  "min": "assets/galeria/min/analogicas-prodinicial-juanma-meng.jpg",
+  "nombre": "ProdInicial_Juanma_Meng",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-prodinicial-juanma-meng-polysix.jpg",
+  "min": "assets/galeria/min/analogicas-prodinicial-juanma-meng-polysix.jpg",
+  "nombre": "ProdInicial_Juanma_Meng_Polysix",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/galeria/analogicas-spring-tascam-manos.jpg",
+  "min": "assets/galeria/min/analogicas-spring-tascam-manos.jpg",
+  "nombre": "Spring_Tascam_Manos",
+  "carpeta": "Analógicas",
+  "w": 2000,
+  "h": 1356
+ },
+ {
+  "src": "assets/diseno-sonoro.jpg",
+  "min": "assets/galeria/min/otras-de-la-web-diseno-sonoro.jpg",
+  "nombre": "Diseño sonoro (web)",
+  "carpeta": "Otras de la web",
+  "w": 1818,
+  "h": 1228
+ },
+ {
+  "src": "assets/curso-avanzada-2.jpg",
+  "min": "assets/galeria/min/otras-de-la-web-curso-avanzada-2.jpg",
+  "nombre": "Curso avanzada (web)",
+  "carpeta": "Otras de la web",
+  "w": 2421,
+  "h": 1641
+ },
+ {
+  "src": "assets/turian-boy.jpg",
+  "min": "assets/galeria/min/otras-de-la-web-turian-boy.jpg",
+  "nombre": "turian boy (web)",
+  "carpeta": "Otras de la web",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "src": "assets/hero.jpg",
+  "min": "assets/galeria/min/otras-de-la-web-hero.jpg",
+  "nombre": "Portada antigua (web)",
+  "carpeta": "Otras de la web",
+  "w": 2421,
+  "h": 1641
+ },
+ {
+  "src": "assets/opiniones.png",
+  "min": "assets/galeria/min/otras-de-la-web-opiniones.jpg",
+  "nombre": "Opiniones (web)",
+  "carpeta": "Otras de la web",
+  "w": 900,
+  "h": 610
+ }
+]

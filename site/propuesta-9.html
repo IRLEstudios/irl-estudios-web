@@ -46,6 +46,8 @@
     .side .logo{margin-top:40px;}
   }
 </style>
+<script src="/api/imagenes"></script>
+<script src="irl-imagenes.js?v=1"></script>
 </head>
 <body data-page="home" data-slide=".side,.bands">
   <aside class="side">
@@ -56,14 +58,15 @@
 
   <main class="bands">
     <a class="band band-cursos" href="cursos.html" data-band="cursos">
-      <img src="assets/home-cursos.jpg" alt="Portátil con Ableton sobre un piano abierto">
+      <img data-img-slot="portada_cursos" data-default="assets/galeria/analogicas-adripiano-ordenatop-menosbrillo.jpg" alt="Portátil con Ableton sobre un piano abierto">
       <span class="tag tag-top">Cursos</span>
     </a>
     <a class="band band-estudio" href="estudio.html" data-band="estudio">
-      <img src="assets/produccion-iniciacion.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
+      <img data-img-slot="portada_estudio" data-default="assets/galeria/analogicas-diego-piano.jpg" alt="Manos tocando el piano del Estudio A de IRL Estudios">
       <span class="tag tag-top">Estudio</span>
     </a>
   </main>
+  <script>IRLIMGapply()</script>
 
 
 <script src="irl-shell.js?v=5"></script>
