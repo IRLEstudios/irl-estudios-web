@@ -20,10 +20,8 @@
   .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px;display:flex;flex-direction:column;overflow:auto;}
   .side .brand{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;}
   .side .logo{display:block;width:118px;margin-top:auto;} .side .logo img{display:block;width:100%;height:auto;}
-  .side .contact{margin-top:18px;border-top:1px solid var(--ink);}
-  .side .contact a{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(17,17,17,.14);font-size:15px;transition:color .3s;}
-  .side .contact a span:last-child{color:var(--soft);transition:color .3s,transform .5s cubic-bezier(.22,1,.36,1);}
-  .side .contact a:hover{color:#1c3566;} .side .contact a:hover span:last-child{color:#1c3566;transform:translate(2px,-2px);}
+  .side .contact{margin-top:18px;display:flex;gap:8px;color:var(--soft);}
+  .side .contact a{transition:color .25s;} .side .contact a:hover{color:var(--ink);}
 
   /* Dos columnas verticales que se reparten el ancho */
   .bands{position:fixed;left:var(--side);right:0;top:0;bottom:0;display:flex;flex-direction:row;gap:6px;padding:6px 6px 6px 0;}
@@ -53,10 +51,7 @@
   <aside class="side">
     <h1 class="brand"><a href="index.html">IRL Estudios</a></h1>
     <a class="logo" href="index.html" aria-label="IRL Estudios, inicio"><img src="assets/logo-irl.png" alt="Logo de IRL Estudios" width="640" height="474"></a>
-    <nav class="contact">
-      <a data-mail href="#"><span>Escríbenos</span><span>↗</span></a>
-      <a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
-    </nav>
+    <nav class="contact"><a data-mail href="#">Escríbenos</a><span>|</span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a></nav>
   </aside>
 
   <main class="bands">
