@@ -1048,5 +1048,71 @@
       "src": "https://www.instagram.com/p/CGFPHi8K2-T/",
       "p": "assets/estudio/spot-24.jpg"
     }
+  ],
+  "blog": [
+    {
+      "t": "Efectos de audio: qué son y cómo usarlos bien",
+      "h": "blog-efectos-de-audio.html",
+      "lv": "Nivel Inicial",
+      "cat": "Producción Musical",
+      "ex": "Paneo, EQ, reverb, delay, compresión, distorsión, chorus, phaser y flanger — y cómo aplicarlos por inserto o por envío.",
+      "img": "assets/estudio/estudio-a-12.jpg"
+    },
+    {
+      "t": "Cómo detectar la tonalidad de una canción",
+      "h": "blog-detectar-tonalidad.html",
+      "lv": "Nivel Inicial",
+      "cat": "Producción Musical",
+      "ex": "Un método propio, paso a paso, para averiguar de oído en qué tonalidad está cualquier canción — con guía en PDF y vídeo de ejemplo.",
+      "img": "assets/blog/tonalidad-video-poster.jpg"
+    },
+    {
+      "t": "Sound selection: cómo elegir el sonido correcto para tu canción",
+      "h": "blog-sound-selection.html",
+      "lv": "Nivel Avanzado",
+      "cat": "Producción Musical",
+      "ex": "Qué es el sound selection, en qué fijarte al elegir un sonido, y cómo usar el espacio frecuencial y estéreo para que tu canción suene sólida.",
+      "img": "assets/estudio/estudio-a-07.jpg"
+    },
+    {
+      "t": "Warping en Ableton: qué es y cómo sacarle partido",
+      "h": "blog-warping-ableton.html",
+      "lv": "Nivel Intermedio",
+      "cat": "Producción Musical",
+      "ex": "Los 5 modos de warp de Ableton y cuándo usar cada uno, más un tip práctico para conseguir transitorios más tight en batería.",
+      "img": "assets/estudio/estudio-a-10.jpg"
+    },
+    {
+      "t": "Cómo generar un espacio sonoro en tu mezcla",
+      "h": "blog-espacio-sonoro.html",
+      "lv": "Nivel Intermedio",
+      "cat": "Diseño Sonoro",
+      "ex": "Los tres ejes del espacio sonoro y cómo intensidad, posición estéreo, ecualización y reverb dan profundidad a tu mezcla.",
+      "img": "assets/estudio/estudio-a-04.jpg"
+    },
+    {
+      "t": "Audio branding: qué es y por qué importa",
+      "h": "blog-audio-branding.html",
+      "lv": "Nivel Inicial",
+      "cat": "Diseño Sonoro",
+      "ex": "Qué es el audio branding, sus elementos (audio logo, jingle, claim sonoro, voz de marca...) y por qué el sonido es tan importante como la imagen de una marca.",
+      "img": "assets/estudio/estudio-a-11.jpg"
+    },
+    {
+      "t": "Tipologías de samples para diseño sonoro",
+      "h": "blog-tipologias-samples.html",
+      "lv": "Nivel Inicial",
+      "cat": "Diseño Sonoro",
+      "ex": "Atmósferas, whooshes, foley, hard effects, seres vivos y sonidos melódicos o percusivos: los tipos de sample que forman cualquier banco de sonidos.",
+      "img": "assets/estudio/estudio-a-09.jpg"
+    },
+    {
+      "t": "Iniciación al Mix & Mastering",
+      "h": "blog-mix-mastering.html",
+      "lv": "Nivel Avanzado",
+      "cat": "Producción Musical",
+      "ex": "Mezcla estática y dinámica, tipos de EQ, compresión y reverb, y cómo combinar limitador y clipper en mastering para ganar volumen sin perder pegada.",
+      "img": "assets/estudio/estudio-a-01.jpg"
+    }
   ]
 }

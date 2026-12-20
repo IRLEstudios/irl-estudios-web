@@ -43,7 +43,7 @@
   function botones() { var s = !!sucio(); $('#vxSave').disabled = !s; $('#vxDiscard').disabled = !s; if (s && !/Guardando/.test($('#vxStatus').textContent)) estado('Cambios sin guardar'); }
   function tip() {
     $('#vxTip').innerHTML = modoAct === 'editar'
-      ? 'Pulsa cualquier texto para escribir (Esc o «Listo» para terminar) o una foto para cambiarla o encuadrarla. En las listas aparecen ↑ ↓ ＋ ✕; en canciones y spots, al pulsar el título salen también los botones del audio o del vídeo. Para abrir una ficha o un desplegable pulsa fuera del texto, o cambia a <b>Navegar</b>.'
+      ? 'Pulsa cualquier texto para escribir (Esc o «Listo» para terminar) o una foto para cambiarla o encuadrarla. En las listas aparecen ↑ ↓ ＋ ✕ y las tarjetas (canciones, spots, blog) se pueden <b>arrastrar</b> para ordenarlas; en canciones y spots, al pulsar el título salen también los botones del audio o del vídeo. Para abrir una ficha o un desplegable pulsa fuera del texto, o cambia a <b>Navegar</b>.'
       : 'Modo navegar: la web funciona como la verán los visitantes. Vuelve a <b>Editar</b> para cambiar textos y fotos.';
   }
   function pintarBarra() {
@@ -69,26 +69,28 @@
     var h = u.split('#'), base = h[0], hash = h[1] ? '#' + h[1] : '';
     return base + (base.indexOf('?') > -1 ? '&' : '?') + 'editar=1&imgdraft=1&txtdraft=1&_=' + Date.now() + hash;
   }
-  function cargarPagina(u) { urlAct = u; borradores(); oyentes = []; $('#vxFrame').src = conParams(u); pintarBarra(); }
+  function cargarPagina(u) { cerrarMenu(); urlAct = u; borradores(); oyentes = []; $('#vxFrame').src = conParams(u); pintarBarra(); }
 
   // Recarga la página manteniendo dónde estabas (scroll, ficha abierta, desplegable).
   function recargar() {
-    var fr = $('#vxFrame'), w = fr.contentWindow, y = 0, sc = 0, eq = false, url;
+    var fr = $('#vxFrame'), w = fr.contentWindow, y = 0, sc = 0, eq = false, url, filas = {}, FILAS = ['rs', 'rp', 'bk2', 'optrack'];
     try {
       y = w.scrollY; var s = w.document.querySelector('.page .sc'); sc = s ? s.scrollTop : 0;
+      FILAS.forEach(function (id) { var f = w.document.getElementById(id); if (f) filas[id] = f.scrollLeft; });
       var e = w.document.getElementById('eqBtn'); eq = !!(e && e.getAttribute('aria-expanded') === 'true');
       var hash = w.location.hash;
       if (/^#curso-/.test(hash) && !w.document.body.classList.contains('pg')) hash = ''; // ficha ya cerrada
       url = w.location.pathname + w.location.search + hash;
     } catch (err) { url = urlAct; }
-    borradores(); oyentes = [];
+    borradores(); oyentes = []; cerrarMenu();
     fr.onload = function () {
       fr.onload = null;
       setTimeout(function () {
         try {
           var w2 = fr.contentWindow;
           if (eq) { var b = w2.document.getElementById('eqBtn'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }
-          w2.scrollTo(0, y); var s2 = w2.document.querySelector('.page .sc'); if (s2) s2.scrollTop = sc;
+          w2.scrollTo({ top: y, behavior: 'instant' }); var s2 = w2.document.querySelector('.page .sc'); if (s2) s2.scrollTop = sc;
+          Object.keys(filas).forEach(function (id) { var f = w2.document.getElementById(id); if (f) { var sn = f.style.scrollSnapType; f.style.scrollSnapType = 'none'; f.scrollLeft = filas[id]; setTimeout(function () { f.style.scrollSnapType = sn; }, 50); } });
         } catch (err) {}
       }, 350);
     };
@@ -102,12 +104,33 @@
   function vacio(m) {
     if (typeof m === 'string') return 'Nuevo texto';
     if (m && typeof m === 'object' && !Array.isArray(m)) {
-      var o = {}; Object.keys(m).forEach(function (k) { o[k] = /^(p|src|v|img|href|d)$/.test(k) ? null : vacio(m[k]); }); return o;
+      var o = {}; Object.keys(m).forEach(function (k) { o[k] = /^(p|src|v|img|href|h|d)$/.test(k) ? null : vacio(m[k]); }); return o;
     }
     if (Array.isArray(m)) return m.length ? [vacio(m[0])].concat(m.length > 1 && typeof m[1] === 'string' ? [''] : []) : [];
     if (m && typeof m === 'object') { var o = {}; Object.keys(m).forEach(function (k) { o[k] = vacio(m[k]); }); return o; }
     return m;
   }
+
+  // ---------- Menú flotante (uno solo a la vez) ----------
+  // Se cierra al pulsar fuera (en el admin o dentro de la página), con Esc, al hacer scroll o al abrir otro.
+  var menuAct = null;
+  function cerrarMenu() { if (menuAct) { menuAct.remove(); menuAct = null; } }
+  function menu(titulo, ops, r, alElegir) {
+    cerrarMenu();
+    var fr = $('#vxFrame').getBoundingClientRect();
+    var pop = document.createElement('div'); pop.className = 'vx-pop';
+    pop.innerHTML = '<b>' + titulo + '</b>' + ops.map(function (o) { return '<button data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+    document.body.appendChild(pop); menuAct = pop;
+    pop.style.left = Math.min(innerWidth - pop.offsetWidth - 8, Math.max(8, fr.left + r.x + Math.min(r.w / 2, 40))) + 'px';
+    pop.style.top = Math.min(innerHeight - pop.offsetHeight - 8, Math.max(8, fr.top + r.y + Math.min(r.h / 2, 40))) + 'px';
+    pop.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+    pop.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cerrarMenu(); alElegir(b.dataset.o); };
+  }
+  document.addEventListener('mousedown', cerrarMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenu(); });
+  addEventListener('resize', cerrarMenu);
+  addEventListener('wheel', cerrarMenu, { passive: true });
+  function moverEn(arr, i, j) { j = Math.max(0, Math.min(arr.length - 1, j)); if (i === j) return false; arr.splice(j, 0, arr.splice(i, 1)[0]); return true; }
 
   // ---------- API para la capa de la página (/irl-editor.js) ----------
   window.IRLEd = {
@@ -119,12 +142,21 @@
     texto: function (path, v) { poner(IRLTxtUI.cfg(), path, v); borradores(); botones(); },
     valor: function (path) { return coger(IRLTxtUI.cfg(), path); },
     enlace: function (path, v) { poner(IRLTxtUI.cfg(), path, v || null); botones(); recargar(); },
+    cerrarMenu: cerrarMenu,
+    // Arrastrar y soltar: mueve el elemento liPath a la posición «a» de su lista (textos o imágenes).
+    mover: function (liPath, a) {
+      var img = liPath.indexOf('img:') === 0, p = partes(img ? liPath.slice(4) : liPath), i = p.pop();
+      var arr = img ? IRLImgUI.cfg()[p[0]] : coger(IRLTxtUI.cfg(), p.join('.'));
+      if (!Array.isArray(arr) || !moverEn(arr, i, a)) return;
+      botones(); recargar();
+    },
     lista: function (liPath, op) {
       var p = partes(liPath), i = p.pop(), arr = coger(IRLTxtUI.cfg(), p.join('.'));
       if (!Array.isArray(arr)) return;
       if (op === 'up' && i > 0) arr.splice(i - 1, 0, arr.splice(i, 1)[0]);
       else if (op === 'down' && i < arr.length - 1) arr.splice(i + 1, 0, arr.splice(i, 1)[0]);
       else if (op === 'add') arr.splice(i + 1, 0, vacio(arr[i]));
+      else if (op === 'pos') { var n = prompt('¿A qué posición lo mueves? (1 a ' + arr.length + ')', i + 1); if (n === null || !(+n > 0)) return; if (!moverEn(arr, i, Math.round(+n) - 1)) return; }
       else if (op === 'del') { if (!confirm('¿Quitar este elemento?')) return; arr.splice(i, 1); }
       else return;
       botones(); recargar();
@@ -133,55 +165,36 @@
       if (slot.indexOf('txt:') === 0) return imagenTxt(slot.slice(4), r);
       var cfg = IRLImgUI.cfg(), p = slot.split('.'), lista = p.length > 1, i = lista ? +p[1] : -1;
       var src = lista ? cfg[p[0]][i] : cfg[slot];
-      var fr = $('#vxFrame').getBoundingClientRect();
-      var pop = document.createElement('div'); pop.className = 'vx-pop';
       var ops = [['cambiar', 'Cambiar foto…'], ['enc', 'Encuadre…']];
-      if (lista) ops = ops.concat([['antes', '← Moverla antes'], ['despues', 'Moverla después →'], ['anadir', '＋ Añadir fotos después'], ['quitar', '✕ Quitarla']]);
-      pop.innerHTML = '<b>' + (lista ? (p[0] === 'opiniones_fotos' ? 'Opiniones' : 'Galería') + ' · foto ' + (i + 1) : 'Foto') + '</b>' + ops.map(function (o) { return '<button data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('');
-      document.body.appendChild(pop);
-      var x = fr.left + r.x + Math.min(r.w / 2, 40), y = fr.top + r.y + Math.min(r.h / 2, 40);
-      pop.style.left = Math.min(innerWidth - pop.offsetWidth - 8, Math.max(8, x)) + 'px';
-      pop.style.top = Math.min(innerHeight - pop.offsetHeight - 8, Math.max(8, y)) + 'px';
-      function fuera(e) { if (!pop.contains(e.target)) cerrar(); }
-      function cerrar() { pop.remove(); document.removeEventListener('mousedown', fuera, true); }
-      setTimeout(function () { document.addEventListener('mousedown', fuera, true); }, 0);
+      if (lista) ops = ops.concat([['antes', '← Moverla antes'], ['despues', 'Moverla después →'], ['pos', '⇢ Moverla a la posición…'], ['anadir', '＋ Añadir fotos después'], ['quitar', '✕ Quitarla']]);
       function hecho() { botones(); recargar(); }
-      pop.onclick = function (e) {
-        var b = e.target.closest('button'); if (!b) return; cerrar();
+      menu((lista ? (p[0] === 'opiniones_fotos' ? 'Opiniones' : 'Galería') + ' · foto ' + (i + 1) : 'Foto'), ops, r, function (o) {
         var L = lista ? cfg[p[0]] : null;
-        switch (b.dataset.o) {
+        switch (o) {
           case 'cambiar': IRLImgUI.elegir({ multiple: false, actual: [src] }, function (sel) { if (lista) L[i] = sel[0]; else cfg[slot] = sel[0]; hecho(); }); break;
           case 'enc': IRLImgUI.encuadre(src, hecho); break;
-          case 'antes': if (i > 0) { L.splice(i - 1, 0, L.splice(i, 1)[0]); hecho(); } break;
-          case 'despues': if (i < L.length - 1) { L.splice(i + 1, 0, L.splice(i, 1)[0]); hecho(); } break;
+          case 'antes': if (moverEn(L, i, i - 1)) hecho(); break;
+          case 'despues': if (moverEn(L, i, i + 1)) hecho(); break;
+          case 'pos': var n = prompt('¿A qué posición la mueves? (1 a ' + L.length + ')', i + 1); if (n !== null && +n > 0 && moverEn(L, i, Math.round(+n) - 1)) hecho(); break;
           case 'anadir': IRLImgUI.elegir({ multiple: true, actual: [] }, function (sel) { L.splice.apply(L, [i + 1, 0].concat(sel)); hecho(); }); break;
           case 'quitar': if (L.length <= 1) { alert('Tiene que quedar al menos una foto.'); return; } if (confirm('¿Quitar esta foto?')) { L.splice(i, 1); hecho(); } break;
         }
-      };
+      });
     }
   };
 
   // Portadas de canciones y spots: se guardan con los textos (canciones.N.img / spots.N.p).
   function imagenTxt(path, r) {
-    var actual = coger(IRLTxtUI.cfg(), path), fr = $('#vxFrame').getBoundingClientRect();
-    var pop = document.createElement('div'); pop.className = 'vx-pop';
+    var actual = coger(IRLTxtUI.cfg(), path);
     var ops = [['cambiar', 'Elegir de la biblioteca…'], ['url', 'Pegar dirección de imagen…']];
     if (actual) ops.push(['enc', 'Encuadre…'], ['quitar', '✕ Quitar portada']);
-    pop.innerHTML = '<b>Portada</b>' + ops.map(function (o) { return '<button data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('');
-    document.body.appendChild(pop);
-    pop.style.left = Math.min(innerWidth - pop.offsetWidth - 8, Math.max(8, fr.left + r.x + Math.min(r.w / 2, 40))) + 'px';
-    pop.style.top = Math.min(innerHeight - pop.offsetHeight - 8, Math.max(8, fr.top + r.y + Math.min(r.h / 2, 40))) + 'px';
-    function fuera(e) { if (!pop.contains(e.target)) cerrar(); }
-    function cerrar() { pop.remove(); document.removeEventListener('mousedown', fuera, true); }
-    setTimeout(function () { document.addEventListener('mousedown', fuera, true); }, 0);
     function poner2(v) { poner(IRLTxtUI.cfg(), path, v); botones(); recargar(); }
-    pop.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return; cerrar();
-      if (b.dataset.o === 'cambiar') IRLImgUI.elegir({ multiple: false, actual: actual ? [actual] : [] }, function (sel) { poner2(sel[0]); });
-      else if (b.dataset.o === 'url') { var u = prompt('Dirección de la imagen (https://…):', actual || ''); if (u !== null && u.trim()) poner2(u.trim()); }
-      else if (b.dataset.o === 'enc') IRLImgUI.encuadre(actual, function () { botones(); recargar(); });
-      else if (b.dataset.o === 'quitar') { if (confirm('¿Quitar la portada? Se verá el título en su lugar.')) poner2(null); }
-    };
+    menu('Portada', ops, r, function (o) {
+      if (o === 'cambiar') IRLImgUI.elegir({ multiple: false, actual: actual ? [actual] : [] }, function (sel) { poner2(sel[0]); });
+      else if (o === 'url') { var u = prompt('Dirección de la imagen (https://…):', actual || ''); if (u !== null && u.trim()) poner2(u.trim()); }
+      else if (o === 'enc') IRLImgUI.encuadre(actual, function () { botones(); recargar(); });
+      else if (o === 'quitar') { if (confirm('¿Quitar la portada? Se verá el título en su lugar.')) poner2(null); }
+    });
   }
 
   // ---------- Mostrar / ocultar ----------

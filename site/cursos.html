@@ -162,7 +162,7 @@
 
 <script src="propuestas-paginas.js?v=17"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=6"></script>
+<script src="irl-imagenes.js?v=7"></script>
 <script src="irl-shell.js?v=5"></script>
 <script src="irl-contacto.js?v=1"></script>
 <script>
@@ -233,7 +233,8 @@
   // ---- Blog: tarjetas de texto en scroll lateral; se ponen azules como las opiniones ----
   (function(){
     var B=D.BLOG, el=document.getElementById('blogIn');
-    el.innerHTML='<div class="bk2" id="bk2">'+B.map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+' · '+esc(b.lv)+'</small><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>'+
+    // data-li / data-drag / data-ed / data-lk: marcas para el editor visual del admin (blog.N en «textos»)
+    el.innerHTML='<div class="bk2" id="bk2">'+B.map(function(b,i){ var Q='blog.'+i; return '<a href="'+esc(b.h||'#blog')+'" data-li="'+Q+'" data-drag data-lk="'+Q+'.h:🔗 Enlace del artículo"><small>'+P.X(Q+'.cat',esc(b.cat),'line')+' · '+P.X(Q+'.lv',esc(b.lv),'line')+'</small><b'+P.E(Q+'.t','line')+'>'+esc(b.t)+'</b><p'+P.E(Q+'.ex','line')+'>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>'+
       '<div class="bk2ctl"><button data-d="-1">← Anterior</button><button data-d="1">Siguiente →</button></div>';
     var r=document.getElementById('bk2');
     el.querySelectorAll('.bk2ctl button').forEach(function(bt){ bt.onclick=function(){ r.scrollBy({left:+bt.dataset.d*r.clientWidth*.7,behavior:'smooth'}); }; });

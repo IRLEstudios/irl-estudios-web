@@ -32,7 +32,14 @@
     '#irl-ed-bar{position:fixed;z-index:2147483646;display:none;gap:2px;background:#232323;border-radius:8px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 12px/1 ui-monospace,Menlo,monospace}',
     '#irl-ed-bar button{all:unset;cursor:pointer;color:#eaeaea;padding:6px 8px;border-radius:5px;white-space:nowrap}',
     '#irl-ed-bar button:hover{background:rgba(255,255,255,.16)}', '#irl-ed-bar i.s{width:1px;background:rgba(255,255,255,.25);margin:2px 3px}',
-    'x-e{display:inline}'
+    'x-e{display:inline}',
+    'html.irl-ed-on [data-drag]{cursor:grab}',
+    '[data-drag].irl-ed-src{opacity:.3!important}',
+    '#irl-ed-ghost,#irl-ed-ghost *{pointer-events:none!important}',
+    '#irl-ed-ghost{position:fixed;z-index:2147483647;pointer-events:none;opacity:.9;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-2deg) scale(.92);transform-origin:0 0}',
+    '[data-drag].irl-ed-antes{box-shadow:inset 5px 0 0 #3a5bd9!important}',
+    '[data-drag].irl-ed-despues{box-shadow:inset -5px 0 0 #3a5bd9!important}',
+    'html.irl-ed-arrastrando,html.irl-ed-arrastrando *{cursor:grabbing!important;user-select:none!important}'
   ].join('\n');
   (document.head || html).appendChild(st);
   function modo() { html.classList.toggle('irl-ed-on', A.modo() === 'editar'); if (A.modo() !== 'editar') terminar(); }
@@ -47,7 +54,7 @@
     if (t === 'block') h += '<button data-c="insertUnorderedList" title="Lista">• Lista</button>';
     var lk = activo.closest('[data-lk]');
     if (lk) lk.getAttribute('data-lk').split('|').forEach(function (x) { var k = x.indexOf(':'); h += (h ? '<i class="s"></i>' : '') + '<button data-k="' + x.slice(0, k) + '" title="Cambiar la dirección">' + x.slice(k + 1) + '</button>'; });
-    if (li) h += (h ? '<i class="s"></i>' : '') + '<button data-l="up" title="Mover antes">↑</button><button data-l="down" title="Mover después">↓</button><button data-l="add" title="Añadir otro debajo">＋</button><button data-l="del" title="Quitar">✕</button>';
+    if (li) h += (h ? '<i class="s"></i>' : '') + '<button data-l="up" title="Mover antes">↑</button><button data-l="down" title="Mover después">↓</button><button data-l="pos" title="Mover a una posición concreta">⇢ Nº</button><button data-l="add" title="Añadir otro debajo">＋</button><button data-l="del" title="Quitar">✕</button>';
     h += '<i class="s"></i><button data-c="fin" title="Terminar (Esc)">Listo</button>';
     bar.innerHTML = h; if (!bar.parentNode) document.body.appendChild(bar);
     bar.style.display = 'flex';
@@ -145,6 +152,7 @@
   function parar(e) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
   window.addEventListener('click', function (e) {
     if (bar.contains(e.target)) return;
+    if (tragarClic) { parar(e); tragarClic = false; return; } // clic que llega al soltar un arrastre
     var ed = A.modo() === 'editar';
     if (ed) {
       if (activo && activo.contains(e.target)) { e.stopPropagation(); e.stopImmediatePropagation(); if (e.target.closest('a')) e.preventDefault(); return; }
@@ -160,7 +168,7 @@
         return;
       }
       if (activo) terminar();
-      if (e.target.closest('[data-song],[data-spot]')) { parar(e); return; }
+      if (e.target.closest('[data-song],[data-spot],[data-drag]')) { parar(e); return; }
     }
     // En los dos modos: los enlaces a otras páginas de la web siguen dentro del editor.
     var a = e.target.closest('a[href]');
@@ -169,6 +177,71 @@
       if (href && href.charAt(0) !== '#' && !/^(mailto|tel|javascript):/.test(href)) { var u2 = conParams(a.href); if (u2) { parar(e); location.href = u2; } }
     }
   }, true);
+  // El menú del admin (fotos, portadas) se cierra al pulsar en la página, con Esc o al hacer scroll.
+  window.addEventListener('pointerdown', function (e) { if (!bar.contains(e.target)) A.cerrarMenu(); }, true);
+  window.addEventListener('scroll', function () { A.cerrarMenu(); }, { passive: true }); // solo la página (la galería se mueve sola)
+  window.addEventListener('wheel', function () { A.cerrarMenu(); }, { passive: true, capture: true });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') A.cerrarMenu(); }, true);
+
+  // ---------- Arrastrar tarjetas para ordenarlas (canciones, spots, blog) ----------
+  var dr = null, tragarClic = false;
+  function listaDe(el) { return el.getAttribute('data-li').replace(/\.\d+$/, ''); }
+  function indice(el) { return +el.getAttribute('data-li').match(/\d+$/)[0]; }
+  function limpiarMarcas() { document.querySelectorAll('.irl-ed-antes,.irl-ed-despues').forEach(function (x) { x.classList.remove('irl-ed-antes', 'irl-ed-despues'); }); }
+  window.addEventListener('pointerdown', function (e) {
+    if (A.modo() !== 'editar' || e.button !== 0) return;
+    var c = e.target.closest('[data-drag]'); if (!c || (activo && c.contains(activo))) return;
+    dr = { el: c, x: e.clientX, y: e.clientY, on: false, cont: c.parentElement };
+    e.stopPropagation();
+  }, true);
+  function auto() {
+    if (!dr || !dr.on) return;
+    var r = dr.cont.getBoundingClientRect(), v = 0;
+    if (dr.cx < r.left + 70) v = -Math.max(4, (r.left + 70 - dr.cx) / 3); else if (dr.cx > r.right - 70) v = Math.max(4, (dr.cx - r.right + 70) / 3);
+    if (v) { dr.cont.scrollLeft += v; marcarDestino(dr.cx, dr.cy); }
+    requestAnimationFrame(auto);
+  }
+  function marcarDestino(x, y) {
+    limpiarMarcas(); dr.dest = null;
+    var t = document.elementFromPoint(x, y); t = t && t.closest('[data-drag]');
+    if (!t || listaDe(t) !== listaDe(dr.el)) return;
+    var r = t.getBoundingClientRect(), despues = x > r.left + r.width / 2;
+    if (t !== dr.el) t.classList.add(despues ? 'irl-ed-despues' : 'irl-ed-antes');
+    dr.dest = { i: indice(t), despues: despues };
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (!dr) return;
+    dr.cx = e.clientX; dr.cy = e.clientY;
+    if (!dr.on) {
+      if (Math.abs(e.clientX - dr.x) + Math.abs(e.clientY - dr.y) < 8) return;
+      dr.on = true; terminar(); A.cerrarMenu();
+      var r = dr.el.getBoundingClientRect(), g = dr.el.cloneNode(true);
+      g.id = 'irl-ed-ghost'; g.removeAttribute('data-li'); g.removeAttribute('data-drag'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+      dr.dx = e.clientX - r.left; dr.dy = e.clientY - r.top; dr.g = g; document.body.appendChild(g);
+      dr.el.classList.add('irl-ed-src'); html.classList.add('irl-ed-arrastrando');
+      dr.snap = dr.cont.style.scrollSnapType; dr.cont.style.scrollSnapType = 'none'; // si no, el desplazamiento automático vuelve a encajar
+      requestAnimationFrame(auto);
+    }
+    dr.g.style.left = (e.clientX - dr.dx * .92) + 'px'; dr.g.style.top = (e.clientY - dr.dy * .92) + 'px';
+    marcarDestino(e.clientX, e.clientY);
+    e.preventDefault();
+  }, true);
+  function soltar() {
+    if (!dr) return;
+    var d = dr; dr = null;
+    if (!d.on) return;
+    tragarClic = true; setTimeout(function () { tragarClic = false; }, 50);
+    d.cont.style.scrollSnapType = d.snap || '';
+    d.g.remove(); d.el.classList.remove('irl-ed-src'); html.classList.remove('irl-ed-arrastrando'); limpiarMarcas();
+    if (!d.dest) return;
+    var de = indice(d.el), a = d.dest.i + (d.dest.despues ? 1 : 0);
+    if (de < a) a--;
+    if (a !== de) A.mover(d.el.getAttribute('data-li'), a);
+  }
+  window.addEventListener('pointerup', soltar, true);
+  window.addEventListener('pointercancel', soltar, true);
+  window.addEventListener('dragstart', function (e) { if (A.modo() === 'editar') e.preventDefault(); }, true);
+
   // Que arrastrar o pulsar sobre textos en edición no active los gestos de la página.
   ['pointerdown', 'mousedown'].forEach(function (ev) {
     window.addEventListener(ev, function (e) { if (A.modo() === 'editar' && (bar.contains(e.target) || e.target.closest('[data-ed],[data-im]'))) e.stopPropagation(); }, true);
