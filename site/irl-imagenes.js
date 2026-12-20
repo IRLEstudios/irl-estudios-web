@@ -17,6 +17,32 @@
       if(D.BLOG) D.BLOG.forEach(function(b){ var i=old.indexOf(b.img); if(i>-1&&D.GALLERY[i]) b.img=D.GALLERY[i]; });
     }
   }
+  // ---- Textos (window.IRLTXT, página "textos" del admin; ?txtdraft = borrador del admin) ----
+  var T=window.IRLTXT||{};
+  if(/[?&]txtdraft/.test(location.search)){ try{ var dt=JSON.parse(localStorage.getItem('irl-txt-draft')||'null'); if(dt) T=dt; }catch(e){} }
+  window.IRLTXT=T;
+  if(P&&D){
+    var g=T.general||{};
+    if(g.conv) P.CONV=g.conv;
+    if(g.boton_cursos_t||g.boton_cursos_s) P.BIG='<b>'+(g.boton_cursos_t||'Inscríbete')+' <i>→</i></b><span>'+(g.boton_cursos_s||'')+'</span>';
+    if(g.boton_estudio_t||g.boton_estudio_s) P.BIGE='<b>'+(g.boton_estudio_t||'')+' <i>→</i></b><span>'+(g.boton_estudio_s||'')+'</span>';
+    if(T.cursos&&D.COURSES) D.COURSES.forEach(function(c){
+      var x=T.cursos[c.id]; if(!x) return;
+      ['title','frase','price','dur','formato','plazas','sesiones','lede','incluye','temario','metodologia','teacher','price_full','note','dossier','faq'].forEach(function(k){ if(x[k]!=null) c[k]=x[k]; });
+      if(x.cta_label&&c.cta) c.cta.label=x.cta_label;
+      if(x.tags&&P.TAGS) P.TAGS[c.id]=x.tags;
+      if(x.nivel&&P.LEVEL) P.LEVEL[c.id]=x.nivel;
+    });
+    if(T.faq&&T.faq.length) D.FAQ=T.faq;
+    if(T.opiniones&&T.opiniones.length) D.OPINIONES=T.opiniones;
+    if(T.equipo&&T.equipo.length) D.EQUIP=T.equipo;
+  }
+  var H=T.html||{};
+  function textos(root){
+    (root.querySelectorAll?root:document).querySelectorAll('[data-txt]').forEach(function(el){
+      var v=H[el.getAttribute('data-txt')]; if(v!=null&&el.innerHTML!==v) el.innerHTML=v;
+    });
+  }
   // Huecos fijos en el HTML: <img data-img-slot="clave">
   function slots(root){
     (root.querySelectorAll?root:document).querySelectorAll('img[data-img-slot]').forEach(function(im){
@@ -32,8 +58,9 @@
     if(z>1.001){ im.style.scale=z; im.style.transformOrigin=x+'% '+y+'%'; var p=im.parentNode; if(p&&p.style&&getComputedStyle(p).overflow==='visible') p.style.overflow='hidden'; }
     else { im.style.scale=''; }
   }
-  function scan(root){ slots(root); (root.querySelectorAll?root:document).querySelectorAll('img').forEach(frame); if(root.tagName==='IMG') frame(root); }
+  function scan(root){ textos(root); slots(root); (root.querySelectorAll?root:document).querySelectorAll('img').forEach(frame); if(root.tagName==='IMG') frame(root); }
   window.IRLIMGapply=function(){ scan(document); };
+  scan(document);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ scan(document); });
   new MutationObserver(function(ms){ ms.forEach(function(m){
     if(m.type==='attributes'){ frame(m.target); return; }
