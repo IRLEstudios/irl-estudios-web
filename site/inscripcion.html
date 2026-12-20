@@ -55,155 +55,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#232323;
-    --paper:#eaeaea;
-    --line-light:rgba(0,0,0,0.15);
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:#000;
-    color:var(--ink);
-    font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-weight:300;
-    line-height:1.5;
-    min-height:100vh;
-  }
-  .hero-bg{display:block; width:100%; height:100%; object-fit:cover;}
-
-  .wrap{
-    position:relative;
-    z-index:1;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    padding:28px;
-    pointer-events:none;
-  }
-  .col{width:min(620px, 94vw); pointer-events:auto;}
-
-  .back{
-    display:inline-block;
-    font-family:'Inter Tight', sans-serif;
-    font-weight:600;
-    font-size:12px;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-    color:#fff;
-    text-decoration:none;
-    margin-bottom:14px;
-  }
-  .back:hover{opacity:0.7;}
-
-  .panel{
-    background:var(--paper);
-    border:1.6px solid var(--line-light);
-    border-radius:12.8px;
-    padding:28px 30px;
-  }
-
-  h1{
-    font-family:'Archivo', sans-serif;
-    font-weight:700;
-    font-stretch:75%;
-    font-size:26px;
-    letter-spacing:-0.01em;
-    margin-bottom:6px;
-  }
-  .meta{font-size:13px; margin-bottom:4px;}
-  .meta b{font-weight:700;}
-  .dossier-link{
-    display:inline-block;
-    margin-top:10px;
-    margin-bottom:16px;
-    font-size:12.5px;
-    font-weight:700;
-    text-decoration:underline;
-    color:var(--ink);
-  }
-
-  .divider{border-top:1px solid var(--line-light); margin:16px 0;}
-
-  .field{margin-bottom:16px;}
-  .field label{
-    display:block;
-    font-size:13px;
-    font-weight:400;
-    margin-bottom:6px;
-  }
-  .field .hint{font-size:11.5px; color:rgba(0,0,0,0.55); margin-bottom:6px; display:block;}
-  .field input[type=text], .field input[type=email], .field input[type=tel], .field textarea{
-    width:100%;
-    font-family:inherit;
-    font-size:13.5px;
-    padding:9px 11px;
-    border:1.6px solid var(--line-light);
-    border-radius:7px;
-    background:#fff;
-    color:var(--ink);
-  }
-  .field textarea{resize:vertical; min-height:60px;}
-  .field input[type=tel]{width:50%; min-width:160px;}
-
-  .radio-group{display:flex; flex-direction:column; gap:6px;}
-  .radio-group label{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:13.5px;
-    font-weight:400;
-    cursor:pointer;
-  }
-  .radio-group input{accent-color:var(--ink);}
-
-  .info-box{
-    font-size:12.5px;
-    background:rgba(0,0,0,0.04);
-    border:1px solid var(--line-light);
-    border-radius:8px;
-    padding:12px 14px;
-    margin-bottom:16px;
-  }
-  .info-box p{margin-bottom:6px;}
-  .info-box ul{margin:0 0 6px 18px;}
-  .info-box li{margin-bottom:2px;}
-
-  .submit-btn{
-    font-family:'Inter Tight', sans-serif;
-    font-weight:700;
-    font-size:13px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-    background:var(--ink);
-    color:var(--paper);
-    border:none;
-    border-radius:9.6px;
-    padding:12px 24px;
-    cursor:pointer;
-    width:100%;
-  }
-  .submit-btn:disabled{opacity:0.5; cursor:not-allowed;}
-
-  .error-msg{
-    color:#b3261e;
-    font-size:12.5px;
-    margin-bottom:10px;
-    display:none;
-  }
-
-  .success-box{display:none; text-align:center; padding:20px 0;}
-  .success-box h2{font-family:'Archivo', sans-serif; font-stretch:75%; font-size:22px; margin-bottom:8px;}
-  .success-box p{font-size:13.5px;}
-
-  @media (max-width:600px){
-    .panel{padding:20px;}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propuestas-base.css?v=4">
+<link rel="stylesheet" href="irl-paginas.css?v=1">
 </head>
-<body data-page="inscripcion">
+<body class="pg-form" data-page="inscripcion">
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMVVMH4"
@@ -211,20 +67,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 
-<a href="index.html" aria-label="Volver a IRL Estudios" style="position:fixed; inset:0; z-index:0; cursor:pointer;">
-  <img class="hero-bg" src="assets/hero.jpg" alt="">
-</a>
+<header class="bar">
+  <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+  <span class="here">Inscripción</span>
+  <nav><a href="cursos.html">Cursos</a><a href="estudio.html">Estudio</a><a href="blog.html">Blog</a><a href="inscripcion.html">Inscríbete</a></nav>
+</header>
 
-<div class="wrap">
-  <div class="col">
-    <a class="back" href="index.html">← IRL Estudios</a>
-
+<main>
+  <div class="pg">
+    <a class="back" href="propuesta-9.html">← Inicio</a>
     <div class="panel">
       <div id="formView">
         <h1 data-key="title">Inscripción Escuela de Sonido IRL</h1>
-        <p class="meta" data-key-html="fecha_html">Fecha de los cursos: <b>octubre - noviembre</b></p>
-        <p class="meta" data-key="localizacion">Localización: IRL Estudios, Villaverde Alto, Madrid</p>
-        <a class="dossier-link" data-key="dossier_label" data-key-href="dossier_href" href="https://www.canva.com/design/DAHD0MAj0uU/x7L8pDnD9M67oLbzF98Byg/view?utm_content=DAHD0MAj0uU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h56e83decda" target="_blank" rel="noopener">Dossier cursos</a>
+        <div class="side-info">
+          <p class="meta" data-key-html="fecha_html">Fecha de los cursos: <b>octubre - noviembre</b></p>
+          <p class="meta" data-key="localizacion">Localización: IRL Estudios, Villaverde Alto, Madrid</p>
+          <a class="dossier-link" data-key="dossier_label" data-key-href="dossier_href" href="https://www.canva.com/design/DAHD0MAj0uU/x7L8pDnD9M67oLbzF98Byg/view?utm_content=DAHD0MAj0uU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h56e83decda" target="_blank" rel="noopener">Dossier cursos</a>
+        </div>
 
         <div class="divider"></div>
 
@@ -320,7 +179,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
-</div>
+    <footer class="footer">
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></span></div>
+      <div class="word">IRL Estudios</div>
+    </footer>
+</main>
 
 <script>
   var params = new URLSearchParams(window.location.search);
@@ -415,5 +278,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 </script>
 <script src="assets/content-loader.js"></script>
+<script>(function(){var m='irlestudiosmadrid'+'@'+'gmail.com';document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+m;if(!a.textContent.trim())a.textContent=m;});})();</script>
 </body>
 </html>

@@ -64,183 +64,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#232323;
-    --paper:#eaeaea;
-    --line-light:rgba(0,0,0,0.15);
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:#000;
-    color:var(--ink);
-    font-family:'Inter', ui-sans-serif, sans-serif;
-    font-weight:400;
-    line-height:1.5;
-    min-height:100vh;
-  }
-  .hero-bg{
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-  }
-
-  .wrap{
-    position:relative;
-    z-index:1;
-    min-height:100vh;
-    display:flex;
-    justify-content:flex-end;
-    align-items:flex-start;
-    padding:28px;
-    pointer-events:none;
-  }
-
-  .col{
-    width:min(620px, 92vw);
-    pointer-events:auto;
-  }
-
-  .back{
-    display:inline-block;
-    font-family:'Inter Tight', sans-serif;
-    font-weight:600;
-    font-size:12px;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-    color:#fff;
-    text-decoration:none;
-    margin-bottom:14px;
-  }
-  .back:hover{opacity:0.7;}
-
-  .panel{
-    background:var(--paper);
-    border:1.6px solid var(--line-light);
-    border-radius:12.8px;
-    padding:20px;
-  }
-  .panel img{
-    width:100%;
-    display:block;
-    border-radius:6px;
-    margin-bottom:16px;
-  }
-  .panel .divider{
-    border-top:1.6px solid var(--line-light);
-    margin-bottom:16px;
-  }
-
-  .badge{
-    display:inline-block;
-    border:1.6px solid rgba(0,0,0,0.6);
-    border-radius:9.6px;
-    padding:8px 18px;
-    font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-style:normal;
-    font-weight:400;
-    font-size:12px;
-    margin-bottom:16px;
-  }
-  .badge b{font-weight:700;}
-
-  .card{
-    border:1.6px solid rgba(0,0,0,0.6);
-    border-radius:12.8px;
-    padding:20px 24px;
-    font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-  }
-
-  .card p{
-    font-style:normal;
-    font-weight:400;
-    font-size:12.5px;
-    line-height:1.6;
-    margin-bottom:16px;
-    max-width:70ch;
-  }
-  .card p b, .card p strong{font-weight:700;}
-
-  .course-heading{
-    font-weight:700;
-    text-decoration:underline;
-    margin-top:36px;
-    margin-bottom:16px !important;
-  }
-  .course-heading:first-of-type{margin-top:0;}
-  .testimonial{margin-bottom:20px;}
-  .testimonial .name{font-weight:700; display:block; margin-bottom:2px;}
-
-  .card .list-line{
-    font-style:normal;
-    font-weight:400;
-    font-size:12.5px;
-    line-height:1.6;
-    display:block;
-  }
-  .card .list-block{margin-bottom:16px;}
-
-  .price{
-    font-family:'Archivo', sans-serif;
-    font-weight:700;
-    font-stretch:80%;
-    font-style:normal;
-    font-size:22px;
-    letter-spacing:-0.01em;
-    margin-top:8px;
-    margin-bottom:14px;
-  }
-  .price span{
-    font-family:'Inter', sans-serif;
-    font-style:normal;
-    font-weight:400;
-    font-size:11px;
-    color:rgba(0,0,0,0.55);
-  }
-
-  .cta-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-bottom:14px;
-  }
-  .btn{
-    font-family:'Inter Tight', sans-serif;
-    font-style:normal;
-    font-weight:700;
-    font-size:10.5px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-    text-decoration:none;
-    color:var(--ink);
-    border:1.6px solid rgba(0,0,0,0.15);
-    border-radius:9.6px;
-    padding:11px 18px;
-    text-align:center;
-    transition:background .15s ease, color .15s ease;
-  }
-  .btn:hover{background:var(--ink);color:var(--paper);}
-  .btn.primary{background:var(--ink);color:var(--paper);}
-
-  .contact{
-    font-size:11px;
-    font-style:normal;
-    font-weight:400;
-    color:rgba(0,0,0,0.6);
-  }
-  .contact a{color:var(--ink);}
-
-  @media (max-width:700px){
-    .wrap{padding:16px;}
-    .card{padding:22px;}
-  }
-
-  a:focus-visible, .btn:focus-visible{outline:2px solid #fff; outline-offset:2px;}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propuestas-base.css?v=4">
+<link rel="stylesheet" href="irl-paginas.css?v=1">
 </head>
-<body data-page="opiniones">
+<body class="pg-ops" data-page="opiniones">
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMVVMH4"
@@ -248,13 +76,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 
-<a href="index.html" aria-label="Volver a IRL Estudios" style="position:fixed; inset:0; z-index:0; cursor:pointer;">
-  <img class="hero-bg" src="assets/hero.jpg" alt="">
-</a>
-<div class="wrap">
-  <div class="col">
-    <a class="back" href="index.html">← IRL Estudios</a>
-
+<header class="bar">
+  <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+  <span class="here">Opiniones</span>
+  <nav><a href="cursos.html">Cursos</a><a href="estudio.html">Estudio</a><a href="blog.html">Blog</a><a href="inscripcion.html">Inscríbete</a></nav>
+</header>
+<main>
+  <div class="pg">
+    <a class="back" href="propuesta-9.html">← Inicio</a>
     <div class="panel">
       <img data-key-src="photo_image" src="assets/opiniones.png" alt="Sesión de producción en el Estudio A">
       <div class="divider"></div>
@@ -313,8 +142,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
-</div>
+    <div class="join"><p>¿Tienes dudas sobre qué curso encaja contigo? Escríbenos y lo hablamos.</p><a data-mail></a></div>
+    <footer class="footer">
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></span></div>
+      <div class="word">IRL Estudios</div>
+    </footer>
+</main>
 
+<script>(function(){var m='irlestudiosmadrid'+'@'+'gmail.com';document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+m;if(!a.textContent.trim())a.textContent=m;});})();</script>
 </body>
 <script src="assets/content-loader.js"></script>
 </html>

@@ -55,144 +55,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#232323;
-    --paper:#eaeaea;
-    --line-light:rgba(0,0,0,0.15);
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:#000;
-    color:var(--ink);
-    font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-weight:300;
-    line-height:1.5;
-    min-height:100vh;
-  }
-  .hero-bg{display:block; width:100%; height:100%; object-fit:cover;}
-
-  .wrap{
-    position:relative;
-    z-index:1;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    padding:28px;
-    pointer-events:none;
-  }
-  .col{width:min(760px, 94vw); pointer-events:auto;}
-
-  .back{
-    display:inline-block;
-    font-family:'Inter Tight', sans-serif;
-    font-weight:600;
-    font-size:12px;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-    color:#fff;
-    text-decoration:none;
-    margin-bottom:14px;
-  }
-  .back:hover{opacity:0.7;}
-
-  .panel{
-    background:var(--paper);
-    border:1.6px solid var(--line-light);
-    border-radius:12.8px;
-    padding:28px 30px;
-  }
-
-  h1{
-    font-family:'Archivo', sans-serif;
-    font-weight:700;
-    font-stretch:75%;
-    font-size:26px;
-    letter-spacing:-0.01em;
-    margin-bottom:6px;
-  }
-
-  .intro{
-    font-size:13px;
-    line-height:1.6;
-    max-width:70ch;
-    margin-top:10px;
-  }
-  .intro b{font-weight:700;}
-
-  .divider{border-top:1px solid var(--line-light); margin:20px 0;}
-
-  .post-list{list-style:none;}
-  .post-item{
-    border-top:1px solid var(--line-light);
-    padding:18px 0;
-  }
-  .post-item:first-child{border-top:none; padding-top:0;}
-  .post-item-head{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:6px;
-  }
-  .post-item a{
-    font-family:'Archivo', sans-serif;
-    font-weight:700;
-    font-stretch:75%;
-    font-size:16px;
-    letter-spacing:-0.01em;
-    text-decoration:underline;
-    text-underline-offset:3px;
-    color:var(--ink);
-  }
-  .post-item .post-excerpt{
-    font-size:13px;
-    color:rgba(0,0,0,0.6);
-  }
-  .level-badge{
-    display:inline-block;
-    background:rgba(0,0,0,0.5);
-    color:#fff;
-    font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-size:10px;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:0.03em;
-    padding:4px 10px;
-    border-radius:6px;
-  }
-  .category-badge{
-    display:inline-block;
-    background:transparent;
-    color:var(--ink);
-    font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-size:10px;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:0.03em;
-    padding:4px 10px;
-    border-radius:6px;
-    border:1.3px solid rgba(0,0,0,0.35);
-  }
-
-
-  .contact{
-    font-size:11px;
-    font-style:normal;
-    font-weight:400;
-    color:rgba(0,0,0,0.6);
-    margin-top:20px;
-  }
-  .contact a{color:var(--ink);}
-
-  @media (max-width:600px){
-    .panel{padding:20px;}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propuestas-base.css?v=4">
+<link rel="stylesheet" href="irl-paginas.css?v=1">
 </head>
-<body data-page="blog">
+<body class="pg-blog" data-page="blog">
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMVVMH4"
@@ -200,14 +67,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 
-<a href="index.html" aria-label="Volver a IRL Estudios" style="position:fixed; inset:0; z-index:0; cursor:pointer;">
-  <img class="hero-bg" src="assets/hero.jpg" alt="">
-</a>
+<header class="bar">
+  <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+  <span class="here">Blog</span>
+  <nav><a href="cursos.html">Cursos</a><a href="estudio.html">Estudio</a><a href="blog.html">Blog</a><a href="inscripcion.html">Inscríbete</a></nav>
+</header>
 
-<div class="wrap">
-  <div class="col">
-    <a class="back" href="index.html">← IRL Estudios</a>
-
+<main>
+  <div class="pg">
+    <a class="back" href="propuesta-9.html">← Inicio</a>
     <div class="panel">
       <h1 data-key="title">Blog</h1>
       <p class="intro" data-key-html="intro_html">Artículos sobre producción musical, diseño sonoro y directo en Ableton, escritos por <b>turian boy</b> a partir de lo que enseñamos en el estudio.</p>
@@ -284,8 +152,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="contact" data-key-html="contact_html">Para más info escríbenos a nuestro mail: <a href="mailto:irlestudiosmadrid@gmail.com">irlestudiosmadrid@gmail.com</a></p>
     </div>
   </div>
-</div>
+    <div class="join"><p>Cursos de producción musical, diseño sonoro y directo en Madrid, en grupos de 4 personas. Escríbenos.</p><a data-mail></a></div>
+    <footer class="footer">
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></span></div>
+      <div class="word">IRL Estudios</div>
+    </footer>
+</main>
 
+<script>(function(){var m='irlestudiosmadrid'+'@'+'gmail.com';document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+m;if(!a.textContent.trim())a.textContent=m;});})();</script>
 </body>
 <script src="assets/content-loader.js"></script>
 </html>
