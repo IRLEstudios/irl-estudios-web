@@ -193,7 +193,7 @@
       if (o === 'cambiar') IRLImgUI.elegir({ multiple: false, actual: actual ? [actual] : [] }, function (sel) { poner2(sel[0]); });
       else if (o === 'url') { var u = prompt('Dirección de la imagen (https://…):', actual || ''); if (u !== null && u.trim()) poner2(u.trim()); }
       else if (o === 'enc') IRLImgUI.encuadre(actual, function () { botones(); recargar(); });
-      else if (o === 'quitar') { if (confirm('¿Quitar la portada? Se verá el título en su lugar.')) poner2(null); }
+      else if (o === 'quitar') { if (confirm('¿Quitar la portada? Se verá el título en su lugar.')) poner2(''); }
     });
   }
 

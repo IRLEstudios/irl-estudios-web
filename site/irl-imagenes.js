@@ -18,6 +18,18 @@
       if(D.BLOG) D.BLOG.forEach(function(b){ var i=old.indexOf(b.img); if(i>-1&&D.GALLERY[i]) b.img=D.GALLERY[i]; });
     }
   }
+  // Canciones guardadas antes de revisar las portadas (20/12/2026): se completan con los datos revisados
+  // sin tocar lo cambiado a mano. Sin portada (null) o sin audio → los de fábrica; portadas de álbum
+  // sustituidas por la del single; las de Apple a 600 px. Una portada quitada a propósito se guarda como ''.
+  var FIX={"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/4b/da/084bda59-fbda-b2c1-8169-901aa1e2221b/artwork.jpg/400x400bb.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/0e/1e/c20e1ea8-8c61-db10-9dec-fc7e0eeb8ccc/artwork.jpg/600x600bb.jpg", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/52/51/ee5251dd-b25f-a4e2-7e54-53e293b66ecb/0.jpg/400x400bb.jpg": "https://cdn-images.dzcdn.net/images/cover/e4d7ae7a3243e82f1647e926caa46705/600x600-000000-80-0-0.jpg", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/aa/77/a7aa7714-b488-b3db-59c8-58becf18c060/artwork.jpg/400x400bb.jpg": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/2f/71/f92f7111-6e00-f500-e4a4-6141d2962931/artwork.jpg/600x600bb.jpg"};
+  function nrm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function arreglarCanciones(L,base){ return L.map(function(s){ s=Object.assign({},s);
+    if(s.img&&FIX[s.img]) s.img=FIX[s.img];
+    else if(s.img&&/mzstatic\.com.*\/400x400bb\.jpg$/.test(s.img)) s.img=s.img.replace(/\/400x400bb\.jpg$/,'/600x600bb.jpg');
+    var t=nrm(s.t), a=nrm((s.a||'').split(',')[0]);
+    var d=(base||[]).filter(function(x){ var xt=nrm(x.t); return a&&nrm((x.a||'').split(',')[0])===a&&t&&(xt===t||xt.indexOf(t)>-1||t.indexOf(xt)>-1); })[0];
+    if(d){ if(s.img==null) s.img=d.img; if(!s.p&&d.p) s.p=d.p; }
+    return s; }); }
   // ---- Textos (window.IRLTXT, página "textos" del admin; ?txtdraft = borrador del admin) ----
   var T=window.IRLTXT||{};
   if(/[?&]txtdraft/.test(location.search)){ try{ var dt=JSON.parse(localStorage.getItem('irl-txt-draft')||'null'); if(dt) T=dt; }catch(e){} }
@@ -37,7 +49,7 @@
     if(T.faq&&T.faq.length) D.FAQ=T.faq;
     if(T.opiniones&&T.opiniones.length) D.OPINIONES=T.opiniones;
     if(T.equipo&&T.equipo.length) D.EQUIP=T.equipo;
-    if(T.canciones&&T.canciones.length) D.SONGS=T.canciones;
+    if(T.canciones&&T.canciones.length) D.SONGS=arreglarCanciones(T.canciones,D.SONGS);
     if(T.spots&&T.spots.length) D.WORKS=T.spots;
     if(T.blog&&T.blog.length) D.BLOG=T.blog;
   }
