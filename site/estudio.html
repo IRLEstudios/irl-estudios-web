@@ -8,254 +8,112 @@
 <meta name="description" content="El Estudio A de IRL Estudios en Madrid, nuestros trabajos de producción musical, publicidad y audiovisual, y el equipo.">
 <link rel="icon" href="/assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- No pintar la página hasta que existan las columnas: así no hay un fotograma vacío al llegar desde la portada -->
-<link rel="expect" href="#tiles-ready" blocking="render">
+<!-- No pintar la página hasta que exista la galería: así no hay un fotograma vacío al llegar desde la portada -->
+<link rel="expect" href="#estudio-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="propuestas-base.css?v=4">
+<link rel="stylesheet" href="estudio-props.css?v=3">
 <style>
-  /* Página de Estudio con el mismo modelo que Cursos: cuatro columnas de foto fijas (al pasar por una, las demás
-     se oscurecen y la foto se acerca) y la información de cada una en una ventana que sube */
-  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);height:calc(100svh - 52px - 140px);min-height:540px;padding:0 var(--g)}
-  .tile{position:relative;overflow:hidden;cursor:pointer;color:#fff}
-  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform 1.6s var(--ease),filter .6s}
-  .cols:hover .tile img{filter:brightness(.7) saturate(.8)} .cols .tile:hover img{filter:none;transform:scale(1.04)}
-  .tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 46%),linear-gradient(to bottom,rgba(0,0,0,.28),transparent 30%);pointer-events:none}
-  .tile .lab.t{left:var(--pad);top:16px;right:var(--pad);font-size:clamp(24px,2.2vw,38px);line-height:1}
-  .tile .bot{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:14px}
-  .tile .tags{margin-bottom:14px}
-  .tile .price{font-size:clamp(24px,2.2vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1}
-  .tile .facts{color:rgba(255,255,255,.85);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.4)}
-  .tile .more{display:inline-block;margin-top:12px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .6s var(--ease)}
-  .tile:hover .more{opacity:1;transform:none}
-
-  /* trabajos en scroll lateral (como las opiniones): la tarjeta con el cursor se pone azul y suena */
-  .wk{display:flex;gap:var(--g);overflow-x:auto;overflow-y:hidden;padding:0 var(--g);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain} .wk::-webkit-scrollbar{display:none}
-  .wk+.opctl{margin-bottom:34px}
-  .sub{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:0 var(--pad) 12px}
-  .sub h3{font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.025em}
-  .sub p{color:var(--soft)} .sub a{color:var(--ink);border-bottom:1px solid currentColor} .sub a:hover{color:var(--accent)}
-  .card{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);cursor:pointer;transition:background .4s,color .4s}
-  .card .ph{position:relative;overflow:hidden;background:#1b1b1a}
-  .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-  .card:hover .ph img{transform:scale(1.04)}
-  .card .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px 12px}
-  .card .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:-.01em;line-height:1.2}
-  .card .cap small{display:block;margin-top:3px;color:var(--soft);font-size:12.5px;transition:color .4s}
-  .card .cap small::first-letter{text-transform:uppercase}
-  .card:hover,.card.playing{background:var(--accent);color:#fff} .card:hover .cap small,.card.playing .cap small{color:rgba(255,255,255,.75)}
-  .spot{width:min(340px,78vw)} .spot .ph{aspect-ratio:16/10}
-  .spot .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:500;font-size:18px;letter-spacing:-.02em;line-height:1.05}
-  .song{width:min(210px,46vw)} .song .ph{aspect-ratio:1/1;background:#d9d8d1}
-  .song.nopre{cursor:default} .song.nopre .ph img{filter:grayscale(1);opacity:.7}
-  .song .cap b,.song .cap small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-  .card .irl-eq{flex:none;margin-top:4px}
-
-  /* galería del estudio en deslizamiento continuo: se para con el cursor, se mueve a mano y amplía la foto al pulsarla */
-  .reel{margin-top:22px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overflow-y:hidden;overscroll-behavior:auto;overscroll-behavior-x:contain} .reel::-webkit-scrollbar{display:none}
-  .reel.drag{cursor:grabbing} .reel .tr{display:flex;gap:var(--g);width:max-content}
-  .reel button{flex:none;display:block;padding:0;overflow:hidden;cursor:zoom-in} .reel.drag button{cursor:grabbing}
-  .reel img{height:min(34svh,300px);width:auto;display:block;pointer-events:none;transition:transform 1.2s var(--ease)} .reel button:hover img{transform:scale(1.03)}
-  .lb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(10,10,10,.92);opacity:0;pointer-events:none;transition:opacity .5s}
-  .lb.on{opacity:1;pointer-events:auto}
-  .lb img{width:calc(100vw - 160px);height:calc(100svh - 120px);object-fit:contain;transform:scale(.96);transition:transform .7s var(--ease),opacity .3s}
-  .lb.on img{transform:none}
-  .lb .lx{position:absolute;top:14px;right:16px;color:#fff;font-size:26px;width:44px;height:44px}
-  .lb .lp,.lb .ln{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;color:#fff;font-size:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:background .3s}
-  .lb .lp{left:20px}.lb .ln{right:20px} .lb .lp:hover,.lb .ln:hover,.lb .lx:hover{background:rgba(255,255,255,.12)}
-  .lb .lc{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7)}
-  @media (max-width:900px){.lb img{width:100vw}.lb .lp,.lb .ln{top:auto;bottom:10px;transform:none}}
-
-  /* ¿Trabajamos juntos? */
-  .join{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:0 var(--pad) 60px;padding-top:14px;border-top:1px solid var(--ink)}
-  .join p{color:var(--soft);max-width:420px}
-  .join a{font-size:clamp(22px,2.4vw,38px);letter-spacing:-.03em;color:var(--accent);border-bottom:1px solid currentColor;transition:color .3s} .join a:hover{color:var(--ink)}
-
-  /* botón grande «Reserva el estudio»: el mismo de Inscríbete en Cursos */
-  .big{min-width:330px;position:relative;overflow:hidden;border-radius:16px;box-shadow:0 14px 34px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease),box-shadow .5s}
-  .big::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 5.5s ease-in-out infinite 1.5s;pointer-events:none}
-  @keyframes sheen{0%{left:-60%}22%,100%{left:130%}}
-  .big b i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);font-size:20px;transition:transform .6s var(--ease),background .3s,color .3s}
-  .big b{align-items:center;gap:18px;white-space:nowrap}
-  .big span{display:flex;align-items:center;gap:8px}
-  .big span::before{content:'';width:7px;height:7px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:live 2s infinite}
-  @keyframes live{70%{box-shadow:0 0 0 7px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
-  .big:hover{background:var(--ink);transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.55)} .big:hover b i{transform:translateX(4px) rotate(-45deg)}
-  .big.float{transform:translateY(14px)} .big.float.show{transform:none} .big.float.show:hover{transform:translateY(-2px)}
-
-  /* información en ventana: sube desde abajo sobre las columnas oscurecidas, que se siguen viendo detrás;
-     se cierra con «Volver al estudio», con la ×, pulsando fuera, con Esc o con el botón atrás del navegador */
-  .scrim{position:fixed;inset:0;z-index:85;background:rgba(10,10,10,.45);opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer}
-  .page{position:fixed;z-index:90;left:50%;bottom:0;width:min(1120px,calc(100% - 12px));height:calc(100svh - 70px);display:flex;flex-direction:column;background:var(--bg);transform:translate(-50%,104%);transition:transform .9s var(--ease)}
-  body.pg .scrim{opacity:1;pointer-events:auto} body.pg .page{transform:translate(-50%,0)} body.pg{overflow:hidden}
-  .page .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px var(--pad);border-bottom:1px solid var(--line)}
-  .page .ph .bk{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;box-shadow:inset 0 0 0 1px var(--ink);transition:background .3s,color .3s} .page .ph .bk:hover{background:var(--ink);color:#fff}
-  .page .ph .c{color:var(--soft)}
-  .page .ph .x{width:40px;height:40px;font-size:22px;line-height:1} .page .ph .x:hover{color:var(--accent)}
-  .page .sc{flex:1;overflow-y:auto;overscroll-behavior:contain}
-  .page .hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:end;padding:22px var(--pad) 0}
-  .page h3{font-weight:500;font-size:clamp(32px,3.4vw,54px);line-height:.95;letter-spacing:-.045em}
-  .page .tags{color:var(--ink);margin-top:14px}
-  .page .hero img{width:100%;height:150px;object-fit:cover;display:block}
-  .page .body{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:0 44px;padding:26px var(--pad) 40px}
-  .page .aside{position:sticky;top:0;align-self:start;border-top:1px solid var(--ink)}
-  .page .aside .acts{margin-top:18px}
-  .page .lede{font-size:clamp(17px,1.3vw,20px);line-height:1.4;letter-spacing:-.01em} .page .lede p+p{margin-top:.6em}
-  .page .sec{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-top:30px;padding-top:10px;border-top:1px solid var(--line)}
-  .page .sec h4{font-weight:500;color:var(--soft)}
-  .page .lst li span{color:var(--soft)}
-  .page .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--g);margin-top:24px}
-  .page .grid.sp{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  .page .grid .card{width:auto}
-  .page .grid .song .cap b,.page .grid .song .cap small{max-width:none}
-  .page .hint{color:var(--soft);font-size:12.5px;margin-top:12px}
-  .page .pf{display:flex;justify-content:space-between;gap:20px;padding:14px var(--pad);border-top:1px solid var(--line)}
-  .page .pf button{color:var(--soft)} .page .pf button:hover{color:var(--accent)} .page .pf b{font-weight:500;color:var(--ink)}
-  /* botón principal de la ventana: azul y redondeado como el grande */
-  .page .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .page .acts .btn{border-radius:14px;padding:12px 18px}
-  .page .acts .btn:not(.g){display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;background:var(--accent);font-weight:500;font-size:16px;box-shadow:0 12px 28px -12px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease)}
-  .page .acts .btn:not(.g)::after{content:'→';display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--accent);transition:transform .6s var(--ease)}
-  .page .acts .btn:not(.g):hover{background:var(--ink);transform:translateY(-1px)} .page .acts .btn:not(.g):hover::after{transform:rotate(-45deg)}
-  .on-touch{display:none} @media (hover:none){.on-touch{display:inline}.on-hover{display:none}}
-  @media (max-width:900px){
-    .cols{grid-template-columns:1fr;height:auto}.tile{height:64svh}.tile .more{opacity:1;transform:none}
-    .sub{flex-direction:column;gap:4px}
-    .page{height:calc(100svh - 40px)}.page .hero,.page .body{grid-template-columns:1fr}.page .hero img{display:none}.page .aside{position:static;margin-bottom:28px}.page .sec{grid-template-columns:1fr;gap:6px}.page .ph .c{display:none}.page .pf{flex-direction:column}
-    .page .grid{grid-template-columns:1fr 1fr}.page .grid.sp{grid-template-columns:1fr}
-  }
+  /* Estudio: versión «Scroll lateral» elegida (20/12/2026) */
+  .big{min-width:0;max-width:400px}
+  .big b{white-space:normal;font-size:28px;line-height:1.02;align-items:flex-end}
+  .big b i{flex:none}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);white-space:nowrap;transition:background .3s,color .3s}
+  .pill:hover,.pill.on{background:var(--ink);color:#fff}
+  .head .hr{align-items:center}
+  #eqF .eqbox{padding:6px var(--pad) 34px}
+  .p2 .reel{--rh:min(56svh,500px)}
+  .p2 .intro .lede{grid-column:1/8}
+  .p2 .intro{padding-bottom:10px}
+  /* equipo humano más contenido */
+  .p2 .tcard{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+  .p2 .tcard .ph-img{aspect-ratio:4/5}
+  .p2 .tcard .txt{padding:16px clamp(18px,2.4vw,36px);gap:18px}
+  .p2 .tcard h3{font-size:clamp(34px,3.6vw,58px);line-height:.9}
+  .p2 .tcard .small{max-width:760px}
+  @media (max-width:900px){.head .hr{align-items:stretch}.pill{justify-content:center}.p2 .tcard{grid-template-columns:1fr}.p2 .tcard .ph-img{aspect-ratio:1}}
 </style>
 </head>
-<body data-page="estudio" data-slide=".bar,main">
+<body class="p2" data-page="estudio" data-slide=".bar,main">
   <header class="bar">
     <a class="brand" href="propuesta-9.html">IRL Estudios</a>
     <span class="here">Estudio</span>
-    <nav><a href="#estudio">Estudio A</a><a href="#trabajos">Trabajos</a><a href="#ver-equipo">Equipo</a><a href="cursos.html">Cursos</a></nav>
+    <nav><a href="#estudio-a">Estudio A</a><a href="#trabajos">Trabajos</a><a href="#equipo">Equipo</a><a href="cursos.html">Cursos</a></nav>
   </header>
   <a class="big float" id="bigFloat" data-mail href="#"></a>
 
   <main>
-    <section id="estudio">
-      <div class="head first"><h2>Estudio</h2><div class="hr"><p>Grabación, producción y sonido en Villaverde Alto · Madrid<br>Pulsa una columna para ver toda la información.</p><a class="big" id="bigTop" data-mail href="#"></a></div></div>
-      <div class="cols" id="grid"></div>
+    <section id="estudio-a">
+      <div class="head first"><h2>Estudio A</h2><div class="hr"><p>Grabación, producción y clases<br>Villaverde Alto · Madrid</p><button class="pill" id="eqBtn" aria-expanded="false">Equipo disponible +</button><a class="big" id="bigTop" data-mail href="#"></a></div></div>
+      <div class="unfold" id="eqF"><div><div class="eqbox" id="eq"></div></div></div>
+      <div class="reel" id="reelBox" data-own-scroll><div class="tr" id="reel"></div></div>
+      <div class="intro"><div class="lede"><p>Estudio de grabación y producción musical en Villaverde Alto, Madrid. Aquí se imparten los cursos de la Escuela de Sonido y nacen los proyectos del estudio.</p><p>Mezcla equipo analógico y digital: piano de pared, Korg Polysix, guitarras, pedales, cinta y cajas de ritmo, listos para grabar y producir.</p></div></div>
+      <i id="estudio-ready" hidden></i>
     </section>
 
     <section id="trabajos">
       <div class="head"><h2>Trabajos</h2><p>Música y sonido para artistas y marcas<br><span class="on-hover">Pasa el cursor por un trabajo para escucharlo</span><span class="on-touch">Toca un trabajo para escucharlo</span></p></div>
-      <div class="sub"><h3>Publicidad y audiovisual</h3><p>Pulsa un spot para verlo entero</p></div>
-      <div class="wk" id="spots"></div>
-      <div class="opctl"><span id="spotsCount"></span><span><button id="spotsPrev">← Anterior</button> &nbsp; <button id="spotsNext">Siguiente →</button></span></div>
-      <div class="sub"><h3>Producción musical</h3><p>Fragmentos de 30 s de Apple Music · <a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Playlist completa en Tidal ↗</a></p></div>
-      <div class="wk" id="songs"></div>
-      <div class="opctl"><span id="songsCount"></span><span><button id="songsPrev">← Anterior</button> &nbsp; <button id="songsNext">Siguiente →</button></span></div>
-      <div class="reel" id="reelBox" data-own-scroll><div class="tr" id="reel"></div></div>
+      <div class="sub"><h3>Producción musical</h3><p>Producción y composición para artistas · <a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Playlist completa en Tidal ↗</a></p></div>
+      <div class="wk" id="rs"></div>
+      <div class="ctl"><span id="rsC"></span><span><button id="rsP">← Anterior</button> &nbsp; <button id="rsN">Siguiente →</button></span></div>
+      <div class="sub"><h3>Publicidad y audiovisual</h3><p>Nissan · CaixaBank · Baleària · Singularu · Ecovidrio · Pulsa un spot para verlo entero</p></div>
+      <div class="wk" id="rp"></div>
+      <div class="ctl"><span id="rpC"></span><span><button id="rpP">← Anterior</button> &nbsp; <button id="rpN">Siguiente →</button></span></div>
     </section>
 
-    <section id="contacto">
-      <div class="head"><h2>¿Trabajamos juntos?</h2><p>Producción, composición, diseño sonoro o grabación en el Estudio A</p></div>
-      <div class="join"><p>Cuéntanos tu proyecto y te respondemos con disponibilidad y presupuesto.</p><a data-mail></a></div>
+    <section id="equipo">
+      <div class="head"><h2>Equipo humano</h2><p>Quién está detrás del estudio</p></div>
+      <div class="tcard">
+        <div class="ph-img"><img src="assets/turian-boy.jpg" alt="turian boy" loading="lazy"></div>
+        <div class="txt">
+          <div><h3>turian boy</h3><p class="role">Alex Vidal · Fundador, productor, compositor y docente</p></div>
+          <div class="small"><p>Compositor, productor musical, docente y artista multidisciplinar. En su música navega entre el pop, el indie y la electrónica, siempre con lo orgánico en el centro.</p><p>Es docente de Diseño Sonoro en IED Madrid y trabaja como compositor, diseñador sonoro y productor para marcas como Nissan, CaixaBank, Baleària o Singularu. Con más de 10 años en producción musical y más de 5 como docente, fundó IRL Estudios como un espacio para la creación y el aprendizaje.</p></div>
+          <div class="links"><a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Prod by turian boy ↗</a><a href="https://alexvidal4c.wixsite.com/home" target="_blank" rel="noopener">Audiovisual ↗</a><a href="https://www.instagram.com/turianboy/" target="_blank" rel="noopener">Instagram ↗</a></div>
+        </div>
+      </div>
     </section>
 
+    <div class="join"><p>Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto.</p><a data-mail></a></div>
     <footer class="footer">
       <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></span></div>
       <div class="word">IRL Estudios</div>
     </footer>
   </main>
 
-  <div class="scrim" id="scrim" title="Volver al estudio" data-own-scroll></div>
-  <div class="page" id="page" role="dialog" aria-label="Información" data-own-scroll></div>
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=5"></script>
+<script src="propuestas-paginas.js?v=12"></script>
 <script src="irl-shell.js?v=3"></script>
 <script>
-  var P=IRLP, D=P.D, esc=P.esc;
-  var BIG='<b>Reserva el estudio <i>→</i></b><span>Estudio A · Villaverde Alto</span>';
+  var P=IRLP, D=P.D, esc=P.esc, G=D.GALLERY;
+  var BIG='<b>Produce tus canciones con nosotros <i>→</i></b><span>Estudio A · Villaverde Alto</span>';
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=BIG;
-  var TIDAL='https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64';
 
-  // ---- Cuatro columnas y su información ----
-  var ITEMS=[
-    { id:'estudio-a', title:'Estudio A', img:'assets/estudio/estudio-a-01.jpg', tags:['Grabación','Producción','Mezcla','Clases'],
-      big:'Villaverde Alto', facts:'Analógico y digital · Piano · Polysix', more:'Ver el estudio →',
-      data:[['Dirección','Calle Lenguas 14'],['Zona','Villaverde Alto · Madrid'],['Para','Grabación, producción y mezcla'],['Reserva','Por horas o por proyecto']],
-      acts:'<a class="btn" data-mail href="#">Reservar el estudio</a><button class="btn g" data-photos>Ver fotos</button>',
-      body:function(){ return '<div class="lede"><p>Estudio de grabación y producción musical en Villaverde Alto, Madrid. Aquí se imparten los cursos de la Escuela de Sonido y nacen los proyectos del estudio.</p><p>Mezcla equipo analógico y digital: piano de pared, Korg Polysix, guitarras, pedales, cinta y cajas de ritmo, listos para grabar y producir.</p></div>'+
-        D.EQUIP.map(function(c){ return '<div class="sec lst"><h4>'+esc(c.h)+'</h4><ul>'+c.items.map(function(i){ return '<li>'+esc(i[0])+(i[1]?' <span>· '+esc(i[1])+'</span>':'')+'</li>'; }).join('')+'</ul></div>'; }).join(''); } },
-    { id:'musica', title:'Producción musical', img:'assets/estudio/estudio-a-07.jpg', tags:['Pop','Indie','Electrónica','Composición'],
-      big:D.SONGS.length+' canciones', facts:'Producción y composición para artistas', more:'Escuchar →',
-      data:[['Estilos','Pop, indie y electrónica'],['Servicios','Producción, composición y mezcla'],['Canciones',D.SONGS.length+' en la playlist']],
-      acts:'<a class="btn" data-mail href="#">Cuéntanos tu proyecto</a><a class="btn g" href="'+TIDAL+'" target="_blank" rel="noopener">Playlist en Tidal ↗</a>',
-      body:function(){ return '<div class="lede"><p>Producción y composición para artistas: pop, indie y electrónica, siempre con lo orgánico en el centro. Estas son algunas de las canciones que han salido del estudio.</p></div>'+
-        '<div class="grid">'+D.SONGS.map(songHTML).join('')+'</div><p class="hint"><span class="on-hover">Pasa el cursor por una canción para escucharla</span><span class="on-touch">Toca una canción para escucharla</span> · fragmentos de 30 s de Apple Music.</p>'; } },
-    { id:'publicidad', title:'Publicidad y audiovisual', img:'assets/estudio/spot-19.jpg', tags:['Spots','Cortometrajes','Moda','Diseño sonoro'],
-      big:D.WORKS.length+' trabajos', facts:'Nissan · CaixaBank · Baleària · Singularu', more:'Ver spots →',
-      data:[['Servicios','Composición, diseño sonoro y edición'],['Marcas','Nissan, CaixaBank, Baleària, Singularu, Ecovidrio'],['Trabajos',D.WORKS.length+' publicados']],
-      acts:'<a class="btn" data-mail href="#">Cuéntanos tu proyecto</a>',
-      body:function(){ return '<div class="lede"><p>Música y sonido para marcas, spots, cortometrajes y fashion films: composición original, diseño sonoro, selección musical y edición.</p></div>'+
-        '<div class="grid sp">'+D.WORKS.map(spotHTML).join('')+'</div><p class="hint"><span class="on-hover">Pasa el cursor por un spot para escucharlo · pulsa para verlo entero.</span><span class="on-touch">Toca un spot para verlo entero.</span></p>'; } },
-    { id:'equipo', title:'Equipo humano', img:'assets/turian-boy.jpg', tags:['Producción','Composición','Docencia'],
-      big:'turian boy', facts:'Alex Vidal · Fundador de IRL Estudios', more:'Conocer →',
-      data:[['Nombre','Alex Vidal'],['Rol','Fundador, productor, compositor y docente'],['Docencia','Diseño Sonoro en IED Madrid'],['Experiencia','+10 años produciendo · +5 enseñando']],
-      acts:'<a class="btn" data-mail href="#">Escríbenos</a><a class="btn g" href="https://www.instagram.com/turianboy/" target="_blank" rel="noopener">Instagram ↗</a>',
-      body:function(){ return '<div class="lede"><p>Compositor, productor musical, docente y artista multidisciplinar. En su música navega entre el pop, el indie y la electrónica, siempre con lo orgánico en el centro.</p><p>Es docente de Diseño Sonoro en IED Madrid y trabaja como compositor, diseñador sonoro y productor para marcas como Nissan, CaixaBank, Baleària o Singularu.</p><p>Con más de 10 años en producción musical y más de 5 como docente, fundó IRL Estudios como un espacio para la creación y el aprendizaje.</p></div>'+
-        '<div class="sec lst"><h4>Enlaces</h4><ul><li><a href="'+TIDAL+'" target="_blank" rel="noopener">Prod by turian boy ↗</a></li><li><a href="https://alexvidal4c.wixsite.com/home" target="_blank" rel="noopener">Audiovisual ↗</a></li><li><a href="https://www.instagram.com/turianboy/" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>'; } }
-  ];
-  function item(id){ for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i]; return null; }
-  function songHTML(s,i){ return '<div class="card song" data-song="'+i+'" data-i="'+i+'" role="button" tabindex="0"><div class="ph">'+(s.img?'<img src="'+esc(s.img)+'" alt="" loading="lazy">':'')+'</div><div class="cap"><span><b>'+esc(s.t)+'</b><small>'+esc(s.a)+'</small></span>'+P.eq+'</div></div>'; }
-  function spotHTML(w,i){ return '<div class="card spot" data-spot="'+i+'" data-i="'+i+'" role="button" tabindex="0"><div class="ph">'+(w.p?'<img src="'+esc(w.p)+'" alt="" loading="lazy">':'<span class="noimg">'+esc(w.t)+'</span>')+'</div><div class="cap"><span><b>'+esc(w.t)+'</b><small>'+esc(w.g)+(P.kind(w.src)==='link'?' · Instagram ↗':'')+'</small></span>'+P.eq+'</div></div>'; }
-  function wire(root){ root.querySelectorAll('[data-song]').forEach(function(el){ P.song(el); }); root.querySelectorAll('[data-spot]').forEach(function(el){ P.spot(el,'.ph'); }); }
+  // equipo disponible (desplegable)
+  document.getElementById('eq').innerHTML='<div class="eq">'+D.EQUIP.map(function(c){ return '<div><h4>'+esc(c.h)+'</h4><ul>'+c.items.map(function(i){ return '<li>'+esc(i[0])+(i[1]?' <span>· '+esc(i[1])+'</span>':'')+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
+  var eqBtn=document.getElementById('eqBtn');
+  P.fold(eqBtn,document.getElementById('eqF'),function(o){ eqBtn.textContent='Equipo disponible '+(o?'−':'+'); });
 
-  var grid=document.getElementById('grid'), page=document.getElementById('page'), cur=null;
-  grid.innerHTML=ITEMS.map(function(c){
-    return '<div class="tile" data-id="'+c.id+'"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high"><span class="lab t">'+esc(c.title)+'</span>'+
-      '<div class="bot"><div class="tags glass">'+c.tags.map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
-      '<div class="price">'+esc(c.big)+'</div><div class="facts">'+esc(c.facts)+'</div><span class="more">'+c.more+'</span></div></div>';
-  }).join('');
-  grid.insertAdjacentHTML('afterend','<i id="tiles-ready" hidden></i>');
-  var scrim=document.getElementById('scrim');
-  function open(id,push){ var first=!cur; cur=id; var c=item(id), i=ITEMS.indexOf(c), n=ITEMS.length, prev=ITEMS[(i+n-1)%n], next=ITEMS[(i+1)%n];
-    P.stop();
-    page.innerHTML='<div class="ph"><button class="bk" data-x>← Volver al estudio</button><span class="c">'+P.pad(i+1)+' / '+P.pad(n)+'</span><button class="x" data-x aria-label="Cerrar">×</button></div>'+
-      '<div class="sc"><div class="hero"><div><h3>'+esc(c.title)+'</h3><div class="tags">'+c.tags.map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div><img src="'+c.img+'" alt=""></div>'+
-      '<div class="body"><aside class="aside">'+P.dataHTML(c.data)+'<div class="acts">'+c.acts+'</div></aside><div>'+c.body()+'</div></div></div>'+
-      '<div class="pf"><button data-go="'+prev.id+'">← Anterior: <b>'+esc(prev.title)+'</b></button><button data-go="'+next.id+'">Siguiente: <b>'+esc(next.title)+'</b> →</button></div>';
-    wire(page); P.mail();
-    document.body.classList.add('pg'); document.documentElement.classList.add('irl-lock');
-    // el botón «atrás» del navegador también cierra la ventana
-    if(first&&push!==false) history.pushState({ver:id},'','#ver-'+id); else history.replaceState({ver:id},'','#ver-'+id); }
-  function shut(){ cur=null; P.stop(); document.body.classList.remove('pg'); document.documentElement.classList.remove('irl-lock'); }
-  function close(){ if(history.state&&history.state.ver) history.back(); else { shut(); history.replaceState(null,'',location.pathname+location.search); } }
-  addEventListener('popstate',function(){ if(cur) shut(); });
-  grid.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(t) open(t.dataset.id); });
-  page.addEventListener('click',function(e){ if(e.target.closest('[data-x]')){ close(); return; } if(e.target.closest('[data-photos]')){ openLb(0); return; }
-    var g=e.target.closest('[data-go]'); if(g){ open(g.dataset.go); page.querySelector('.sc').scrollTop=0; } });
-  scrim.onclick=close;
-  addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur&&!lb.classList.contains('on')&&!document.querySelector('.irl-modal.open')) close(); });
-  function fromHash(){ var h=location.hash.match(/^#ver-([\w-]+)/); if(h&&item(h[1])&&h[1]!==cur) open(h[1],false); }
-  fromHash(); addEventListener('hashchange',fromHash);
+  // trabajos en scroll lateral
+  function song(s,i){ return '<div class="card song" data-song data-i="'+i+'" role="button" tabindex="0"><div class="ph">'+(s.img?'<img src="'+esc(s.img)+'" alt="" loading="lazy">':'<span class="noimg">'+esc(s.t)+'</span>')+'</div><div class="cap"><span><b>'+esc(s.t)+'</b><small>'+esc(s.a)+'</small></span>'+P.eq+'</div></div>'; }
+  function spot(w,i){ return '<div class="card spot" data-spot data-i="'+i+'" role="button" tabindex="0"><div class="ph">'+(w.p?'<img src="'+esc(w.p)+'" alt="" loading="lazy">':'<span class="noimg">'+esc(w.t)+'</span>')+'</div><div class="cap"><span><b>'+esc(w.t)+'</b><small>'+esc(w.g)+(P.kind(w.src)==='link'?' · Instagram ↗':'')+'</small></span>'+P.eq+'</div></div>'; }
+  var rs=document.getElementById('rs'), rp=document.getElementById('rp');
+  rs.innerHTML=D.SONGS.map(song).join(''); rp.innerHTML=D.WORKS.map(spot).join('');
+  rs.querySelectorAll('[data-song]').forEach(function(el){ P.song(el); });
+  rp.querySelectorAll('[data-spot]').forEach(function(el){ P.spot(el,'.ph'); });
+  ['rs','rp'].forEach(function(id){ P.row(document.getElementById(id),document.getElementById(id+'P'),document.getElementById(id+'N'),document.getElementById(id+'C'),6); });
 
-  // ---- Trabajos en scroll lateral ----
-  var sp=document.getElementById('spots'), so=document.getElementById('songs');
-  sp.innerHTML=D.WORKS.map(spotHTML).join(''); so.innerHTML=D.SONGS.map(songHTML).join('');
-  wire(sp); wire(so);
-  P.row(sp,document.getElementById('spotsPrev'),document.getElementById('spotsNext'),document.getElementById('spotsCount'),6);
-  P.row(so,document.getElementById('songsPrev'),document.getElementById('songsNext'),document.getElementById('songsCount'),6);
-
-  // ---- Galería del estudio (la misma de Cursos) ----
-  var lb=document.getElementById('lb'), openLb;
+  // galería del estudio en movimiento continuo + visor (la misma de Cursos)
   (function(){
-    var G=D.GALLERY, box=document.getElementById('reelBox'), tr=document.getElementById('reel');
+    var box=document.getElementById('reelBox'), tr=document.getElementById('reel'), lb=document.getElementById('lb');
     var im=lb.querySelector('img'), lc=lb.querySelector('.lc'), k=0;
-    var one=G.map(function(s,i){return '<button data-i="'+i+'" aria-label="Ampliar foto '+(i+1)+'"><img src="'+s+'" alt="" loading="lazy"></button>';}).join('');
+    var one=G.map(function(s,i){return '<button data-i="'+i+'" aria-label="Ampliar foto '+(i+1)+'"><img src="'+s+'" alt=""'+(i>3?' loading="lazy"':'')+'></button>';}).join('');
     tr.innerHTML=one+one; // dos copias seguidas: al llegar a la mitad se salta al principio sin que se note
-    var pos=0, hover=false, held=false, idle=0, SPEED=38;
-    function half(){ return tr.scrollWidth/2; }
-    function wrap(){ var h=half(); if(h<=0) return; if(pos>=h) pos-=h; if(pos<0) pos+=h; }
-    var last=performance.now();
-    (function tick(t){ var dt=Math.min(64,t-last); last=t;
-      if(!hover&&!held&&!lb.classList.contains('on')&&t>idle){ pos+=SPEED*dt/1000; wrap(); box.scrollLeft=pos; }
-      requestAnimationFrame(tick); })(last);
+    var pos=0,hover=false,held=false,idle=0,SPEED=38,last=performance.now();
+    function half(){ return tr.scrollWidth/2; } function wrap(){ var h=half(); if(h<=0) return; if(pos>=h) pos-=h; if(pos<0) pos+=h; }
+    (function tick(t){ var dt=Math.min(64,t-last); last=t; if(!hover&&!held&&!lb.classList.contains('on')&&t>idle){ pos+=SPEED*dt/1000; wrap(); box.scrollLeft=pos; } requestAnimationFrame(tick); })(last);
     box.addEventListener('mouseenter',function(){hover=true;}); box.addEventListener('mouseleave',function(){hover=false;});
     box.addEventListener('scroll',function(){ if(Math.abs(box.scrollLeft-pos)>2){ pos=box.scrollLeft; var h=half(); if(pos>=h||pos<=0){ wrap(); box.scrollLeft=pos; } idle=performance.now()+1500; } },{passive:true});
     var down=false,x0=0,p0=0,moved=false;
@@ -263,8 +121,8 @@
     addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-x0; if(Math.abs(dx)>5){ moved=true; box.classList.add('drag'); } if(moved){ pos=p0-dx; wrap(); box.scrollLeft=pos; } });
     addEventListener('pointerup',function(){ if(!down) return; down=false; held=false; box.classList.remove('drag'); idle=performance.now()+1200; });
     function show(i){ k=(i+G.length)%G.length; im.style.opacity=0; var n=new Image(); n.onload=function(){ im.src=G[k]; im.style.opacity=1; }; n.src=G[k]; lc.textContent=P.pad(k+1)+' / '+P.pad(G.length); }
-    openLb=function(i){ show(i); lb.classList.add('on'); document.documentElement.classList.add('irl-lock'); };
-    function closeLb(){ lb.classList.remove('on'); if(!cur) document.documentElement.classList.remove('irl-lock'); }
+    function openLb(i){ P.stop(); show(i); lb.classList.add('on'); document.documentElement.classList.add('irl-lock'); }
+    function closeLb(){ lb.classList.remove('on'); document.documentElement.classList.remove('irl-lock'); }
     tr.addEventListener('click',function(e){ if(moved){ moved=false; return; } var b=e.target.closest('[data-i]'); if(b) openLb(+b.dataset.i); });
     lb.addEventListener('click',function(e){ if(e.target.closest('.lp')) show(k-1); else if(e.target.closest('.ln')) show(k+1); else closeLb(); });
     addEventListener('keydown',function(e){ if(!lb.classList.contains('on')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') show(k-1); if(e.key==='ArrowRight') show(k+1); });
