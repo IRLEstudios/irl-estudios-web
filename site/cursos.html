@@ -60,6 +60,14 @@
   .page .acts .btn:not(.g)::after{content:'→';display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--accent);transition:transform .6s var(--ease)}
   .page .acts .btn:not(.g):hover{background:var(--ink);transform:translateY(-1px)} .page .acts .btn:not(.g):hover::after{transform:rotate(-45deg)}
 
+  /* «¿Te queda alguna duda?»: botón que abre el formulario de contacto (irl-contacto.js) */
+  .ask2{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding-top:26px}
+  .ask2 p{font-size:20px;letter-spacing:-.02em}
+  .askbtn{display:inline-flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:500;font-size:17px;letter-spacing:-.015em;box-shadow:0 12px 30px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease)}
+  .askbtn i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--accent);font-size:14px;transition:transform .6s var(--ease)}
+  .askbtn:hover{background:var(--ink);transform:translateY(-1px)} .askbtn:hover i{transform:rotate(-45deg)}
+  .ask2 .ml{color:var(--ink);border-bottom:1px solid var(--line);transition:color .25s} .ask2 .ml:hover{color:var(--accent)}
+
   /* ---- Blog bajo las preguntas: tarjetas de texto en scroll lateral ---- */
   #blog{padding:56px var(--pad) 72px}
   .bh{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--ink)}
@@ -134,7 +142,7 @@
 
     <section id="preguntas">
       <div class="head"><h2>Preguntas frecuentes</h2><p>Sobre los cursos de la Escuela de Sonido</p></div>
-      <div class="faq2"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
+      <div class="faq2"><div><div id="faq"></div><div class="ask2"><p>¿Te queda alguna duda?</p><a class="askbtn" data-mail data-contact="Cursos" href="#">Escríbenos <i>→</i></a><span class="soft">o directamente a <a class="ml" data-mail></a></span></div></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
     </section>
 
     <section id="blog">
@@ -154,6 +162,7 @@
 
 <script src="propuestas-paginas.js?v=14"></script>
 <script src="irl-shell.js?v=5"></script>
+<script src="irl-contacto.js?v=1"></script>
 <script>
   var P=IRLP, D=P.D, esc=P.esc;
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
