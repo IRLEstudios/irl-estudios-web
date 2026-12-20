@@ -224,7 +224,7 @@
     L.appendChild(b);
     b = caja('Datos del curso');
     var g2 = document.createElement('div'); g2.className = 'tx-2';
-    [['price', 'Precio (tarjeta)'], ['price_full', 'Precio (ficha)'], ['dur', 'Duración'], ['sesiones', 'Sesiones'], ['formato', 'Formato'], ['plazas', 'Grupo'], ['nivel', 'Nivel']].forEach(function (p) { g2.appendChild(f(p[0], p[1], 'line')); });
+    [['price', 'Precio (tarjeta)'], ['price_full', 'Precio (ficha)'], ['dur', 'Duración'], ['sesiones', 'Sesiones'], ['formato', 'Formato'], ['grupo', 'Grupo (ficha)'], ['nivel', 'Nivel']].forEach(function (p) { g2.appendChild(f(p[0], p[1], 'line')); });
     b.appendChild(g2);
     b.appendChild(f('cta_label', 'Texto del botón de inscripción', 'line'));
     b.appendChild(f('dossier', 'Enlace al dossier', 'line'));

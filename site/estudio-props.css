@@ -46,7 +46,7 @@
 .song .ph{aspect-ratio:1/1;background:#d9d8d1}
 .song .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;color:var(--ink);font-weight:500;font-size:17px;letter-spacing:-.02em;line-height:1.05}
 .song .cap b,.song .cap small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song.nopre{cursor:default} .song.nopre .ph img{filter:grayscale(1);opacity:.7}
+.song.nopre{cursor:default}
 .card .irl-eq{flex:none;margin-top:4px}
 
 /* fila de trabajo en lista (índice) */
