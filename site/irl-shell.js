@@ -36,6 +36,8 @@
   function slide(url, open, push){
     var frame=frames[url], dir=OTHERS[url];
     busy=true; frame.style.opacity=''; frame.style.pointerEvents='auto'; frame.style.zIndex=81;
+    if(open){ try{ frame.contentWindow.scrollTo(0,0); }catch(e){} frame.contentWindow.postMessage('irl:coming','*'); }
+    else { hold(); }
     var a=open?0:-dir*100, b=open?-dir*100:0;           // esta página
     var fa=open?dir*100:0, fb=open?0:dir*100;           // la otra
     parts().forEach(function(el){ el.getAnimations().forEach(function(x){x.cancel();}); el.animate([{transform:'translateY('+a+'vh)'},{transform:'translateY('+b+'vh)'}],SLIDE); });
@@ -105,9 +107,21 @@
     if(e.origin!==location.origin||typeof e.data!=='string') return;
     if(e.data==='irl:back' && shown && !busy) history.back();
     if(e.data.indexOf('irl:go:')===0 && shown && !busy) location.href=e.data.slice(7);
-    if(EMBED && e.data==='irl:on'){ IRL.active=true; html.classList.remove('embed'); IRL.reset(); }
+    if(EMBED && e.data==='irl:on'){ IRL.active=true; html.classList.remove('embed'); scrollTo(0,0); hold(); IRL.reset(); }
+    if(EMBED && e.data==='irl:coming'){ scrollTo(0,0); hold(); }
     if(EMBED && e.data==='irl:off'){ IRL.active=false; }
   });
+
+  // Al llegar a una página, la inercia del scroll que provocó el cambio no debe desplazarla: llega siempre
+  // arriba del todo. Se bloquea la rueda y el dedo mientras dura el deslizamiento y mientras sigan llegando
+  // eventos de inercia (se libera tras 250 ms sin ninguno, o a los 8 s como mucho).
+  var holdT=0, holdEnd=0;
+  function hold(){ holdEnd=Date.now()+8000; holdT=Date.now()+400; }
+  function held(){ return Date.now()<holdT && Date.now()<holdEnd; }
+  function block(e){ if(held()||(EMBED&&!IRL.active)){ if(e.type==='wheel') holdT=Math.max(holdT,Date.now()+250); if(e.cancelable) e.preventDefault(); } }
+  addEventListener('wheel',block,{passive:false});
+  addEventListener('touchmove',block,{passive:false});
+  addEventListener('keydown',function(e){ if(held()&&/^(ArrowDown|PageDown|Space| )$/.test(e.key)) e.preventDefault(); });
 
   // Enlaces: el que apunta a una página vecina desliza; dentro del marco, el resto abre en la ventana principal
   document.addEventListener('click',function(e){
