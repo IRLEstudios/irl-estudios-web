@@ -22,15 +22,15 @@
     "e_eq_p": "Microfonía, instrumentos, pedales, procesado analógico, cajas de ritmo y monitorización.",
     "e_tr_h": "Nuestros trabajos",
     "e_prod_h": "Producción musical",
-    "e_prod_p": "Producción y composición para artistas · <a href=\"https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64\" target=\"_blank\" rel=\"noopener\">Playlist completa en Tidal ↗</a>",
-    "e_pub_small": "Trabajos realizados por turian boy",
-    "e_pub_p": "Nissan · CaixaBank · Baleària · Singularu · Ecovidrio · Pulsa un spot para verlo entero",
     "e_eqh_h": "Equipo humano",
     "e_eqh_p": "Quién está detrás del estudio",
     "e_tb_n": "turian boy",
     "e_tb_role": "Alex Vidal · Fundador, productor, compositor y docente",
     "e_tb_bio": "<p>Compositor, productor musical, docente y artista multidisciplinar. En su música navega entre el pop, el indie y la electrónica, siempre con lo orgánico en el centro.</p><p>Es docente de Diseño Sonoro en IED Madrid y trabaja como compositor, diseñador sonoro y productor para marcas como Nissan, CaixaBank, Baleària o Singularu. Con más de 10 años en producción musical y más de 5 como docente, fundó IRL Estudios como un espacio para la creación y el aprendizaje.</p>",
-    "e_join": "Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto."
+    "e_join": "Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto.",
+    "e_prod_p2": "Producción y composición para artistas",
+    "e_pub_h": "Publicidad y audiovisual",
+    "e_pub_p2": "Trabajos realizados por turian boy<br>Pulsa un spot para verlo entero"
   },
   "cursos": {
     "iniciacion": {

@@ -98,7 +98,7 @@ img{max-width:100%}
 .pg-form .side-info .meta{color:var(--soft)}
 .pg-form .side-info .meta b{color:var(--ink);font-weight:500}
 .pg-form .dossier-link{margin-top:16px;padding:11px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);transition:background .3s,color .3s}
-.pg-form .dossier-link::after{content:' ↗'}
+.pg-form .dossier-link::after{content:' →'}
 .pg-form .dossier-link:hover{background:var(--ink);color:#fff}
 .pg-form #formView>form{grid-column:5/13;grid-row:2;margin-top:14px}
 .field{padding:16px 0 18px;border-top:1px solid var(--line)}

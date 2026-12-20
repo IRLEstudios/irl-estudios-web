@@ -30,7 +30,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <link rel="expect" href="#estudio-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="propuestas-base.css?v=6">
-<link rel="stylesheet" href="estudio-props.css?v=5">
+<link rel="stylesheet" href="estudio-props.css?v=6">
 <style>
   /* Estudio: versión «Scroll lateral» elegida (20/12/2026) */
   .big{min-width:0;max-width:300px;gap:10px;padding:12px 14px;border-radius:13px}
@@ -78,12 +78,12 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
     <section id="trabajos">
       <div class="head"><h2 data-txt="e_tr_h">Nuestros trabajos</h2><p>Música y sonido para artistas y marcas<br><span class="on-hover">Pasa el cursor por un trabajo para escucharlo</span><span class="on-touch">Toca un trabajo para escucharlo</span></p></div>
-      <div class="sub"><h3 data-txt="e_prod_h">Producción musical</h3><p data-txt="e_prod_p">Producción y composición para artistas · <a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Playlist completa en Tidal ↗</a></p></div>
+      <div class="sub"><h3 data-txt="e_prod_h">Producción musical</h3><p data-txt="e_prod_p2">Producción y composición para artistas</p></div>
       <div class="wk" id="rs"></div>
-      <div class="ctl"><span id="rsC"></span><span><button id="rsP">← Anterior</button> &nbsp; <button id="rsN">Siguiente →</button></span></div>
-      <div class="sub"><h3>Publicidad y audiovisual <small data-txt="e_pub_small">Trabajos realizados por turian boy</small></h3><p data-txt="e_pub_p">Nissan · CaixaBank · Baleària · Singularu · Ecovidrio · Pulsa un spot para verlo entero</p></div>
+      <div class="ctl"><span id="rsC" hidden></span><span><button id="rsP">← Anterior</button> &nbsp; <button id="rsN">Siguiente →</button></span></div>
+      <div class="sub"><h3 data-txt="e_pub_h">Publicidad y audiovisual</h3><p data-txt="e_pub_p2">Trabajos realizados por turian boy<br>Pulsa un spot para verlo entero</p></div>
       <div class="wk" id="rp"></div>
-      <div class="ctl"><span id="rpC"></span><span><button id="rpP">← Anterior</button> &nbsp; <button id="rpN">Siguiente →</button></span></div>
+      <div class="ctl"><span id="rpC" hidden></span><span><button id="rpP">← Anterior</button> &nbsp; <button id="rpN">Siguiente →</button></span></div>
     </section>
 
     <section id="equipo">
@@ -93,7 +93,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
         <div class="txt">
           <div><h3 data-txt="e_tb_n">turian boy</h3><p class="role" data-txt="e_tb_role">Alex Vidal · Fundador, productor, compositor y docente</p></div>
           <div class="small" data-txt="e_tb_bio"><p>Compositor, productor musical, docente y artista multidisciplinar. En su música navega entre el pop, el indie y la electrónica, siempre con lo orgánico en el centro.</p><p>Es docente de Diseño Sonoro en IED Madrid y trabaja como compositor, diseñador sonoro y productor para marcas como Nissan, CaixaBank, Baleària o Singularu. Con más de 10 años en producción musical y más de 5 como docente, fundó IRL Estudios como un espacio para la creación y el aprendizaje.</p></div>
-          <div class="links"><a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Prod by turian boy ↗</a><a href="https://alexvidal4c.wixsite.com/home" target="_blank" rel="noopener">Audiovisual ↗</a><a href="https://www.instagram.com/turianboy/" target="_blank" rel="noopener">Instagram ↗</a></div>
+          <div class="links"><a href="https://tidal.com/playlist/def703b0-90fd-4611-9196-e24e978cde64" target="_blank" rel="noopener">Prod by turian boy →</a><a href="https://alexvidal4c.wixsite.com/home" target="_blank" rel="noopener">Audiovisual →</a><a href="https://www.instagram.com/turianboy/" target="_blank" rel="noopener">Instagram →</a></div>
         </div>
       </div>
     </section>
@@ -111,7 +111,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <script src="/api/imagenes"></script>
 <script src="irl-imagenes.js?v=9"></script>
 <script src="irl-shell.js?v=8"></script>
-<script src="irl-contacto.js?v=2"></script>
+<script src="irl-contacto.js?v=3"></script>
 <script src="irl-analitica.js?v=4"></script>
 <script>
   var P=IRLP, D=P.D, esc=P.esc, G=D.GALLERY;
@@ -126,7 +126,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   // trabajos en scroll lateral
   // data-li / data-ed / data-im / data-lk: marcas para el editor visual del admin (canciones.N / spots.N en «textos»)
   function song(s,i){ var Q='canciones.'+i; return '<div class="card song" data-song data-i="'+i+'" data-li="'+Q+'" data-drag data-lk="'+Q+'.p:🎵 Audio de muestra" role="button" tabindex="0"><div class="ph">'+(s.img?'<img src="'+esc(s.img)+'" data-im="txt:'+Q+'.img" alt="" loading="lazy">':'<span class="noimg" data-im="txt:'+Q+'.img">'+esc(s.t)+'</span>')+'</div><div class="cap"><span><b'+P.E(Q+'.t','line')+'>'+esc(s.t)+'</b><small'+P.E(Q+'.a','line')+'>'+esc(s.a)+'</small></span>'+P.eq+'</div></div>'; }
-  function spot(w,i){ var Q='spots.'+i; return '<div class="card spot" data-spot data-i="'+i+'" data-li="'+Q+'" data-drag data-lk="'+Q+'.src:🎬 Vídeo|'+Q+'.v:✂️ Clip de vista previa" role="button" tabindex="0"><div class="ph">'+(w.p?'<img src="'+esc(w.p)+'" data-im="txt:'+Q+'.p" alt="" loading="lazy">':'<span class="noimg" data-im="txt:'+Q+'.p">'+esc(w.t)+'</span>')+'</div><div class="cap"><span><b'+P.E(Q+'.t','line')+'>'+esc(w.t)+'</b><small>'+P.X(Q+'.g',esc(w.g),'line')+(P.kind(w.src)==='link'?' · Instagram ↗':'')+'</small></span>'+P.eq+'</div></div>'; }
+  function spot(w,i){ var Q='spots.'+i; return '<div class="card spot" data-spot data-i="'+i+'" data-li="'+Q+'" data-drag data-lk="'+Q+'.src:🎬 Vídeo|'+Q+'.v:✂️ Clip de vista previa" role="button" tabindex="0"><div class="ph">'+(w.p?'<img src="'+esc(w.p)+'" data-im="txt:'+Q+'.p" alt="" loading="lazy">':'<span class="noimg" data-im="txt:'+Q+'.p">'+esc(w.t)+'</span>')+'</div><div class="cap"><span><b'+P.E(Q+'.t','line')+'>'+esc(w.t)+'</b><small>'+P.X(Q+'.g',esc(w.g),'line')+(P.kind(w.src)==='link'?' · Instagram →':'')+'</small></span>'+P.eq+'</div></div>'; }
   var rs=document.getElementById('rs'), rp=document.getElementById('rp');
   rs.innerHTML=D.SONGS.map(song).join(''); rp.innerHTML=D.WORKS.map(spot).join('');
   rs.querySelectorAll('[data-song]').forEach(function(el){ P.song(el); });
@@ -156,6 +156,10 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     addEventListener('keydown',function(e){ if(!lb.classList.contains('on')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') show(k-1); if(e.key==='ArrowRight') show(k+1); });
   })();
 
+  // en móvil el botón «Produce tus canciones…» va debajo de «Equipo disponible»
+  (function(){ var mq=matchMedia('(max-width:900px)'), bt=document.getElementById('bigTop'), casa=bt.parentNode, eqs=document.querySelector('#estudio-a .eqs');
+    function sitio(){ if(mq.matches){ if(bt.parentNode!==eqs) eqs.appendChild(bt); } else if(bt.parentNode!==casa) casa.appendChild(bt); }
+    sitio(); mq.addEventListener('change',sitio); })();
   P.float(); P.mail();
 </script>
 </body>

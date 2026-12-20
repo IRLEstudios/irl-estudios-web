@@ -96,7 +96,7 @@
       'font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;' +
       'box-shadow:0 20px 60px rgba(0,0,0,0.35);';
     modal.innerHTML =
-      '<p style="font-size:13.5px;font-weight:700;margin-bottom:8px;">🍪 Usamos cookies</p>' +
+      '<p style="font-size:13.5px;font-weight:700;margin-bottom:8px;">Usamos cookies</p>' +
       '<p style="font-size:12.5px;line-height:1.6;color:rgba(0,0,0,0.75);margin-bottom:18px;">Las usamos para saber cómo nos encontráis y mejorar la web. Puedes aceptarlas o rechazarlas cuando quieras.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
         '<button id="irl-cookie-accept" style="flex:1;min-width:120px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;background:#232323;color:#eaeaea;border:1.6px solid #232323;border-radius:9.6px;padding:11px 16px;cursor:pointer;">Aceptar</button>' +

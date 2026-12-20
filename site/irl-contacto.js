@@ -36,7 +36,11 @@
   '.irlc .note{margin-top:auto;padding-top:26px;color:#9a9a96;font-size:13.5px}.irlc .note a{color:#111;border-bottom:1px solid rgba(0,0,0,.2)}'+
   '.irlc .ok{display:none}.irlc.done form,.irlc.done .lead{display:none}.irlc.done .ok{display:block}'+
   '.irlc .ok p{font-size:18px;line-height:1.45;color:#44433f;max-width:420px}.irlc .ok .send{margin-top:26px}'+
-  '@media (max-width:600px){.irlc .pn{top:auto;height:calc(100% - 40px);width:calc(100% - 12px);transform:translateY(calc(100% + 12px));padding:14px 16px 22px}.irlc .send{align-self:stretch;justify-content:space-between}}'+
+  '@media (max-width:600px){.irlc .pn{top:auto;height:auto;max-height:calc(100% - 12px);width:calc(100% - 12px);transform:translateY(calc(100% + 12px));padding:10px 16px 16px}.irlc .send{align-self:stretch;justify-content:space-between}'+
+    '.irlc .x{width:34px;height:34px;font-size:24px}.irlc h2{font-size:34px;margin:4px 0 4px}.irlc .lead{font-size:14px;margin:0 0 8px}'+
+    '.irlc .f{padding:8px 0 9px}.irlc .f>span{font-size:14px}.irlc input[type=text],.irlc input[type=email],.irlc textarea{margin-top:2px;padding:5px 0;font-size:16px}'+
+    '.irlc textarea{min-height:54px;height:54px}.irlc .pills{gap:6px;margin-top:6px}.irlc .pills label{padding:6px 11px;font-size:13.5px}'+
+    '.irlc .send{margin-top:12px;padding:11px 14px 11px 18px;font-size:18px}.irlc .note{padding-top:12px;font-size:12.5px}}'+
   '@media (prefers-reduced-motion:reduce){.irlc .sh,.irlc .pn{transition:none}}';
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }

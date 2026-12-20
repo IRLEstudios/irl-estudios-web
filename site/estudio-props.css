@@ -3,8 +3,6 @@
 
 /* botón grande «Reserva el estudio», el mismo que «Inscríbete» */
 .big{min-width:330px;position:relative;overflow:hidden;border-radius:16px;box-shadow:0 14px 34px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease),box-shadow .5s}
-.big::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 5.5s ease-in-out infinite 1.5s;pointer-events:none}
-@keyframes sheen{0%{left:-60%}22%,100%{left:130%}}
 .big b{align-items:center;gap:18px;white-space:nowrap}
 .big b i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);font-size:20px;transition:transform .6s var(--ease)}
 .big span{display:flex;align-items:center;gap:8px}
@@ -215,6 +213,8 @@
 
 @media (max-width:900px){
   .big{min-width:0}
+  .p2 .reel{--rh:min(36svh,300px)}
+  .p2 .eqs .big{margin-top:22px;align-self:flex-start}
   .eq{grid-template-columns:1fr 1fr}
   .lb img{width:100vw}.lb .lp,.lb .ln{top:auto;bottom:10px;transform:none}
   .lrow{grid-template-columns:22px 40px minmax(0,1fr) 18px}.lrow .d{display:none}
