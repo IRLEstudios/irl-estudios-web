@@ -163,15 +163,18 @@ _D.SONGS=[{"t": "por si volvemos a vernos", "a": "Farga", "p": "https://audio-ss
   P.faq2=function(list,pane){
     list.innerHTML=D.FAQ.map(function(f,i){ return '<button class="q" data-i="'+i+'" data-li="faq.'+i+'"><span class="n">'+P.pad(i+1)+'</span><span'+P.E('faq.'+i+'.q','line')+'>'+esc(f.q)+'</span></button><div class="ansm"><div><div class="bd"'+P.E('faq.'+i+'.a','block')+'>'+f.a+'</div></div></div>'; }).join('');
     var desk=matchMedia('(min-width:901px)');
-    function pick(i){ list.querySelectorAll('.q').forEach(function(q){q.classList.toggle('on',+q.dataset.i===i);}); var h4=pane.querySelector('h4'), bd=pane.querySelector('.bd'); h4.textContent=D.FAQ[i].q; bd.innerHTML=D.FAQ[i].a; h4.setAttribute('data-ed','faq.'+i+'.q'); h4.setAttribute('data-et','line'); bd.setAttribute('data-ed','faq.'+i+'.a'); bd.setAttribute('data-et','block'); }
+    function pick(i){ if(desk.matches) list.querySelectorAll('.q').forEach(function(q){q.classList.toggle('on',+q.dataset.i===i);}); var h4=pane.querySelector('h4'), bd=pane.querySelector('.bd'); h4.textContent=D.FAQ[i].q; bd.innerHTML=D.FAQ[i].a; h4.setAttribute('data-ed','faq.'+i+'.q'); h4.setAttribute('data-et','line'); bd.setAttribute('data-ed','faq.'+i+'.a'); bd.setAttribute('data-et','block'); }
     list.querySelectorAll('.q').forEach(function(q){
       q.addEventListener('mouseenter',function(){ if(desk.matches&&P.hover) pick(+q.dataset.i); });
       q.addEventListener('click',function(){ if(desk.matches) pick(+q.dataset.i); else { var a=q.nextElementSibling,o=!a.classList.contains('shown'); a.classList.toggle('shown',o); q.classList.toggle('on',o); } });
     });
     pick(0);
   };
-  P.float=function(){ var bf=document.getElementById('bigFloat'), bt=document.getElementById('bigTop'); if(!bf||!bt) return;
-    new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(bt); };
+  P.float=function(){ var bf=document.getElementById('bigFloat'), bt=document.getElementById('bigTop'), ft=document.querySelector('.footer'); if(!bf||!bt) return;
+    var pasado=false, pie=false; function upd(){ bf.classList.toggle('show',pasado&&!pie); }
+    new IntersectionObserver(function(es){ pasado=!es[0].isIntersecting&&es[0].boundingClientRect.top<0; upd(); }).observe(bt);
+    // al llegar al pie se aparta, para no tapar la dirección y los enlaces
+    if(ft) new IntersectionObserver(function(es){ pie=es[0].isIntersecting; upd(); }).observe(ft); };
   // piezas sueltas de la ficha, para que cada propuesta las monte a su manera
   P.parts=function(c){ var i=D.COURSES.indexOf(c), n=D.COURSES.length;
     var B='cursos.'+c.id+'.';

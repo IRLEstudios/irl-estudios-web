@@ -72,7 +72,7 @@
     el.querySelector('.err').style.display='none';
     lastFocus=document.activeElement; opened=Date.now();
     document.documentElement.classList.add('irl-lock');
-    requestAnimationFrame(function(){ el.classList.add('on'); setTimeout(function(){ f.nombre.focus({preventScroll:true}); },350); });
+    requestAnimationFrame(function(){ el.classList.add('on'); if(matchMedia('(hover:hover)').matches) setTimeout(function(){ f.nombre.focus({preventScroll:true}); },350); });
   }
   function close(){
     if(!el) return; el.classList.remove('on');

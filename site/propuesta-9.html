@@ -46,9 +46,11 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1);}
   .band-cursos img{object-position:55% 50%;}
   .band-estudio img{object-position:60% 50%;}
+  @media (hover:hover){
   .bands:hover .band{flex-grow:.55;}
   .bands:hover .band:hover{flex-grow:1.45;}
   .band:hover img{transform:scale(1.04);}
+  }
   .tag{position:absolute;z-index:2;right:18px;bottom:14px;color:#fff;font-size:clamp(30px,3vw,52px);font-weight:500;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(0,0,0,.35);}
   .tag-top{right:auto;bottom:auto;left:18px;top:16px;}
 
@@ -87,8 +89,8 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   <script>IRLIMGapply()</script>
 
 
-<script src="irl-shell.js?v=6"></script>
-<script src="irl-contacto.js?v=1"></script>
+<script src="irl-shell.js?v=7"></script>
+<script src="irl-contacto.js?v=2"></script>
 <script src="irl-analitica.js?v=4"></script>
 <script>
   // Botón de correo (la dirección se compone aquí para no dejarla escrita tal cual)
@@ -96,7 +98,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
   // Al pasar por una columna se encienden sus enlaces en la barra lateral, y al revés
   var bands=document.querySelectorAll('.band'), links=document.querySelectorAll('.side a[data-band]');
-  function lit(name){if(going) return; links.forEach(function(l){l.classList.toggle('lit',l.dataset.band===name);});
+  function lit(name){if(going||(name&&!matchMedia('(hover:hover)').matches)) return; links.forEach(function(l){l.classList.toggle('lit',l.dataset.band===name);});
     bands.forEach(function(b){b.style.flexGrow=name?(b.dataset.band===name?1.45:.55):'';});}
   bands.forEach(function(b){b.addEventListener('mouseenter',function(){lit(b.dataset.band);});b.addEventListener('mouseleave',function(){lit(null);});});
   links.forEach(function(l){l.addEventListener('mouseenter',function(){lit(l.dataset.band);});l.addEventListener('mouseleave',function(){lit(null);});});

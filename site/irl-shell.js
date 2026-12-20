@@ -18,6 +18,30 @@
   var IRL=window.IRL={embed:EMBED, active:!EMBED, toOther:toOther, reset:function(){}};
   var frames={}, shown=null, busy=false, ownTitle=document.title;
 
+  // ---- Pantallas táctiles ----
+  // Sin cursor, el navegador deja «pegado» el efecto de pasar el ratón en lo último que se tocó (una canción
+  // se queda azul, una columna agrandada…). En esos aparatos se quitan de las hojas de estilo las reglas
+  // que solo dependen de :hover; las que también sirven para otro estado (p. ej. «.card.playing») se quedan.
+  var TACTIL=matchMedia('(hover:none)').matches;
+  function sinHover(){
+    if(!TACTIL) return;
+    function limpiar(lista){
+      for(var i=lista.length-1;i>=0;i--){ var r=lista[i];
+        if(r.cssRules&&!r.selectorText){ limpiar(r.cssRules); continue; }
+        if(!r.selectorText||r.selectorText.indexOf(':hover')<0) continue;
+        var partes=r.selectorText.split(/,(?![^(]*\))/).filter(function(x){ return x.indexOf(':hover')<0; });
+        if(partes.length) r.selectorText=partes.join(','); else (r.parentRule||r.parentStyleSheet).deleteRule(i);
+      } }
+    [].forEach.call(document.styleSheets,function(sh){ try{ if(sh._irlTactil) return; limpiar(sh.cssRules); sh._irlTactil=1; }catch(e){} });
+  }
+  IRL.sinHover=sinHover; sinHover();
+  addEventListener('DOMContentLoaded',sinHover); addEventListener('load',function(){ sinHover(); setTimeout(sinHover,1500); });
+  // Foto ampliada (.lb): deslizar el dedo a los lados pasa de foto
+  var sx=null, sy=0;
+  document.addEventListener('touchstart',function(e){ var lb=e.target.closest&&e.target.closest('.lb.on'); sx=lb&&e.touches.length===1?e.touches[0].clientX:null; sy=sx===null?0:e.touches[0].clientY; },{passive:true});
+  document.addEventListener('touchend',function(e){ if(sx===null) return; var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy, lb=document.querySelector('.lb.on'); sx=null;
+    if(lb&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ var b=lb.querySelector(dx<0?'.ln':'.lp'); if(b){ b.click(); if(e.cancelable) e.preventDefault(); } } },{passive:false});
+
   var st=document.createElement('style');
   st.textContent='.irl-frame{position:fixed;z-index:80;left:0;top:0;width:100%;height:100%;border:0;pointer-events:none;background:#fafaf7;will-change:transform}';
   document.head.appendChild(st);
