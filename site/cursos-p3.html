@@ -91,8 +91,8 @@
     </footer>
   </main>
 
-<div class="scrim" id="scrim"></div>
-  <aside class="drawer" id="drawer" aria-label="Información del curso"></aside>
+<div class="scrim" id="scrim" data-own-scroll></div>
+  <aside class="drawer" id="drawer" aria-label="Información del curso" data-own-scroll></aside>
 
 <script src="propuestas-paginas.js"></script>
 <script src="irl-shell.js"></script>
@@ -113,8 +113,8 @@
       P.dataHTML(x.data.slice(1),'cells')+'<div class="lede">'+x.lede+'</div>'+
       '<div class="acc"><details open><summary>Qué incluye <i>+</i></summary><div class="lst">'+x.incluye+'</div></details><details><summary>Temario <i>+</i></summary><div class="lst">'+x.temario+'</div></details><details><summary>Metodología <i>+</i></summary><div class="lst">'+x.metodologia+'</div></details></div>'+
       '<p class="tch">'+x.teacher+'</p></div><div class="df">'+x.acts+'<button class="nx" data-next="'+x.next.id+'">Siguiente: '+esc(x.next.title)+' →</button></div>';
-    document.body.classList.add('dr'); history.replaceState(null,'','#curso-'+id); }
-  function close(){ document.body.classList.remove('dr'); bands.querySelectorAll('.band').forEach(function(b){b.classList.remove('on');}); history.replaceState(null,'',location.pathname+location.search); }
+    document.body.classList.add('dr'); document.documentElement.classList.add('irl-lock'); history.replaceState(null,'','#curso-'+id); }
+  function close(){ document.body.classList.remove('dr'); document.documentElement.classList.remove('irl-lock'); bands.querySelectorAll('.band').forEach(function(b){b.classList.remove('on');}); history.replaceState(null,'',location.pathname+location.search); }
   bands.addEventListener('click',function(e){ var b=e.target.closest('.band'); if(b) open(b.dataset.id); });
   drawer.addEventListener('click',function(e){ if(e.target.closest('[data-x]')) close(); var n=e.target.closest('[data-next]'); if(n){ open(n.dataset.next); drawer.querySelector('.bd').scrollTop=0; } });
   document.getElementById('scrim').onclick=close; addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });

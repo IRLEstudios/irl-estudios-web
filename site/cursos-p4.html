@@ -98,7 +98,7 @@
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
   var cols=document.getElementById('cols'), cur=null;
   function info(c){ var x=P.parts(c);
-    return '<div class="info"><div class="ih"><span>Curso '+(x.i+1)+' de '+x.n+'</span><button data-x>Cerrar ×</button></div><div class="ib">'+
+    return '<div class="info" data-own-scroll><div class="ih"><span>Curso '+(x.i+1)+' de '+x.n+'</span><button data-x>Cerrar ×</button></div><div class="ib">'+
       '<div class="lede">'+x.lede+'</div>'+P.dataHTML(x.data)+
       '<div class="three lst"><div><h4>Qué incluye</h4>'+x.incluye+'</div><div><h4>Metodología</h4>'+x.metodologia+'</div><div><h4>Temario</h4>'+x.temario+'</div></div>'+
       '<p class="tch">'+x.teacher+'</p></div><div class="if">'+x.acts+'<button class="nx" data-next="'+x.next.id+'">Siguiente: '+esc(x.next.title)+' →</button></div></div>'; }

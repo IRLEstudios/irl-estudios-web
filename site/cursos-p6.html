@@ -92,8 +92,8 @@
     </footer>
   </main>
 
-<div class="scrim" id="scrim" title="Volver a los cursos"></div>
-  <div class="page" id="page" role="dialog" aria-label="Información del curso"></div>
+<div class="scrim" id="scrim" title="Volver a los cursos" data-own-scroll></div>
+  <div class="page" id="page" role="dialog" aria-label="Información del curso" data-own-scroll></div>
 
 <script src="propuestas-paginas.js"></script>
 <script src="irl-shell.js"></script>
@@ -113,10 +113,10 @@
       '<div class="body"><aside class="aside">'+P.dataHTML(x.data)+'<div class="acts">'+x.acts+'</div></aside><div><div class="lede">'+x.lede+'</div>'+
       '<div class="sec lst"><h4>Qué incluye</h4>'+x.incluye+'</div><div class="sec lst"><h4>Temario</h4>'+x.temario+'</div><div class="sec lst"><h4>Metodología</h4>'+x.metodologia+'</div><div class="sec"><h4>Profesor</h4><p>'+x.teacher+'</p></div></div></div></div>'+
       '<div class="pf"><button data-go="'+x.prev.id+'">← Anterior: <b>'+esc(x.prev.title)+'</b></button><button data-go="'+x.next.id+'">Siguiente: <b>'+esc(x.next.title)+'</b> →</button></div>';
-    document.body.classList.add('pg');
+    document.body.classList.add('pg'); document.documentElement.classList.add('irl-lock');
     // el botón «atrás» del navegador también cierra la ficha
     if(first&&push!==false) history.pushState({curso:id},'','#curso-'+id); else history.replaceState({curso:id},'','#curso-'+id); }
-  function shut(){ cur=null; document.body.classList.remove('pg'); }
+  function shut(){ cur=null; document.body.classList.remove('pg'); document.documentElement.classList.remove('irl-lock'); }
   function close(){ if(history.state&&history.state.curso) history.back(); else { shut(); history.replaceState(null,'',location.pathname+location.search); } }
   addEventListener('popstate',function(){ if(cur) shut(); });
   grid.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(t) open(t.dataset.id); });

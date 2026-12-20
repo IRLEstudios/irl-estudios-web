@@ -102,13 +102,16 @@
     var topSince=scrollY<=0?Date.now():0, acc=0, accT=0, ty=null;
     IRL.reset=function(){ acc=0; topSince=scrollY<=0?Date.now():0; };
     addEventListener('scroll',function(){ topSince = scrollY<=0 ? (topSince||Date.now()) : 0; },{passive:true});
+    // con una ficha o panel abierto (html.irl-lock) o haciendo scroll dentro de un panel con scroll propio, no se vuelve a la portada
+    function own(e){ return html.classList.contains('irl-lock') || (e.target&&e.target.closest&&e.target.closest('[data-own-scroll]')); }
     addEventListener('wheel',function(e){
       // espera un instante arriba del todo para que la inercia del scroll no te saque sin querer
+      if(own(e)){ acc=0; return; }
       if(!IRL.active||scrollY>0||e.deltaY>=0||!topSince||Date.now()-topSince<300) return;
       var now=Date.now(); if(now-accT>300) acc=0; accT=now; acc+=-e.deltaY;
       if(acc>60){ acc=-1e9; toOther(HOME); }
     },{passive:true});
-    addEventListener('touchstart',function(e){ty=(scrollY<=0)?e.touches[0].clientY:null;},{passive:true});
+    addEventListener('touchstart',function(e){ty=(scrollY<=0&&!own(e))?e.touches[0].clientY:null;},{passive:true});
     addEventListener('touchmove',function(e){ if(IRL.active&&ty!==null&&scrollY<=0&&e.touches[0].clientY-ty>70){ty=null;toOther(HOME);} },{passive:true});
   }
 })();
