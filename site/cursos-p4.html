@@ -3,181 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursos · Propuesta 4 Sala oscura — IRL Estudios</title>
+<title>Cursos · Propuesta 4 Columnas — IRL Estudios</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="propuestas-base.css">
 <style>
-  /* Propuesta 4 · Sala oscura: fondo negro, fotos protagonistas en columnas, luz azul */
-  :root{--bg:#0b0b0c;--card:#151517;--ink:#f2f1ee;--soft:#8d8c88;--line:rgba(255,255,255,.12);--accent:#1c3566;--glow:#4f74c4;--ease:cubic-bezier(.65,0,.25,1);
-        --f:'Inter Tight',Helvetica,Arial,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
-  a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .m{font-family:var(--m);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-
-  /* barra en píldora, centrada y flotante */
-  .bar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(30,30,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
-  .bar a{padding:8px 14px;border-radius:999px;font-size:13px;color:#cfcdc8;transition:background .3s,color .3s} .bar a:hover{background:rgba(255,255,255,.08);color:#fff}
-  .bar .brand{font-weight:500;color:#fff}
-  .bar .cta{background:var(--ink);color:var(--bg)} .bar .cta:hover{background:var(--glow);color:#fff}
-
-  .head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:110px 20px 28px}
-  .head h2{font-weight:300;font-size:clamp(58px,9vw,170px);line-height:.85;letter-spacing:-.06em}
-  .head .hr{display:flex;flex-direction:column;align-items:flex-end;gap:16px;text-align:right}
-  .head .hr p{color:var(--soft);max-width:360px}
-
-  /* inscripción: bloque con brillo azul */
-  .big{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;min-width:320px;padding:18px 22px;border-radius:14px;background:var(--accent);color:#fff;overflow:hidden;isolation:isolate}
-  .big::before{content:'';position:absolute;inset:-40%;z-index:-1;background:radial-gradient(circle at var(--x,30%) 50%,rgba(120,160,240,.55),transparent 45%);transition:opacity .4s;opacity:.7}
-  .big b{font-weight:400;font-size:34px;letter-spacing:-.04em;line-height:1} .big span{display:block;font-size:12px;opacity:.75;margin-top:6px}
-  .big i{font-style:normal;font-size:26px;transition:transform .5s var(--ease)} .big:hover i{transform:translateX(6px)}
-  .big.float{position:fixed;right:20px;bottom:20px;z-index:60;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.6)}
-  .big.float.show{opacity:1;transform:none;pointer-events:auto}
-
-  /* cuatro columnas a sangre; la que tocas se ensancha */
-  .cols{display:flex;gap:6px;height:min(82svh,780px);padding:0 20px}
-  .col{position:relative;flex:1;min-width:0;border-radius:14px;overflow:hidden;cursor:pointer;transition:flex .9s var(--ease)}
-  .cols:hover .col{flex:.8} .cols .col:hover,.cols .col.on{flex:2.1}
-  .col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.85);transition:filter .8s,transform 1.4s var(--ease);transform:scale(1.04)}
-  .col:hover img,.col.on img{filter:brightness(.8) saturate(1);transform:scale(1)}
-  .col::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),transparent 55%)}
-  .col .top{position:absolute;z-index:2;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;color:#d8d6d0}
-  .col .bot{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
-  .col h3{font-weight:400;font-size:clamp(24px,2.3vw,40px);line-height:.98;letter-spacing:-.04em;max-width:420px}
-  .col .tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s}
+  /* Propuesta 4 · Columnas: continúa la portada. Cuatro columnas de foto a toda altura que se ensanchan al pasar */
+  .cols{display:flex;gap:var(--g);height:calc(100svh - 52px - 150px);min-height:520px;padding:0 var(--g)}
+  .col{position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;transition:flex-grow 1s var(--ease)}
+  .cols:hover .col{flex-grow:.7} .cols .col:hover,.cols .col.on{flex-grow:1.9}
+  .col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+  .col:hover img{transform:scale(1.04)}
+  .col::after{content:'';position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);pointer-events:none}
+  .col .lab.t{left:var(--pad);top:16px;right:var(--pad);font-size:clamp(24px,2.3vw,40px)}
+  .col .bot{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:14px;color:#fff}
+  .col .tags{margin-bottom:14px;max-height:0;opacity:0;overflow:hidden;transition:max-height .8s var(--ease),opacity .5s}
   .col:hover .tags,.col.on .tags{max-height:90px;opacity:1}
-  .col .tags i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .col .price{font-size:clamp(20px,1.6vw,26px);margin-top:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.35)}
-  .col .facts{display:flex;gap:14px;padding-top:9px;color:#d8d6d0;white-space:nowrap}
+  .col .price{font-size:clamp(20px,1.7vw,28px);font-weight:500;letter-spacing:-.02em;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.5)}
+  .col .facts{display:flex;gap:14px;padding-top:9px;white-space:nowrap;color:rgba(255,255,255,.85)}
+  .col .n{position:absolute;z-index:2;right:var(--pad);top:18px;color:#fff;opacity:.8}
 
-  /* ficha: panel oscuro bajo las columnas */
-  .sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease);margin:0 20px}
-  .sheet.shown{grid-template-rows:1fr} .sheet>div{overflow:hidden}
-  .in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px 48px;margin-top:6px;padding:36px 28px 40px;background:var(--card);border-radius:14px}
-  .in .ttl{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid var(--line)}
-  .in .ttl h3{font-weight:300;font-size:clamp(32px,3.6vw,60px);letter-spacing:-.05em;line-height:.95}
-  .in .ttl button{color:var(--soft)} .in .ttl button:hover{color:#fff}
-  .in .lede{font-size:18px;line-height:1.4;color:#dddbd5} .in .lede p{margin-bottom:.7em} .in .lede b{font-weight:500;color:#fff}
-  .in h4{color:var(--soft);margin-bottom:10px;font-weight:400}
-  .in ul{list-style:none} .in li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:#dddbd5}
-  .in .data div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px} .in .data span{color:var(--soft)}
-  .in .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);color:var(--soft)}
-  .in .foot b{color:#fff;font-weight:500}
-  .acts{display:flex;gap:8px} .pill{padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px} .pill:hover{background:var(--glow);color:#fff}
-  .pill.g{background:none;color:var(--ink);border:1px solid var(--line)} .pill.g:hover{border-color:#fff;background:none}
-
-  /* opiniones: tarjetas oscuras que se deslizan */
-  .track{display:flex;gap:6px;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none} .track::-webkit-scrollbar{display:none}
-  .op{flex:0 0 min(460px,84vw);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:24px;border-radius:14px;background:var(--card);min-height:300px}
-  .op p{font-size:20px;line-height:1.3;letter-spacing:-.02em;font-weight:300} .op p::before{content:'“';color:var(--glow)}
-  .op footer{display:flex;justify-content:space-between;color:var(--soft)} .op footer b{color:#fff;font-weight:400}
-  .ctl{display:flex;justify-content:space-between;padding:14px 20px 0;color:var(--soft)} .ctl button:hover{color:#fff}
-
-  /* preguntas: a la izquierda; la respuesta aparece a la derecha */
-  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;padding:0 20px 80px}
-  .q{display:flex;gap:18px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.5vw,22px);letter-spacing:-.02em;color:var(--soft);transition:color .3s}
-  .q .n{padding-top:6px} .q:hover,.q.on{color:#fff} .q.on .n{color:var(--glow)}
-  .pane{position:sticky;top:90px;align-self:start;padding:26px;border-radius:14px;background:var(--card);min-height:220px}
-  .pane h4{font-weight:400;font-size:24px;letter-spacing:-.03em;margin-bottom:16px}
-  .pane .bd{color:#cfcdc8;font-size:16px;line-height:1.5} .pane ul{list-style:none} .pane li{padding:4px 0} .pane b{color:#fff;font-weight:500}
-  .ask{padding-top:26px;font-size:20px;letter-spacing:-.02em} .ask a{color:#fff;border-bottom:1px solid var(--glow)}
-  .ansm{display:none}
-
-  footer.f{margin:0 20px 20px;padding:24px;border-radius:14px;background:var(--card)}
-  footer.f .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--soft)} footer.f a:hover{color:#fff}
-  footer.f .word{font-weight:300;font-size:clamp(60px,12.5vw,240px);line-height:.85;letter-spacing:-.065em;margin-top:60px;white-space:nowrap}
+  /* opiniones: tarjetas en una fila, con una foto del estudio intercalada */
+  .track{display:flex;gap:var(--g);overflow-x:auto;padding:0 var(--g);scroll-snap-type:x mandatory;scrollbar-width:none} .track::-webkit-scrollbar{display:none}
+  .op{flex:0 0 min(420px,84vw);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:18px var(--pad);background:var(--card);min-height:360px}
+  .op p{font-size:20px;line-height:1.3;letter-spacing:-.02em} .op footer{display:flex;justify-content:space-between;color:var(--soft)} .op footer b{color:var(--ink);font-weight:500}
+  .op.ph{padding:0;position:relative;flex-basis:min(300px,70vw)} .op.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ctl{display:flex;justify-content:space-between;padding:12px var(--pad) 0;color:var(--soft)} .ctl button{color:var(--ink)} .ctl button:hover{color:var(--accent)}
 
   @media (max-width:900px){
-    .bar{left:12px;right:12px;transform:none;justify-content:space-between}.bar .hide{display:none}
-    .head{grid-template-columns:1fr;padding-top:90px}.head .hr{align-items:stretch;text-align:left}.big{min-width:0}
-    .cols{flex-direction:column;height:auto}.col,.cols:hover .col,.cols .col:hover{flex:none;height:62svh}
+    .cols{flex-direction:column;height:auto}.col,.cols:hover .col,.cols .col:hover{flex:none;height:64svh}
     .col .tags{max-height:none;opacity:1}
-    .in{grid-template-columns:1fr;padding:24px 18px}
-    .faq{grid-template-columns:1fr}.pane{display:none}.ansm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}.ansm.shown{grid-template-rows:1fr}.ansm>div{overflow:hidden}.ansm .bd{padding:12px 0 18px;color:#cfcdc8}.ansm ul{list-style:none}
-    .big.float{left:12px;right:12px;bottom:12px}
   }
 </style>
 </head>
-<body>
-  <nav class="bar">
+<body data-page="cursos" data-slide=".bar,main">
+  <header class="bar">
     <a class="brand" href="propuesta-9.html">IRL Estudios</a>
-    <a class="hide" href="#cursos">Cursos</a><a class="hide" href="#opiniones">Opiniones</a><a class="hide" href="#preguntas">Preguntas</a><a class="hide" href="estudio.html">Estudio</a>
-    <a class="cta" href="inscripcion.html">Inscríbete</a>
-  </nav>
-  <a class="big float" id="bigFloat" href="inscripcion.html"><div><b>Inscríbete</b><span>Próxima convocatoria · febrero 2027</span></div><i>→</i></a>
+    <span class="here">Escuela de sonido</span>
+    <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
+  </header>
+  <a class="big float" id="bigFloat" href="inscripcion.html"></a>
 
   <main>
     <section id="cursos">
-      <div class="head"><h2>Cursos</h2>
-        <div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4. Pulsa un curso para ver toda la información.</p>
-          <a class="big" id="bigTop" href="inscripcion.html"><div><b>Inscríbete</b><span>Próxima convocatoria · febrero 2027</span></div><i>→</i></a></div></div>
+      <div class="head first"><h2>Cursos</h2><div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
       <div class="cols" id="cols"></div>
-      <div class="sheet" id="sheet"><div><div class="in" id="in"></div></div></div>
+      <div class="unfold" id="sheet"><div id="sheetIn"></div></div>
     </section>
 
     <section id="opiniones">
-      <div class="head"><h2>Opiniones</h2><div class="hr"><p class="m">★★★★★ 5,0 en Google · 7 reseñas</p></div></div>
+      <div class="head"><h2>Opiniones de alumn@s</h2><p>★★★★★ 5,0 en Google<br>7 reseñas</p></div>
       <div class="track" id="track"></div>
-      <div class="ctl m"><span id="tc"></span><span><button id="tp">← Anterior</button> &nbsp; <button id="tn">Siguiente →</button></span></div>
+      <div class="ctl"><span id="tc"></span><span><button id="tp">← Anterior</button> &nbsp; <button id="tn">Siguiente →</button></span></div>
     </section>
 
     <section id="preguntas">
-      <div class="head"><h2>Preguntas</h2><div class="hr"><p class="m">Preguntas frecuentes sobre la Escuela de Sonido</p></div></div>
-      <div class="faq"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
+      <div class="head"><h2>Preguntas frecuentes</h2><p>Sobre los cursos de la Escuela de Sonido</p></div>
+      <div class="faq2"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
     </section>
 
-    <footer class="f">
-      <div class="row m"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
+    <footer class="footer">
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
       <div class="word">IRL Estudios</div>
     </footer>
   </main>
 
 <script src="propuestas-paginas.js"></script>
+<script src="irl-shell.js"></script>
 <script>
-  var P=IRLP, D=P.D, esc=P.esc; P.mail();
-  function ul(h,a){ return '<div><h4 class="m">'+h+'</h4><ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'; }
-  var cols=document.getElementById('cols'), sheet=document.getElementById('sheet'), inn=document.getElementById('in'), cur=null;
+  var P=IRLP, D=P.D, esc=P.esc;
+  document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
+  var cols=document.getElementById('cols'), sheet=document.getElementById('sheet'), sin=document.getElementById('sheetIn'), cur=null;
   cols.innerHTML=D.COURSES.map(function(c,i){
-    return '<div class="col" data-id="'+c.id+'"><img src="'+c.img+'" alt="" decoding="async">'+
-      '<div class="top m"><span>'+P.pad(i+1)+'</span><span>'+P.LEVEL[c.id]+'</span></div>'+
-      '<div class="bot"><h3>'+esc(c.title)+'</h3><div class="tags">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
-      '<div class="price">'+esc(c.price)+'</div><div class="facts m"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div></div>';
+    return '<div class="col" data-id="'+c.id+'"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high"><span class="lab t">'+esc(c.title)+'</span><span class="n">'+P.pad(i+1)+'</span>'+
+      '<div class="bot"><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div><div class="price">'+esc(c.price)+'</div>'+
+      '<div class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div></div>';
   }).join('');
-  function open(id){
-    var c=D.COURSES.filter(function(x){return x.id===id;})[0], i=D.COURSES.indexOf(c), nx=D.COURSES[(i+1)%4];
-    inn.innerHTML='<div class="ttl"><h3>'+esc(c.title)+'</h3><button class="m" data-x>Cerrar ×</button></div>'+
-      '<div class="lede">'+c.lede.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
-      '<div>'+ul('Qué incluye',c.incluye)+'<div style="height:24px"></div><div class="data"><h4 class="m">Datos</h4><div><span>Precio</span>'+esc(c.price_full)+'</div><div><span>Duración</span>'+esc(c.dur)+'</div><div><span>Sesiones</span>'+esc(c.sesiones)+' de 2h</div><div><span>Grupo</span>4 personas</div><div><span>Inicio</span>'+P.CONV+'</div></div></div>'+
-      '<div>'+ul('Temario',c.temario)+'<div style="height:24px"></div>'+ul('Metodología',c.metodologia)+'</div>'+
-      '<div class="foot"><span>'+c.teacher+'</span><div class="acts"><a class="pill" href="'+c.cta.href+'">Inscribirme</a><a class="pill g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a><button class="pill g" data-n="'+nx.id+'">Siguiente curso →</button></div></div>';
-    cur=id; sheet.classList.add('shown'); cols.querySelectorAll('.col').forEach(function(x){x.classList.toggle('on',x.dataset.id===id);});
-    setTimeout(function(){ scrollTo({top:sheet.getBoundingClientRect().top+scrollY-80,behavior:'smooth'}); },200);
-  }
+  function open(id){ cur=id; sin.innerHTML=P.sheetHTML(P.course(id),{next:true}); sheet.classList.add('shown');
+    cols.querySelectorAll('.col').forEach(function(x){x.classList.toggle('on',x.dataset.id===id);});
+    setTimeout(function(){ scrollTo({top:sheet.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },150); }
   function close(){ cur=null; sheet.classList.remove('shown'); cols.querySelectorAll('.col').forEach(function(x){x.classList.remove('on');}); }
   cols.addEventListener('click',function(e){ var c=e.target.closest('.col'); if(!c) return; if(cur===c.dataset.id) close(); else open(c.dataset.id); });
-  inn.addEventListener('click',function(e){ if(e.target.closest('[data-x]')) close(); var n=e.target.closest('[data-n]'); if(n) open(n.dataset.n); });
+  sin.addEventListener('click',function(e){ var n=e.target.closest('[data-next]'); if(n) open(n.dataset.next); });
+  var m=location.hash.match(/^#curso-(\w+)/); if(m&&P.course(m[1])) open(m[1]);
 
-  var track=document.getElementById('track');
-  track.innerHTML=D.OPINIONES.map(function(o){ return '<article class="op"><p>'+esc(o.text[0])+'”</p><footer class="m"><b>'+esc(o.name)+'</b><span>'+esc(o.curso)+'</span></footer></article>'; }).join('');
-  P.row(track,document.getElementById('tp'),document.getElementById('tn'),document.getElementById('tc'),6);
+  // opiniones con fotos del estudio intercaladas
+  var track=document.getElementById('track'), html=[];
+  D.OPINIONES.forEach(function(o,i){ html.push('<article class="op"><p>“'+esc(o.text[0])+'”</p><footer><b>'+esc(o.name)+'</b><span>'+esc(o.curso)+'</span></footer></article>');
+    if(i%2===1) html.push('<div class="op ph"><img src="'+D.GALLERY[(i*3)%D.GALLERY.length]+'" alt="" loading="lazy"></div>'); });
+  track.innerHTML=html.join('');
+  P.row(track,document.getElementById('tp'),document.getElementById('tn'),null,6);
 
-  // preguntas: en ordenador la respuesta sale en el panel de la derecha
-  var pane=document.getElementById('pane');
-  document.getElementById('faq').innerHTML=D.FAQ.map(function(f,i){ return '<button class="q" data-i="'+i+'"><span class="n m">'+P.pad(i+1)+'</span><span>'+esc(f.q)+'</span></button><div class="ansm"><div><div class="bd">'+f.a+'</div></div></div>'; }).join('');
-  function pick(i){ document.querySelectorAll('.q').forEach(function(q){q.classList.toggle('on',+q.dataset.i===i);}); pane.querySelector('h4').textContent=D.FAQ[i].q; pane.querySelector('.bd').innerHTML=D.FAQ[i].a; }
-  var desk=matchMedia('(min-width:901px)');
-  document.querySelectorAll('.q').forEach(function(q){
-    q.addEventListener('mouseenter',function(){ if(desk.matches&&P.hover) pick(+q.dataset.i); });
-    q.addEventListener('click',function(){ if(desk.matches) pick(+q.dataset.i); else { var a=q.nextElementSibling, o=!a.classList.contains('shown'); a.classList.toggle('shown',o); q.classList.toggle('on',o); } });
-  });
-  pick(0);
-
-  // brillo del botón sigue al cursor
-  document.querySelectorAll('.big').forEach(function(b){ b.addEventListener('mousemove',function(e){ var r=b.getBoundingClientRect(); b.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%'); }); });
-  var bf=document.getElementById('bigFloat');
-  new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(document.getElementById('bigTop'));
+  P.faq2(document.getElementById('faq'),document.getElementById('pane'));
+  P.float(); P.mail();
 </script>
 </body>
 </html>

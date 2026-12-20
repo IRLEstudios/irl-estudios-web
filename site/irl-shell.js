@@ -7,8 +7,13 @@
   var body=document.body, html=document.documentElement;
   var page=body.dataset.page, HOME='propuesta-9.html';
   var EMBED=window.top!==window.self && /[?&]embed/.test(location.search);
+  if(EMBED) html.classList.add('embed');
   // dir 1: la otra página está debajo; -1: está encima
-  var OTHERS = page==='home' ? {'cursos.html':1,'estudio.html':1} : {}; if(page!=='home') OTHERS[HOME]=-1;
+  // Pruebas de diseño: propuesta-9.html?cursos=cursos-pN.html usa esa propuesta como página de Cursos
+  var me=location.pathname.split('/').pop(), alt=(location.search.match(/[?&]cursos=(cursos-p\d+\.html)/)||[])[1];
+  var CUR = page==='home' ? (alt||'cursos.html') : 'cursos.html';
+  if(page!=='home' && /^cursos-p\d+\.html$/.test(me)) HOME='propuesta-9.html?cursos='+me;
+  var OTHERS = {}; if(page==='home'){ OTHERS[CUR]=1; OTHERS['estudio.html']=1; } else OTHERS[HOME]=-1;
   var SLIDE={duration:900, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'};
   var IRL=window.IRL={embed:EMBED, active:!EMBED, toOther:toOther, reset:function(){}};
   var frames={}, shown=null, busy=false, ownTitle=document.title;
@@ -22,7 +27,7 @@
 
   // se precargan en cuanto se abre la página, para que estén listas aunque se baje enseguida
   if(!EMBED) Object.keys(OTHERS).forEach(function(url){
-    var f=document.createElement('iframe'); f.className='irl-frame'; f.src=url+'?embed';
+    var f=document.createElement('iframe'); f.className='irl-frame'; f.src=url+(url.indexOf('?')>-1?'&':'?')+'embed';
     f.style.transform='translateY('+(OTHERS[url]*100)+'%)';
     f.setAttribute('aria-hidden','true'); f.tabIndex=-1; f.title=' ';
     body.appendChild(f); frames[url]=f;
@@ -53,7 +58,7 @@
 
   function parentUrl(){ try{ return parent.document.body.dataset.page==='home'?HOME:parent.location.pathname.split('/').pop(); }catch(e){ return HOME; } }
   function toOther(url){
-    url=url||Object.keys(OTHERS)[0];
+    url=url||Object.keys(OTHERS)[0]; if(url==='cursos.html') url=CUR;
     if(EMBED){ if(IRL.active) parent.postMessage(url===parentUrl()?'irl:back':'irl:go:'+url,'*'); return; }
     if(shown||busy||!frames[url]) return;
     if(ready(url)){ slide(url,true,true); return; }
@@ -88,7 +93,7 @@
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank') return;
     var href=a.getAttribute('href');
     if(href.charAt(0)==='#'||href.indexOf('mailto:')===0) return;
-    if(OTHERS.hasOwnProperty(href)){ e.preventDefault(); toOther(href); return; }
+    if(OTHERS.hasOwnProperty(href)||(href==='cursos.html'&&OTHERS[CUR])){ e.preventDefault(); toOther(href); return; }
     if(EMBED){ e.preventDefault(); if(page==='home'&&(href==='cursos.html'||href==='estudio.html')) toOther(href); else top.location.href=a.href; }
   });
 

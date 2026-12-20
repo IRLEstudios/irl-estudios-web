@@ -13,23 +13,24 @@
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:40px 20px 24px;border-bottom:1px solid rgba(0,0,0,.15)}
   h1{font-weight:500;font-size:clamp(40px,6vw,96px);letter-spacing:-.05em;line-height:.9}
   header p{color:#77756f;max-width:420px;text-align:right}
-  .row{display:grid;grid-template-columns:60px 1.2fr 2fr 140px;gap:20px;align-items:baseline;padding:22px 20px;border-bottom:1px solid rgba(0,0,0,.15);transition:background .3s,color .3s}
+  .row{display:grid;grid-template-columns:60px 1.2fr 2fr 170px;gap:20px;align-items:baseline;padding:22px 20px;border-bottom:1px solid rgba(0,0,0,.15);transition:background .3s,color .3s}
   .row:hover{background:#1c3566;color:#fff}
   .row .n{color:#77756f}.row:hover .n,.row:hover .d{color:rgba(255,255,255,.75)}
   .row b{font-weight:500;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.04em}
-  .row .d{color:#55534e}.row .go{text-align:right}
+  .row .d{color:#55534e}.gos{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.row .go:hover{text-decoration:underline}
   .note{padding:24px 20px;color:#77756f}
-  @media (max-width:800px){header{flex-direction:column;align-items:flex-start}header p{text-align:left}.row{grid-template-columns:30px 1fr}.row .d,.row .go{grid-column:2}}
+  @media (max-width:800px){header{flex-direction:column;align-items:flex-start}header p{text-align:left}.row{grid-template-columns:30px 1fr}.row .d,.gos{grid-column:2}.gos{align-items:flex-start}}
 </style>
 </head>
 <body>
-<header><h1>Página de Cursos<br>5 propuestas</h1><p>Mismos módulos en las cinco (Cursos con ficha desplegable, Opiniones, Preguntas frecuentes y botón grande de Inscríbete), en scroll continuo. Cambia la manera de contarlo.</p></header>
-<a class="row" href="cursos.html"><span class="n">00</span><b>Actual</b><span class="d">La versión que tenemos ahora, como referencia.</span><span class="go">Ver →</span></a>
-<a class="row" href="cursos-p1.html"><span class="n">01</span><b>Índice</b><span class="d">Ficha técnica: rejilla de líneas finas, todo numerado, letra monoespaciada para los datos. Los cursos son filas; al pasar el cursor aparece su foto junto al ratón y la fila se pinta de azul.</span><span class="go">Ver →</span></a>
-<a class="row" href="cursos-p2.html"><span class="n">02</span><b>Revista</b><span class="d">Editorial con titulares en serifa e itálica. Cada curso es un reportaje a doble página que alterna foto y texto, y se despliega como un artículo con letra capital.</span><span class="go">Ver →</span></a>
-<a class="row" href="cursos-p3.html"><span class="n">03</span><b>Azul Polysix</b><span class="d">Toda la página en azul plano con tipografía ancha en mayúsculas. Los cursos son bandas que se abren al pasar el cursor y descubren la foto; la ficha sale en papel.</span><span class="go">Ver →</span></a>
-<a class="row" href="cursos-p4.html"><span class="n">04</span><b>Sala oscura</b><span class="d">Fondo negro y fotos a sangre en cuatro columnas que se ensanchan, como la portada. Menú en píldora flotante; las preguntas muestran la respuesta en un panel a la derecha.</span><span class="go">Ver →</span></a>
-<a class="row" href="cursos-p5.html"><span class="n">05</span><b>Fichas apiladas</b><span class="d">Cada curso es una ficha grande (blanca, gris, azul y negra) que se queda pegada y la siguiente la tapa al bajar. La información completa se abre en un panel lateral.</span><span class="go">Ver →</span></a>
+<header><h1>Página de Cursos<br>6 propuestas</h1><p>Todas con la letra, colores y márgenes de la portada y los mismos módulos (Cursos con ficha desplegable, Opiniones, Preguntas frecuentes y botón grande de Inscríbete), en scroll continuo. Cambia la manera de contarlo. «Desde la portada» abre la portada con esa propuesta conectada: baja o pulsa Cursos.</p></header>
+<div class="row"><span class="n">00</span><a href="cursos.html"><b>Actual</b></a><span class="d">La versión que tenemos ahora, como referencia.</span><span class="gos"><a class="go" href="cursos.html">Ver →</a><span class="go"></span></span></div>
+<div class="row"><span class="n">01</span><a href="cursos-p1.html"><b>Índice</b></a><span class="d">Los cursos son franjas de foto a todo el ancho con su título en blanco, como la portada; debajo, una línea de índice con los datos. Opiniones junto a una foto del estudio que va cambiando.</span><span class="gos"><a class="go" href="cursos-p1.html">Ver →</a><a class="go" href="propuesta-9.html?cursos=cursos-p1.html">Desde la portada →</a></span></div>
+<div class="row"><span class="n">03</span><a href="cursos-p3.html"><b>Azul Polysix</b></a><span class="d">El bloque de cursos en azul: bandas con título grande y la foto de cada curso a la derecha, que se ensancha al pasar el cursor. Opiniones en cinta continua con fotos intercaladas.</span><span class="gos"><a class="go" href="cursos-p3.html">Ver →</a><a class="go" href="propuesta-9.html?cursos=cursos-p3.html">Desde la portada →</a></span></div>
+<div class="row"><span class="n">04</span><a href="cursos-p4.html"><b>Columnas</b></a><span class="d">Continúa la portada: los cuatro cursos son columnas de foto que se ensanchan al pasar, con etiquetas y precio. Las preguntas muestran la respuesta en un panel a la derecha (como en Sala oscura).</span><span class="gos"><a class="go" href="cursos-p4.html">Ver →</a><a class="go" href="propuesta-9.html?cursos=cursos-p4.html">Desde la portada →</a></span></div>
+<div class="row"><span class="n">05</span><a href="cursos-p5.html"><b>Fichas apiladas</b></a><span class="d">Cada curso es una ficha con foto grande que se queda pegada y la siguiente la tapa al bajar. La información completa se abre en un panel lateral.</span><span class="gos"><a class="go" href="cursos-p5.html">Ver →</a><a class="go" href="propuesta-9.html?cursos=cursos-p5.html">Desde la portada →</a></span></div>
+<div class="row"><span class="n">06</span><a href="cursos-p6.html"><b>Mosaico</b></a><span class="d">Nueva. Los cuatro cursos en una rejilla de fotos 2×2 a pantalla completa; una cinta de fotos del estudio entre módulos y las opiniones sobre una foto grande que cambia.</span><span class="gos"><a class="go" href="cursos-p6.html">Ver →</a><a class="go" href="propuesta-9.html?cursos=cursos-p6.html">Desde la portada →</a></span></div>
+<div class="row"><span class="n">07</span><a href="cursos-p7.html"><b>Pantalla dividida</b></a><span class="d">Nueva. Media pantalla de foto fija que cambia según el curso que estás leyendo; la otra mitad corre con la información de cada curso.</span><span class="gos"><a class="go" href="cursos-p7.html">Ver →</a><a class="go" href="propuesta-9.html?cursos=cursos-p7.html">Desde la portada →</a></span></div>
 <p class="note">Son maquetas para elegir dirección: los textos y datos son los reales. Cuando elijas una (o una mezcla), la pulimos y la llevamos también a Estudio.</p>
 </body>
 </html>

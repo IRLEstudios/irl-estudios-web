@@ -7,201 +7,111 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="propuestas-base.css">
 <style>
-  /* Propuesta 1 · Índice: ficha técnica, rejilla de líneas finas, todo numerado */
-  :root{--paper:#f1f0ec;--ink:#121212;--soft:#8a8983;--line:rgba(18,18,18,.16);--accent:#1c3566;--ease:cubic-bezier(.65,0,.25,1);
-        --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Inter Tight',Helvetica,Arial,sans-serif;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--paper);color:var(--ink);font:15px/1.4 var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
-  a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .m{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;text-transform:uppercase}
+  /* Propuesta 1 · Índice con imagen: cada curso es una franja de foto (como las de la portada, en horizontal)
+     con su línea de datos numerada debajo */
+  .list{display:flex;flex-direction:column;gap:var(--g);padding:0 var(--g)}
+  .item{cursor:pointer}
+  .strip{position:relative;height:clamp(170px,27svh,270px);overflow:hidden;transition:height 1s var(--ease)}
+  .strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+  .list .item.on .strip{height:clamp(300px,52svh,520px)}
+  .item:hover .strip img{transform:scale(1.03)}
+  .strip .lab.t{left:var(--pad);top:16px;font-size:clamp(28px,3.2vw,54px)}
+  .strip .lab.p{right:var(--pad);bottom:14px;font-size:clamp(24px,2.4vw,40px)}
+  .strip .tags{position:absolute;z-index:2;left:var(--pad);bottom:16px;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .8s var(--ease)}
+  .item:hover .strip .tags,.item.on .strip .tags{opacity:1;transform:none}
+  .line{display:grid;grid-template-columns:50px 1fr 1fr 1fr 1fr 40px;gap:var(--pad);padding:10px calc(var(--pad) - var(--g)) 12px;border-bottom:1px solid var(--line);color:var(--soft);transition:color .3s}
+  .item:hover .line,.item.on .line{color:var(--ink)}
+  .line .go{text-align:right;color:var(--ink);font-size:18px;line-height:1;transition:transform .6s var(--ease)} .item.on .line .go{transform:rotate(45deg)}
+  .item .unfold{margin:0 calc(var(--g)*-1)}
 
-  /* barra: texto en las cuatro esquinas */
-  .bar{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:44px;padding:0 18px;background:var(--paper);border-bottom:1px solid var(--line)}
-  .bar .c{text-align:center} .bar nav{display:flex;gap:18px;justify-content:flex-end}
-  .bar a:hover{color:var(--accent)} .bar .brand{font-weight:600;font-family:var(--sans);font-size:14px;text-transform:none;letter-spacing:-.01em}
-  .clock{position:fixed;left:18px;bottom:14px;z-index:50;color:var(--soft)}
-  /* cabecera de cada módulo */
-  .head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;align-items:end;padding:80px 18px 22px}
-  #cursos .head{padding-top:46px}
-  .head h2{grid-column:1/8;font-weight:500;font-size:clamp(48px,7vw,124px);line-height:.88;letter-spacing:-.055em}
-  .head .hr{grid-column:8/13;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
-  .head .hr p{color:#4a4944;font-size:14px}
-  /* botón grande de inscripción */
-  .big{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:250px;padding:14px 16px;background:var(--accent);color:#fff;transition:background .3s}
-  .big b{font-weight:500;font-size:30px;letter-spacing:-.04em;line-height:1} .big .m{color:rgba(255,255,255,.75)} .big:hover{background:var(--ink)}
-  .big.float{position:fixed;right:18px;bottom:18px;z-index:50;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease),background .3s}
-  .big.float.show{opacity:1;transform:none;pointer-events:auto}
-
-  main{padding:44px 0 0}
-  .sec{border-bottom:1px solid var(--line)}
-  .lab{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--soft)}
-  .lab span:nth-child(1){grid-column:1/3} .lab span:nth-child(2){grid-column:3/9} .lab span:nth-child(3){grid-column:9/13;text-align:right}
-
-  /* cabecera: un titular, datos en columnas */
-
-  /* índice de cursos */
-  .idx .row{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;align-items:baseline;padding:22px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .35s,color .35s}
-  .idx .row:hover,.idx .row.on{background:var(--accent);color:#fff}
-  .idx .row:hover .m,.idx .row.on .m{color:rgba(255,255,255,.7)}
-  .row .n{grid-column:1/2;color:var(--soft)}
-  .row .t{grid-column:2/7;font-size:clamp(24px,2.6vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1}
-  .row .lv{grid-column:7/9} .row .ss{grid-column:9/10} .row .du{grid-column:10/11}
-  .row .pr{grid-column:11/12;font-size:clamp(18px,1.5vw,24px);font-weight:500;letter-spacing:-.02em}
-  .row .go{grid-column:12/13;text-align:right;font-size:22px;transition:transform .5s var(--ease)}
-  .row.on .go{transform:rotate(45deg)}
-  .row .m{color:var(--soft)}
-
-  /* imagen que sigue al cursor */
-  .peek{position:fixed;z-index:40;width:280px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .3s,transform .4s var(--ease);overflow:hidden}
-  .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)} .peek img{width:100%;height:100%;object-fit:cover}
-
-  /* ficha desplegada */
-  .sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease);border-bottom:1px solid var(--line)}
-  .sheet.shown{grid-template-rows:1fr} .sheet>div{overflow:hidden}
-  .in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;padding:34px 18px 46px}
-  .in .ph{grid-column:2/6;aspect-ratio:4/5;overflow:hidden;position:sticky;top:64px;align-self:start} .in .ph img{width:100%;height:100%;object-fit:cover}
-  .in .tx{grid-column:7/13;display:grid;gap:28px;align-content:start}
-  .in .lede p{font-size:19px;line-height:1.35;letter-spacing:-.01em;margin-bottom:10px;max-width:640px}
-  .spec{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-  .spec div{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-  .spec div:nth-child(odd){padding-right:18px} .spec div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
-  .spec b{font-weight:500}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .cols h4,.inc h4{margin-bottom:10px;color:var(--soft)}
-  .cols ol{list-style:none;counter-reset:i} .cols li{counter-increment:i;display:grid;grid-template-columns:30px 1fr;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
-  .cols li::before{content:counter(i,decimal-leading-zero);font:11px var(--mono);color:var(--soft);padding-top:3px}
-  .inc li{list-style:none;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
-  .acts{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 16px;background:var(--ink);color:#fff}
-  .btn:hover{background:var(--accent)} .btn.g{background:none;color:var(--ink);border:1px solid var(--ink)} .btn.g:hover{background:var(--ink);color:#fff}
-  .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tags i{font-style:normal;border:1px solid currentColor;padding:3px 8px;border-radius:999px;font:11px var(--mono);text-transform:uppercase}
-
-  /* opiniones: una a una, grande */
-  .ops{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;padding:50px 18px 40px;min-height:46svh}
-  .ops .q{grid-column:2/11;font-size:clamp(24px,2.7vw,44px);line-height:1.12;letter-spacing:-.035em;font-weight:500;transition:opacity .5s}
-  .ops .who{grid-column:2/8;margin-top:28px;color:var(--soft)}
-  .ops .nav{grid-column:11/13;align-self:end;justify-self:end;display:flex;gap:16px}
+  /* opiniones: foto del estudio a la izquierda, opinión grande a la derecha; cambian juntas */
+  .ops{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:0 var(--g)}
+  .ops .ph{position:relative;height:min(70svh,640px);overflow:hidden}
+  .ops .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s,transform 6s linear;transform:scale(1.04)}
+  .ops .ph img.on{opacity:1;transform:scale(1)}
+  .ops .ph .lab{left:var(--pad);top:16px;font-size:clamp(22px,2vw,32px)}
+  .ops .tx{display:flex;flex-direction:column;justify-content:space-between;padding:16px var(--pad) 14px;background:var(--card)}
+  .ops .q{font-size:clamp(22px,2.2vw,36px);line-height:1.15;letter-spacing:-.03em;font-weight:500;transition:opacity .5s}
+  .ops .who{color:var(--soft);margin-top:20px}
+  .ops .nav{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
   .ops .nav button:hover{color:var(--accent)}
 
-  /* preguntas */
-  .faq .row2{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer}
-  .faq .row2:hover{color:var(--accent)}
-  .faq .row2 .n{grid-column:1/2;color:var(--soft)} .faq .row2 .q{grid-column:2/10;font-size:19px;letter-spacing:-.02em;font-weight:500} .faq .row2 .pl{grid-column:12/13;text-align:right}
-  .faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)} .faq .ans.shown{grid-template-rows:1fr} .faq .ans>div{overflow:hidden}
-  .faq .ans .bd{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;padding:0 18px 20px} .faq .ans .bd>div{grid-column:2/9;color:#4a4944}
-  .faq .ans ul{list-style:none} .faq .ans li{padding:3px 0}
-  .ask{padding:26px 18px 40px;display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px} .ask p{grid-column:2/10;font-size:19px;letter-spacing:-.02em}
-  .ask a{border-bottom:1px solid currentColor} .ask a:hover{color:var(--accent)}
-
-  footer{display:grid;grid-template-columns:repeat(12,1fr);gap:0 18px;padding:18px 18px 70px;color:var(--soft)}
-  footer span:nth-child(1){grid-column:1/5} footer span:nth-child(2){grid-column:5/9} footer span:nth-child(3){grid-column:9/13;text-align:right}
-  footer a:hover{color:var(--ink)}
-
   @media (max-width:900px){
-    .bar{grid-template-columns:1fr auto}.bar .c{display:none}
-    .head{padding-top:56px}.head h2,.head .hr{grid-column:1/-1}.head .hr{flex-direction:column;align-items:stretch;margin-top:16px}
-    .big.float{left:12px;right:12px;bottom:12px}
-    .idx .row{grid-template-columns:28px 1fr auto;row-gap:8px}
-    .row .n{grid-column:1}.row .t{grid-column:2/4}.row .lv,.row .ss,.row .du{display:none}.row .pr{grid-column:2}.row .go{grid-column:3}
-    .in .ph,.in .tx{grid-column:1/-1}.in .ph{aspect-ratio:4/3;margin-bottom:24px;position:static}.cols{grid-template-columns:1fr}
-    .ops .q,.ops .who{grid-column:1/-1}.ops .nav{grid-column:1/-1;justify-self:start;margin-top:24px}
-    .faq .row2 .q,.faq .ans .bd>div,.ask p{grid-column:2/-1}.lab span:nth-child(2){display:none}.lab span:nth-child(3){grid-column:3/13}
-    footer span{grid-column:1/-1!important;text-align:left!important}.peek{display:none}.clock{display:none}
+    .line{grid-template-columns:30px 1fr 1fr 30px}.line .du,.line .fo{display:none}
+    .list .item .strip{height:200px}
+    .strip .tags{opacity:1;transform:none}
+    .ops{grid-template-columns:1fr}.ops .ph{height:46svh}
   }
 </style>
 </head>
-<body>
-  <header class="bar m">
+<body data-page="cursos" data-slide=".bar,main">
+  <header class="bar">
     <a class="brand" href="propuesta-9.html">IRL Estudios</a>
-    <span class="c">Escuela de sonido — Madrid</span>
-    <nav><a href="#cursos">Cursos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio →</a></nav>
+    <span class="here">Escuela de sonido</span>
+    <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
   </header>
-  <span class="clock m" id="clock"></span>
-  <a class="big float" id="bigFloat" href="inscripcion.html"><b>Inscríbete</b><span class="m">Próxima convocatoria · febrero 2027</span></a>
+  <a class="big float" id="bigFloat" href="inscripcion.html"></a>
 
   <main>
-    <section class="sec idx" id="cursos">
-      <div class="head"><h2>Cursos</h2><div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4.<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"><b>Inscríbete</b><span class="m">Próxima convocatoria · febrero 2027</span></a></div></div>
-      <div class="lab m"><span>Nº</span><span>Curso</span><span>Nivel · Sesiones · Duración · Precio</span></div>
-      <div id="list"></div>
+    <section id="cursos">
+      <div class="head first"><h2>Cursos</h2><div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
+      <div class="list" id="list"></div>
     </section>
 
-    <section class="sec" id="opiniones">
-      <div class="head"><h2>Opiniones de alumn@s</h2><div class="hr"><p class="m">★★★★★ 5,0 en Google · 7 reseñas</p></div></div>
-      <div class="lab m"><span>Nº</span><span>Opinión</span><span id="opn"></span></div>
-      <div class="ops"><p class="q" id="q"></p><p class="who m" id="who"></p><div class="nav m"><button id="op">← Anterior</button><button id="on">Siguiente →</button></div></div>
+    <section id="opiniones">
+      <div class="head"><h2>Opiniones de alumn@s</h2><p>★★★★★ 5,0 en Google<br>7 reseñas</p></div>
+      <div class="ops">
+        <div class="ph" id="oph"><span class="lab" id="olab">Estudio A</span></div>
+        <div class="tx"><div><p class="q" id="q"></p><p class="who" id="who"></p></div>
+          <div class="nav"><span class="soft" id="opn"></span><span><button id="op">← Anterior</button> &nbsp; <button id="on">Siguiente →</button></span></div></div>
+      </div>
     </section>
 
-    <section class="sec faq" id="preguntas">
-      <div class="head"><h2>Preguntas frecuentes</h2><div class="hr"><p class="m">Sobre los cursos de la Escuela de Sonido</p></div></div>
-      <div class="lab m"><span>Nº</span><span>Pregunta</span><span>09</span></div>
-      <div id="faq"></div>
-      <div class="ask"><p>¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div>
+    <section id="preguntas">
+      <div class="head"><h2>Preguntas frecuentes</h2><p>Sobre los cursos de la Escuela de Sonido</p></div>
+      <div class="faq2"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
     </section>
 
-    <footer class="m">
-      <span>Calle Lenguas 14 · Villaverde Alto · Madrid</span>
-      <span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span>
-      <span>© IRL Estudios 2026</span>
+    <footer class="footer">
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
+      <div class="word">IRL Estudios</div>
     </footer>
   </main>
-  <div class="peek" id="peek"><img alt=""></div>
 
 <script src="propuestas-paginas.js"></script>
+<script src="irl-shell.js"></script>
 <script>
-  var P=IRLP, D=P.D, esc=P.esc; P.mail();
+  var P=IRLP, D=P.D, esc=P.esc;
+  document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
   var list=document.getElementById('list');
   list.innerHTML=D.COURSES.map(function(c,i){
-    return '<div class="row" data-id="'+c.id+'"><span class="n m">'+P.pad(i+1)+'</span><span class="t">'+esc(c.title)+'</span>'+
-      '<span class="lv m">'+P.LEVEL[c.id]+'</span><span class="ss m">'+esc(c.sesiones)+'</span><span class="du m">'+esc(c.dur)+'</span>'+
-      '<span class="pr">'+esc(c.price)+'</span><span class="go">+</span></div>'+
-      '<div class="sheet" id="s-'+c.id+'"><div><div class="in"><div class="ph"><img src="'+c.img+'" alt="" loading="lazy"></div><div class="tx">'+
-        '<div class="tags">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
-        '<div class="lede">'+c.lede.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
-        '<div class="spec m"><div><span>Precio</span><b>'+esc(c.price)+'</b></div><div><span>Duración</span><b>'+esc(c.dur)+'</b></div><div><span>Sesiones</span><b>'+esc(c.sesiones)+' · 2h</b></div><div><span>Grupo</span><b>4 personas</b></div><div><span>Formato</span><b>Presencial</b></div><div><span>Inicio</span><b>'+P.CONV+'</b></div></div>'+
-        '<div class="inc"><h4 class="m">Qué incluye</h4><ul>'+c.incluye.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>'+
-        '<div class="cols"><div><h4 class="m">Temario</h4><ol>'+c.temario.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol></div><div><h4 class="m">Metodología</h4><ol>'+c.metodologia.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol></div></div>'+
-        '<p>'+c.teacher+'</p>'+
-        '<div class="acts m"><a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a></div>'+
-      '</div></div></div></div>';
+    return '<div class="item" data-id="'+c.id+'" id="curso-'+c.id+'"><div class="strip"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high">'+
+      '<span class="lab t">'+esc(c.title)+'</span><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div><span class="lab p">'+esc(c.price)+'</span></div>'+
+      '<div class="line"><span>'+P.pad(i+1)+'</span><span>'+P.LEVEL[c.id]+'</span><span>'+esc(c.sesiones)+'</span><span class="du">'+esc(c.dur)+'</span><span class="fo">'+esc(c.formato)+' · grupos de 4</span><span class="go">+</span></div>'+
+      '<div class="unfold"><div>'+P.sheetHTML(c,{next:true})+'</div></div></div>';
   }).join('');
-  list.querySelectorAll('.row').forEach(function(r){
-    var s=document.getElementById('s-'+r.dataset.id);
-    r.addEventListener('click',function(){
-      var o=!s.classList.contains('shown');
-      list.querySelectorAll('.sheet').forEach(function(x){x.classList.remove('shown');}); list.querySelectorAll('.row').forEach(function(x){x.classList.remove('on');});
-      if(o){ s.classList.add('shown'); r.classList.add('on'); setTimeout(function(){ scrollTo({top:r.getBoundingClientRect().top+scrollY-44,behavior:'smooth'}); },60); }
-    });
-  });
-  // imagen del curso pegada al cursor
-  var peek=document.getElementById('peek'), pim=peek.querySelector('img');
-  list.addEventListener('mousemove',function(e){ var r=e.target.closest('.row'); if(!r||r.classList.contains('on')){peek.classList.remove('on');return;}
-    var c=D.COURSES.filter(function(x){return x.id===r.dataset.id;})[0]; if(pim.getAttribute('src')!==c.img) pim.src=c.img;
-    peek.style.left=(e.clientX+190)+'px'; peek.style.top=e.clientY+'px'; peek.classList.add('on'); });
-  list.addEventListener('mouseleave',function(){peek.classList.remove('on');});
-  addEventListener('scroll',function(){peek.classList.remove('on');},{passive:true});
+  function toggle(it,force){ var u=it.querySelector('.unfold'), o=force!==undefined?force:!u.classList.contains('shown');
+    list.querySelectorAll('.item').forEach(function(x){ x.classList.remove('on'); x.querySelector('.unfold').classList.remove('shown'); });
+    if(o){ it.classList.add('on'); u.classList.add('shown'); setTimeout(function(){ scrollTo({top:it.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },120); } }
+  list.addEventListener('click',function(e){
+    var n=e.target.closest('[data-next]'); if(n){ toggle(document.getElementById('curso-'+n.dataset.next),true); return; }
+    if(e.target.closest('.unfold')) return; var it=e.target.closest('.item'); if(it) toggle(it); });
+  var m=location.hash.match(/^#curso-(\w+)/); if(m&&document.getElementById('curso-'+m[1])) toggle(document.getElementById('curso-'+m[1]),true);
 
-  // opiniones
+  // opiniones con foto del estudio que cambia a la vez
+  var ph=document.getElementById('oph'), imgs=D.GALLERY.slice(0,8).map(function(s,i){ var im=document.createElement('img'); im.src=s; im.alt=''; if(i) im.loading='lazy'; ph.insertBefore(im,ph.firstChild); return im; });
   var oi=0,q=document.getElementById('q'),who=document.getElementById('who'),opn=document.getElementById('opn');
   function op(d){ oi=(oi+d+D.OPINIONES.length)%D.OPINIONES.length; var o=D.OPINIONES[oi]; q.style.opacity=0;
-    setTimeout(function(){ q.textContent='“'+o.text[0]+'”'; who.textContent=o.name+' — '+o.curso; opn.textContent=P.pad(oi+1)+' / '+P.pad(D.OPINIONES.length); q.style.opacity=1; },d?300:0); }
+    imgs.forEach(function(im,j){ im.classList.toggle('on',j===oi%imgs.length); });
+    setTimeout(function(){ q.textContent='“'+o.text[0]+'”'; who.textContent=o.name+' · Curso '+o.curso; opn.textContent=P.pad(oi+1)+' / '+P.pad(D.OPINIONES.length); q.style.opacity=1; },d?300:0); }
   op(0); document.getElementById('op').onclick=function(){op(-1);}; document.getElementById('on').onclick=function(){op(1);};
 
-  // preguntas
-  document.getElementById('faq').innerHTML=D.FAQ.map(function(f,i){
-    return '<div class="row2"><span class="n m">'+P.pad(i+1)+'</span><span class="q">'+esc(f.q)+'</span><span class="pl m">+</span></div><div class="ans"><div><div class="bd"><div>'+f.a+'</div></div></div></div>';
-  }).join('');
-  document.querySelectorAll('.row2').forEach(function(r){ P.fold(r,r.nextElementSibling,function(o){ r.querySelector('.pl').textContent=o?'−':'+'; }); });
-
-  // el botón grande vuelve a aparecer flotando cuando el de arriba sale de la pantalla
-  var bf=document.getElementById('bigFloat');
-  new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(document.getElementById('bigTop'));
-  // hora de Madrid en la esquina
-  var ck=document.getElementById('clock');
-  function tick(){ ck.textContent='Madrid '+new Date().toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'}); } tick(); setInterval(tick,20000);
+  P.faq2(document.getElementById('faq'),document.getElementById('pane'));
+  P.float(); P.mail();
 </script>
 </body>
 </html>

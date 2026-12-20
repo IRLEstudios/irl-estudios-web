@@ -7,121 +7,76 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="propuestas-base.css">
 <style>
-  /* Propuesta 5 · Fichas apiladas: cada curso es una ficha que se queda pegada y la siguiente la tapa al bajar */
-  :root{--paper:#ecebe6;--ink:#111;--soft:#7d7b75;--line:rgba(17,17,17,.14);--accent:#1c3566;--ease:cubic-bezier(.65,0,.25,1);--f:'Manrope',Helvetica,Arial,sans-serif;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--paper);color:var(--ink);font:15px/1.45 var(--f);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
-  a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .sm{font-size:12px;font-weight:500;letter-spacing:.02em}
+  /* Propuesta 5 · Fichas apiladas: cada curso es una ficha (foto grande + datos) que se queda pegada; la siguiente la tapa */
+  .stack{padding:0 var(--g)}
+  .card{position:sticky;display:grid;grid-template-columns:1.6fr 1fr;gap:var(--g);height:calc(100svh - 52px - 40px);max-height:760px;margin-bottom:var(--g);background:var(--bg)}
+  .card:nth-child(1){top:58px} .card:nth-child(2){top:72px} .card:nth-child(3){top:86px} .card:nth-child(4){top:100px}
+  .card .ph{position:relative;overflow:hidden} .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+  .card:hover .ph img{transform:scale(1.03)}
+  .card .ph .lab{left:var(--pad);top:16px;font-size:clamp(28px,3vw,52px);right:var(--pad)}
+  .card .ph .tags{position:absolute;z-index:2;left:var(--pad);bottom:16px;color:#fff}
+  .card .tx{display:flex;flex-direction:column;justify-content:space-between;padding:16px var(--pad);background:var(--card)}
+  .card:nth-child(3) .tx{background:var(--accent);color:#fff} .card:nth-child(4) .tx{background:var(--ink);color:#fff}
+  .card .tp{display:flex;justify-content:space-between;opacity:.6}
+  .card .lede{font-size:clamp(16px,1.25vw,19px);line-height:1.35;margin-top:20px;max-width:460px}
+  .card .price{font-size:clamp(30px,2.6vw,44px);font-weight:500;letter-spacing:-.04em;padding-bottom:10px;border-bottom:1px solid currentColor}
+  .card .facts{display:flex;gap:20px;padding-top:10px;opacity:.75}
+  .card .open{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding:13px 0 0;border-top:1px solid currentColor;font-weight:500}
+  .card .open i{font-style:normal;transition:transform .6s var(--ease)} .card:hover .open i{transform:translateX(6px)}
+  .spacer{height:12svh}
 
-  .bar{position:fixed;inset:0 0 auto;z-index:50;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:var(--paper)}
-  .bar .brand{font-weight:700;letter-spacing:-.02em} .bar nav{display:flex;gap:20px} .bar nav a{color:var(--soft)} .bar nav a:hover{color:var(--ink)}
-  main{padding-top:50px}
-
-  .head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:46px 20px 26px}
-  .head h2{font-weight:600;font-size:clamp(54px,8vw,140px);line-height:.88;letter-spacing:-.06em}
-  .head h2 sup{font-size:.22em;letter-spacing:0;vertical-align:top;margin-left:.2em;color:var(--accent)}
-  .head .hr{display:flex;align-items:flex-end;gap:24px} .head .hr p{color:var(--soft);max-width:300px;text-align:right}
-
-  /* inscripción: botón grande cuadrado con flecha que gira */
-  .big{display:grid;grid-template-columns:auto auto;align-items:center;gap:4px 34px;padding:18px 20px;background:var(--ink);color:#fff;transition:background .35s}
-  .big b{font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1} .big span{grid-row:2;font-size:12px;opacity:.65}
-  .big i{grid-row:1/3;grid-column:2;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .5s var(--ease)}
-  .big:hover{background:var(--accent)} .big:hover i{transform:rotate(-45deg)}
-  .big.float{position:fixed;right:20px;bottom:20px;z-index:60;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease),background .35s}
-  .big.float.show{opacity:1;transform:none;pointer-events:auto}
-
-  /* fichas apiladas */
-  .stack{padding:0 20px}
-  .card{position:sticky;display:grid;grid-template-columns:1fr 1fr;height:min(76svh,700px);margin-bottom:14px;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.06)}
-  .card:nth-child(1){top:60px;background:#fff} .card:nth-child(2){top:74px;background:#dcdad3}
-  .card:nth-child(3){top:88px;background:var(--accent);color:#fff} .card:nth-child(4){top:102px;background:#161616;color:#fff}
-  .card .ph{overflow:hidden} .card .ph img{width:100%;height:100%;object-fit:cover}
-  .card .tx{display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px}
-  .card .tp{display:flex;justify-content:space-between;opacity:.65}
-  .card h3{font-weight:600;font-size:clamp(38px,4.4vw,80px);line-height:.92;letter-spacing:-.055em;margin-top:22px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-  .tags i{font-style:normal;font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid currentColor;opacity:.8}
-  .price{font-size:clamp(28px,2.4vw,40px);font-weight:600;letter-spacing:-.04em;padding-bottom:12px;border-bottom:1px solid currentColor}
-  .facts{display:flex;gap:22px;padding-top:12px;opacity:.75}
-  .open{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:14px 0;border-top:1px solid currentColor;font-weight:600}
-  .open i{font-style:normal;transition:transform .5s var(--ease)} .open:hover i{transform:translateX(6px)}
-  .spacer{height:22svh}
-
-  /* ficha completa: cajón desde la derecha */
-  .scrim{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.35);opacity:0;pointer-events:none;transition:opacity .5s}
-  .drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(720px,100%);background:#fff;overflow-y:auto;transform:translateX(102%);transition:transform .8s var(--ease)}
+  /* ficha completa: panel desde la derecha */
+  .scrim{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.3);opacity:0;pointer-events:none;transition:opacity .5s}
+  .drawer{position:fixed;top:var(--g);right:var(--g);bottom:var(--g);z-index:90;width:min(900px,calc(100% - 12px));background:var(--bg);overflow-y:auto;transform:translateX(104%);transition:transform .9s var(--ease)}
   body.dr .scrim{opacity:1;pointer-events:auto} body.dr .drawer{transform:none} body.dr{overflow:hidden}
-  .drawer .dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:#fff;border-bottom:1px solid var(--line)}
-  .drawer .dh button:hover{color:var(--accent)}
-  .drawer .ph{aspect-ratio:16/9;overflow:hidden} .drawer .ph img{width:100%;height:100%;object-fit:cover}
-  .drawer .bd{padding:28px 26px 40px;display:grid;gap:28px}
-  .drawer h3{font-weight:600;font-size:clamp(34px,4vw,54px);line-height:.95;letter-spacing:-.05em}
-  .drawer .lede p{font-size:17px;line-height:1.5;margin-bottom:10px} .drawer .lede b{font-weight:600}
-  .drawer .data{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-  .drawer .data div{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)} .drawer .data span{display:block;color:var(--soft);font-size:12px} .drawer .data b{font-weight:600}
-  .drawer h4{font-size:12px;font-weight:600;color:var(--soft);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
-  .drawer ul{list-style:none} .drawer li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
-  .drawer .acts{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{padding:13px 18px;background:var(--ink);color:#fff;font-weight:600} .btn:hover{background:var(--accent)} .btn.g{background:none;color:var(--ink);border:1px solid var(--ink)} .btn.g:hover{background:var(--ink);color:#fff}
+  .drawer .dh{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
+  .drawer .dh b{font-weight:500} .drawer .dh button:hover{color:var(--accent)}
+  .drawer .sheet .lede,.drawer .sheet .data{grid-column:1/-1}.drawer .sheet .data{margin-top:20px}
+  .drawer .shots{margin-top:-34px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1)}
 
-  /* opiniones: mosaico de tarjetas */
-  .wall{columns:3;column-gap:14px;padding:0 20px}
-  .op{break-inside:avoid;margin-bottom:14px;padding:22px;background:#fff}
-  .op p{font-size:17px;line-height:1.4;letter-spacing:-.01em;margin-bottom:10px} .op footer{display:flex;justify-content:space-between;margin-top:14px;color:var(--soft)} .op footer b{color:var(--ink)}
-  .op:nth-child(3n+2){background:#dcdad3}
-
-  /* preguntas */
-  .faq{display:grid;grid-template-columns:2fr 1fr;column-gap:6vw;padding:0 20px 70px}
-  .q{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.6vw,23px);font-weight:500;letter-spacing:-.02em}
-  .q i{font-style:normal;width:26px;height:26px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:14px;transition:transform .5s var(--ease),background .3s}
-  .q.on i{transform:rotate(45deg);background:var(--ink);color:#fff} .q:hover{color:var(--accent)}
-  .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)} .ans.shown{grid-template-rows:1fr} .ans>div{overflow:hidden}
-  .ans .bd{padding:12px 0 20px;color:#4b4a46;max-width:640px} .ans ul{list-style:none} .ans li{padding:3px 0}
-  .ask{padding-top:26px;font-size:19px;font-weight:500;letter-spacing:-.02em} .ask a{color:var(--accent);border-bottom:1px solid currentColor}
-
-  footer.f{padding:26px 20px 20px;background:var(--ink);color:#fff}
-  footer.f .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:rgba(255,255,255,.6)} footer.f a:hover{color:#fff}
-  footer.f .word{font-weight:600;font-size:clamp(60px,13.4vw,250px);line-height:.85;letter-spacing:-.065em;margin-top:60px;white-space:nowrap}
+  /* opiniones: mosaico de tarjetas con fotos */
+  .wall{columns:3;column-gap:var(--g);padding:0 var(--g)}
+  .op{break-inside:avoid;margin-bottom:var(--g);padding:16px var(--pad);background:var(--card)}
+  .op p{font-size:17px;line-height:1.4;letter-spacing:-.01em;margin-bottom:10px} .op footer{display:flex;justify-content:space-between;margin-top:14px;color:var(--soft)} .op footer b{color:var(--ink);font-weight:500}
+  .op.ph{padding:0} .op.ph img{width:100%;display:block}
 
   @media (max-width:900px){
-    .head{grid-template-columns:1fr}.head .hr{flex-direction:column;align-items:stretch}.head .hr p{text-align:left;max-width:none}
-    .card{grid-template-columns:1fr;grid-template-rows:38% 1fr;height:82svh}.card .tx{padding:18px}
-    .wall{columns:1}.faq{grid-template-columns:1fr}.drawer .data{grid-template-columns:1fr 1fr}
-    .big.float{left:12px;right:12px;bottom:12px}
+    .card{grid-template-columns:1fr;grid-template-rows:45% 1fr;height:84svh}.card .lede{display:none}
+    .wall{columns:1}
   }
 </style>
 </head>
-<body>
+<body data-page="cursos" data-slide=".bar,main">
   <header class="bar">
     <a class="brand" href="propuesta-9.html">IRL Estudios</a>
-    <nav class="sm"><a href="#cursos">Cursos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
+    <span class="here">Escuela de sonido</span>
+    <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
   </header>
-  <a class="big float" id="bigFloat" href="inscripcion.html"><b>Inscríbete</b><i>→</i><span>Próxima convocatoria · febrero 2027</span></a>
+  <a class="big float" id="bigFloat" href="inscripcion.html"></a>
 
   <main>
     <section id="cursos">
-      <div class="head"><h2>Cursos<sup>04</sup></h2>
-        <div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4. Pulsa un curso para ver toda la información.</p>
-          <a class="big" id="bigTop" href="inscripcion.html"><b>Inscríbete</b><i>→</i><span>Próxima convocatoria · febrero 2027</span></a></div></div>
+      <div class="head first"><h2>Cursos</h2><div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
       <div class="stack" id="stack"></div>
       <div class="spacer"></div>
     </section>
 
     <section id="opiniones">
-      <div class="head"><h2>Opiniones<sup>08</sup></h2><div class="hr"><p class="sm">★★★★★ 5,0 en Google · 7 reseñas</p></div></div>
+      <div class="head"><h2>Opiniones de alumn@s</h2><p>★★★★★ 5,0 en Google<br>7 reseñas</p></div>
       <div class="wall" id="wall"></div>
     </section>
 
     <section id="preguntas">
-      <div class="head"><h2>Preguntas<sup>09</sup></h2><div class="hr"><p class="sm">Preguntas frecuentes sobre la Escuela de Sonido</p></div></div>
-      <div class="faq"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div></div>
+      <div class="head"><h2>Preguntas frecuentes</h2><p>Sobre los cursos de la Escuela de Sonido</p></div>
+      <div class="faq2"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
     </section>
 
-    <footer class="f">
-      <div class="row sm"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
+    <footer class="footer">
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
       <div class="word">IRL Estudios</div>
     </footer>
   </main>
@@ -130,34 +85,33 @@
   <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
 <script src="propuestas-paginas.js"></script>
+<script src="irl-shell.js"></script>
 <script>
-  var P=IRLP, D=P.D, esc=P.esc; P.mail();
-  function ul(h,a){ return '<div><h4>'+h+'</h4><ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'; }
+  var P=IRLP, D=P.D, esc=P.esc;
+  document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
+  function strip(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; }
   document.getElementById('stack').innerHTML=D.COURSES.map(function(c,i){
-    return '<article class="card"><div class="ph"><img src="'+c.img+'" alt="" decoding="async"></div><div class="tx">'+
-      '<div><div class="tp sm"><span>Curso '+P.pad(i+1)+' / 04</span><span>'+P.LEVEL[c.id]+'</span></div><h3>'+esc(c.title)+'</h3>'+
-      '<div class="tags">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div>'+
-      '<div><div class="price">'+esc(c.price)+'</div><div class="facts sm"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div>'+
-      '<button class="open" data-id="'+c.id+'">Ver toda la información <i>→</i></button></div></div></article>';
+    return '<article class="card" data-id="'+c.id+'"><div class="ph"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high"><span class="lab">'+esc(c.title)+'</span>'+
+      '<div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div><div class="tx">'+
+      '<div><div class="tp"><span>Curso '+P.pad(i+1)+' / 04</span><span>'+P.LEVEL[c.id]+'</span></div><p class="lede">'+esc(strip(c.lede[0]))+'</p></div>'+
+      '<div><div class="price">'+esc(c.price)+'</div><div class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div>'+
+      '<button class="open">Ver toda la información <i>→</i></button></div></div></article>';
   }).join('');
   var drawer=document.getElementById('drawer');
-  function open(id){ var c=D.COURSES.filter(function(x){return x.id===id;})[0];
-    drawer.innerHTML='<div class="dh sm"><span>'+esc(c.title)+'</span><button data-x>Cerrar ×</button></div><div class="ph"><img src="'+c.img+'" alt=""></div><div class="bd">'+
-      '<h3>'+esc(c.title)+'</h3><div class="lede">'+c.lede.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
-      '<div class="data"><div><span>Precio</span><b>'+esc(c.price)+'</b></div><div><span>Duración</span><b>'+esc(c.dur)+'</b></div><div><span>Sesiones</span><b>'+esc(c.sesiones)+' · 2h</b></div><div><span>Grupo</span><b>4 personas</b></div><div><span>Nivel</span><b>'+P.LEVEL[c.id]+'</b></div><div><span>Inicio</span><b>'+P.CONV+'</b></div></div>'+
-      ul('Qué incluye',c.incluye)+ul('Temario',c.temario)+ul('Metodología',c.metodologia)+'<p>'+c.teacher+'</p>'+
-      '<div class="acts"><a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a></div></div>';
+  function open(id){ var c=P.course(id);
+    drawer.innerHTML='<div class="dh"><b>'+esc(c.title)+'</b><button data-x>Cerrar ×</button></div>'+P.sheetHTML(c,{next:true});
     drawer.scrollTop=0; document.body.classList.add('dr'); drawer.setAttribute('aria-hidden','false'); }
   function close(){ document.body.classList.remove('dr'); drawer.setAttribute('aria-hidden','true'); }
-  document.getElementById('stack').addEventListener('click',function(e){ var b=e.target.closest('.card'); if(b) open(b.querySelector('.open').dataset.id); });
-  drawer.addEventListener('click',function(e){ if(e.target.closest('[data-x]')) close(); });
+  document.getElementById('stack').addEventListener('click',function(e){ var c=e.target.closest('.card'); if(c) open(c.dataset.id); });
+  drawer.addEventListener('click',function(e){ if(e.target.closest('[data-x]')) close(); var n=e.target.closest('[data-next]'); if(n) open(n.dataset.next); });
   document.getElementById('scrim').onclick=close; addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  var m=location.hash.match(/^#curso-(\w+)/); if(m&&P.course(m[1])) open(m[1]);
 
-  document.getElementById('wall').innerHTML=D.OPINIONES.map(function(o){ return '<article class="op">'+o.text.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'<footer class="sm"><b>'+esc(o.name)+'</b><span>'+esc(o.curso)+'</span></footer></article>'; }).join('');
-  document.getElementById('faq').innerHTML=D.FAQ.map(function(f){ return '<button class="q">'+esc(f.q)+'<i>+</i></button><div class="ans"><div><div class="bd">'+f.a+'</div></div></div>'; }).join('');
-  document.querySelectorAll('.q').forEach(function(q){ P.fold(q,q.nextElementSibling); });
-  var bf=document.getElementById('bigFloat');
-  new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(document.getElementById('bigTop'));
+  var html=[]; D.OPINIONES.forEach(function(o,i){ html.push('<article class="op">'+o.text.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'<footer><b>'+esc(o.name)+'</b><span>'+esc(o.curso)+'</span></footer></article>');
+    if(i===1||i===4||i===6) html.push('<div class="op ph"><img src="'+D.GALLERY[[0,6,9][[1,4,6].indexOf(i)]]+'" alt="" loading="lazy"></div>'); });
+  document.getElementById('wall').innerHTML=html.join('');
+  P.faq2(document.getElementById('faq'),document.getElementById('pane'));
+  P.float(); P.mail();
 </script>
 </body>
 </html>

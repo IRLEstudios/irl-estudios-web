@@ -117,3 +117,37 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   P.LEVEL={iniciacion:'Sin experiencia',avanzada:'Nivel básico',diseno:'Sin experiencia',directo:'Con Ableton'};
   P.CONV='Febrero 2027';
 })();
+
+/* ---- Piezas comunes de las propuestas (segunda ronda, coherentes con la portada) ---- */
+(function(){
+  var P=window.IRLP, D=P.D, esc=P.esc;
+  P.course=function(id){ return D.COURSES.filter(function(x){return x.id===id;})[0]; };
+  // fotos del Estudio A que acompañan a cada curso en su ficha
+  P.SHOTS={iniciacion:[3,9],avanzada:[1,7],diseno:[10,4],directo:[11,6]};
+  P.shot=function(n){ return 'assets/estudio/estudio-a-'+P.pad(n)+'.jpg'; };
+  function ul(h,a){ return '<div><h4>'+h+'</h4><ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'; }
+  P.sheetHTML=function(c,opt){ opt=opt||{}; var i=D.COURSES.indexOf(c), nx=D.COURSES[(i+1)%D.COURSES.length], s=P.SHOTS[c.id];
+    return '<div class="sheet">'+
+      (opt.shots===false?'':'<div class="shots"><img src="'+c.img+'" alt="" loading="lazy"><img src="'+P.shot(s[0])+'" alt="" loading="lazy"><img src="'+P.shot(s[1])+'" alt="" loading="lazy"></div>')+
+      '<div class="lede">'+c.lede.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
+      '<div class="data"><div><span>Precio</span>'+esc(c.price_full)+'</div><div><span>Duración</span>'+esc(c.dur)+'</div><div><span>Sesiones</span>'+esc(c.sesiones)+' de 2h</div><div><span>Grupo</span>4 personas</div><div><span>Nivel</span>'+P.LEVEL[c.id]+'</div><div><span>Inicio</span>'+P.CONV+'</div></div>'+
+      '<div class="cols">'+ul('Qué incluye',c.incluye)+ul('Temario',c.temario)+ul('Metodología',c.metodologia)+'</div>'+
+      '<div class="foot"><p class="teacher">'+c.teacher+'</p><div class="acts"><a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a>'+
+        (opt.next?'<button class="btn g" data-next="'+nx.id+'">Siguiente: '+esc(nx.title)+'</button>':'')+'</div></div></div>';
+  };
+  // preguntas con panel de respuesta a la derecha (en móvil, desplegables)
+  P.faq2=function(list,pane){
+    list.innerHTML=D.FAQ.map(function(f,i){ return '<button class="q" data-i="'+i+'"><span class="n">'+P.pad(i+1)+'</span><span>'+esc(f.q)+'</span></button><div class="ansm"><div><div class="bd">'+f.a+'</div></div></div>'; }).join('');
+    var desk=matchMedia('(min-width:901px)');
+    function pick(i){ list.querySelectorAll('.q').forEach(function(q){q.classList.toggle('on',+q.dataset.i===i);}); pane.querySelector('h4').textContent=D.FAQ[i].q; pane.querySelector('.bd').innerHTML=D.FAQ[i].a; }
+    list.querySelectorAll('.q').forEach(function(q){
+      q.addEventListener('mouseenter',function(){ if(desk.matches&&P.hover) pick(+q.dataset.i); });
+      q.addEventListener('click',function(){ if(desk.matches) pick(+q.dataset.i); else { var a=q.nextElementSibling,o=!a.classList.contains('shown'); a.classList.toggle('shown',o); q.classList.toggle('on',o); } });
+    });
+    pick(0);
+  };
+  P.float=function(){ var bf=document.getElementById('bigFloat'), bt=document.getElementById('bigTop'); if(!bf||!bt) return;
+    new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(bt); };
+  P.BIG='<b>Inscríbete <i>→</i></b><span>Próxima convocatoria · febrero 2027</span>';
+  P.mail();
+})();
