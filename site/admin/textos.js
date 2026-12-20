@@ -169,9 +169,9 @@
   function estado(t) { $('#txStatus').textContent = t || ''; }
   function cargar() {
     $('#txLeft').innerHTML = '<p class="iv-help">Cargando…</p>';
-    fetch('/api/content?page=textos&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    return fetch('/api/content?page=textos&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       cfg = d || {}; ['general', 'html', 'cursos'].forEach(function (k) { if (!cfg[k]) cfg[k] = {}; }); ['faq', 'opiniones', 'equipo'].forEach(function (k) { if (!cfg[k]) cfg[k] = []; });
-      original = JSON.stringify(cfg); pintar(true);
+      original = JSON.stringify(cfg); if (view.style.display !== 'none') pintar(true);
     }).catch(function () { $('#txLeft').innerHTML = '<p class="iv-help">No se pudieron cargar los textos. Recarga la página.</p>'; });
   }
 
@@ -324,6 +324,7 @@
   // ---------- Vista previa y guardado ----------
   function previa(inmediata) {
     try { localStorage.setItem('irl-txt-draft', JSON.stringify(cfg)); } catch (e) {}
+    if (view.style.display === 'none') return;
     clearTimeout(previaT);
     previaT = setTimeout(function () {
       var p = PESTANAS.filter(function (x) { return x.id === pest; })[0].pag;
@@ -344,16 +345,19 @@
     }, inmediata ? 0 : 700);
   }
 
+  function guardar() {
+    return fetch('/api/content?page=textos', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.error) || 'No se pudo guardar.'); original = JSON.stringify(cfg); }); });
+  }
   $('#txSave').onclick = function () {
     var b = this; b.disabled = true; estado('Guardando…');
-    fetch('/api/content?page=textos', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) { estado((res.d && res.d.error) || 'No se pudo guardar.'); b.disabled = false; return; }
-        original = JSON.stringify(cfg); $('#txDiscard').disabled = true;
-        estado('Guardado. En la web se verá en menos de un minuto.');
-      })
-      .catch(function () { estado('Error de conexión al guardar.'); b.disabled = false; });
+    guardar().then(function () { $('#txDiscard').disabled = true; estado('Guardado. En la web se verá en menos de un minuto.'); })
+      .catch(function (e) { estado(e.message || 'Error de conexión al guardar.'); b.disabled = false; });
+  };
+  window.IRLTxtUI = {
+    cargar: function () { return cfg ? Promise.resolve() : cargar(); },
+    cfg: function () { return cfg; }, sucio: sucio, guardar: guardar, limpiar: limpiar, normalBloque: normalBloque,
+    descartar: function () { cfg = JSON.parse(original); try { localStorage.setItem('irl-txt-draft', original); } catch (e) {} }
   };
   $('#txDiscard').onclick = function () {
     if (!sucio() || !confirm('¿Descartar los cambios sin guardar en los textos?')) return;

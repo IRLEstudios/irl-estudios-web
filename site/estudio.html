@@ -90,9 +90,9 @@
 
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=14"></script>
+<script src="propuestas-paginas.js?v=15"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=2"></script>
+<script src="irl-imagenes.js?v=3"></script>
 <script src="irl-shell.js?v=5"></script>
 <script src="irl-contacto.js?v=1"></script>
 <script>
@@ -101,7 +101,7 @@
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=BIG;
 
   // equipo disponible (desplegable)
-  document.getElementById('eq').innerHTML='<div class="eq">'+D.EQUIP.map(function(c){ return '<div><h4>'+esc(c.h)+'</h4><ul>'+c.items.map(function(i){ return '<li>'+esc(i[0])+(i[1]?' <span>· '+esc(i[1])+'</span>':'')+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
+  document.getElementById('eq').innerHTML='<div class="eq">'+D.EQUIP.map(function(c,g){ var Q='equipo.'+g; return '<div data-li="'+Q+'"><h4'+P.E(Q+'.h','line')+'>'+esc(c.h)+'</h4><ul>'+c.items.map(function(i,j){ var R=Q+'.items.'+j; return '<li data-li="'+R+'">'+P.X(R+'.0',esc(i[0]),'line')+(i[1]?' <span>· '+P.X(R+'.1',esc(i[1]),'line')+'</span>':'')+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
   var eqBtn=document.getElementById('eqBtn');
   P.fold(eqBtn,document.getElementById('eqF'),function(o){ eqBtn.textContent='Equipo disponible '+(o?'−':'+'); });
 
@@ -118,7 +118,7 @@
   (function(){
     var box=document.getElementById('reelBox'), tr=document.getElementById('reel'), lb=document.getElementById('lb');
     var im=lb.querySelector('img'), lc=lb.querySelector('.lc'), k=0;
-    var one=G.map(function(s,i){return '<button data-i="'+i+'" aria-label="Ampliar foto '+(i+1)+'"><img src="'+s+'" alt=""'+(i>3?' loading="lazy"':'')+'></button>';}).join('');
+    var one=G.map(function(s,i){return '<button data-i="'+i+'" aria-label="Ampliar foto '+(i+1)+'"><img src="'+s+'" data-im="galeria_estudio.'+i+'" alt=""'+(i>3?' loading="lazy"':'')+'></button>';}).join('');
     tr.innerHTML=one+one; // dos copias seguidas: al llegar a la mitad se salta al principio sin que se note
     var pos=0,hover=false,held=false,idle=0,SPEED=38,last=performance.now();
     function half(){ return tr.scrollWidth/2; } function wrap(){ var h=half(); if(h<=0) return; if(pos>=h) pos-=h; if(pos<0) pos+=h; }

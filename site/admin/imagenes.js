@@ -122,9 +122,7 @@
     if (!cfg) cargar(); else pintar();
   }
   $('#imgNavButton').onclick = mostrar;
-  // Al entrar al admin se abre directamente esta sección.
-  var showApp0 = window.showApp;
-  window.showApp = function () { showApp0(); mostrar(); };
+  // (Al entrar al admin se abre el editor visual: ver admin/visual.js.)
   // Al ir a otra sección del admin, se oculta esta (avisando si hay cambios).
   $('.sidebar').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.id === 'imgNavButton' || view.style.display === 'none') return;
@@ -138,7 +136,7 @@
 
   function cargar() {
     $('#ivLeft').innerHTML = '<p class="iv-help">Cargando…</p>'; estado('');
-    Promise.all([
+    return Promise.all([
       fetch('/api/content?page=imagenes&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }),
       fetch('/assets/galeria/fotos.json?_=' + Date.now()).then(function (r) { return r.json(); }),
       fetch('/api/content?page=galeria&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
@@ -146,7 +144,7 @@
       cfg = res[0] || {}; if (!cfg.encuadres) cfg.encuadres = {}; if (!cfg.galeria_estudio) cfg.galeria_estudio = [];
       original = JSON.stringify(cfg);
       fotos = res[1] || []; subidas = (res[2] && res[2].subidas) || [];
-      pintar();
+      if (view.style.display !== 'none') pintar();
     }).catch(function () { $('#ivLeft').innerHTML = '<p class="iv-help">No se pudieron cargar las imágenes. Recarga la página.</p>'; });
   }
 
@@ -330,7 +328,7 @@
   }
 
   // ---------- Encuadre ----------
-  function encuadre(src) {
+  function encuadre(src, alAplicar) {
     var e = enc(src), x = e.x, y = e.y, z = e.z;
     var m = modal('<header><strong>Encuadre · ' + esc(info(src).nombre) + '</strong></header>' +
       '<div class="bd"><div class="iv-crop"><div><div class="iv-src" id="ivSrc"><img src="' + esc(abs(src)) + '" alt=""><span class="iv-dot" id="ivDot"></span></div>' +
@@ -356,15 +354,16 @@
     m.querySelector('[data-a="no"]').onclick = m.cerrar;
     m.querySelector('[data-a="si"]').onclick = function () {
       if (x === 50 && y === 50 && z <= 1.001) delete cfg.encuadres[src]; else cfg.encuadres[src] = { x: x, y: y, z: Math.round(z * 100) / 100 };
-      m.cerrar(); cambio();
+      m.cerrar(); cambio(); if (alAplicar) alAplicar();
     };
     upd();
   }
 
   // ---------- Cambios, vista previa y guardado ----------
-  function cambio() { pintar(); }
+  function cambio() { if (view.style.display !== 'none') pintar(); else previa(); }
   function previa(pagina, inmediata) {
     try { localStorage.setItem('irl-img-draft', JSON.stringify(cfg)); } catch (e) {}
+    if (view.style.display === 'none') return;
     clearTimeout(recargaT);
     recargaT = setTimeout(function () {
       var fr = $('#ivFrame'), url = pagina + '?imgdraft=1';
@@ -376,16 +375,21 @@
     }, inmediata ? 0 : 400);
   }
 
+  function guardar() {
+    return fetch('/api/content?page=imagenes', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.error) || 'No se pudo guardar.'); original = JSON.stringify(cfg); }); });
+  }
   $('#ivSave').onclick = function () {
     var b = this; b.disabled = true; estado('Guardando…');
-    fetch('/api/content?page=imagenes', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) { estado((res.d && res.d.error) || 'No se pudo guardar.'); b.disabled = false; return; }
-        original = JSON.stringify(cfg); pintar();
-        estado('Guardado. En la web se verá en menos de un minuto.');
-      })
-      .catch(function () { estado('Error de conexión al guardar.'); b.disabled = false; });
+    guardar().then(function () { pintar(); estado('Guardado. En la web se verá en menos de un minuto.'); })
+      .catch(function (e) { estado(e.message || 'Error de conexión al guardar.'); b.disabled = false; });
+  };
+  // Para el editor visual (admin/visual.js): mismos datos y mismas ventanas.
+  window.IRLImgUI = {
+    cargar: function () { return cfg ? Promise.resolve() : cargar(); },
+    cfg: function () { return cfg; }, sucio: sucio, guardar: guardar,
+    descartar: function () { cfg = JSON.parse(original); try { localStorage.setItem('irl-img-draft', original); } catch (e) {} },
+    elegir: elegir, encuadre: encuadre, nombre: function (s) { return info(s).nombre; }
   };
   $('#ivDiscard').onclick = function () {
     if (!sucio() || !confirm('¿Descartar los cambios sin guardar en las imágenes?')) return;

@@ -141,6 +141,10 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
 /* ---- Piezas comunes de las propuestas (segunda ronda, coherentes con la portada) ---- */
 (function(){
   var P=window.IRLP, D=P.D, esc=P.esc;
+  // Marcas para el editor visual del admin: ruta del dato en la página "textos" (data-ed),
+  // tipo de campo (data-et: line | rich | block) y elemento de lista (data-li).
+  P.E=function(path,t){ return ' data-ed="'+path+'"'+(t?' data-et="'+t+'"':''); };
+  P.X=function(path,html,t){ return '<x-e'+P.E(path,t)+'>'+html+'</x-e>'; };
   P.course=function(id){ return D.COURSES.filter(function(x){return x.id===id;})[0]; };
   // fotos del Estudio A que acompañan a cada curso en su ficha
   P.SHOTS={iniciacion:[3,9],avanzada:[1,7],diseno:[10,4],directo:[11,6]};
@@ -157,9 +161,9 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   };
   // preguntas con panel de respuesta a la derecha (en móvil, desplegables)
   P.faq2=function(list,pane){
-    list.innerHTML=D.FAQ.map(function(f,i){ return '<button class="q" data-i="'+i+'"><span class="n">'+P.pad(i+1)+'</span><span>'+esc(f.q)+'</span></button><div class="ansm"><div><div class="bd">'+f.a+'</div></div></div>'; }).join('');
+    list.innerHTML=D.FAQ.map(function(f,i){ return '<button class="q" data-i="'+i+'" data-li="faq.'+i+'"><span class="n">'+P.pad(i+1)+'</span><span'+P.E('faq.'+i+'.q','line')+'>'+esc(f.q)+'</span></button><div class="ansm"><div><div class="bd"'+P.E('faq.'+i+'.a','block')+'>'+f.a+'</div></div></div>'; }).join('');
     var desk=matchMedia('(min-width:901px)');
-    function pick(i){ list.querySelectorAll('.q').forEach(function(q){q.classList.toggle('on',+q.dataset.i===i);}); pane.querySelector('h4').textContent=D.FAQ[i].q; pane.querySelector('.bd').innerHTML=D.FAQ[i].a; }
+    function pick(i){ list.querySelectorAll('.q').forEach(function(q){q.classList.toggle('on',+q.dataset.i===i);}); var h4=pane.querySelector('h4'), bd=pane.querySelector('.bd'); h4.textContent=D.FAQ[i].q; bd.innerHTML=D.FAQ[i].a; h4.setAttribute('data-ed','faq.'+i+'.q'); h4.setAttribute('data-et','line'); bd.setAttribute('data-ed','faq.'+i+'.a'); bd.setAttribute('data-et','block'); }
     list.querySelectorAll('.q').forEach(function(q){
       q.addEventListener('mouseenter',function(){ if(desk.matches&&P.hover) pick(+q.dataset.i); });
       q.addEventListener('click',function(){ if(desk.matches) pick(+q.dataset.i); else { var a=q.nextElementSibling,o=!a.classList.contains('shown'); a.classList.toggle('shown',o); q.classList.toggle('on',o); } });
@@ -170,12 +174,13 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
     new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(bt); };
   // piezas sueltas de la ficha, para que cada propuesta las monte a su manera
   P.parts=function(c){ var i=D.COURSES.indexOf(c), n=D.COURSES.length;
-    function li(a,num){ return '<ul class="'+(num?'num':'')+'">'+a.map(function(x,k){return '<li>'+(num?'<span>'+P.pad(k+1)+'</span>':'')+x+'</li>';}).join('')+'</ul>'; }
+    var B='cursos.'+c.id+'.';
+    function li(a,key,num){ return '<ul class="'+(num?'num':'')+'">'+a.map(function(x,k){return '<li data-li="'+B+key+'.'+k+'">'+(num?'<span>'+P.pad(k+1)+'</span>':'')+P.X(B+key+'.'+k,x)+'</li>';}).join('')+'</ul>'; }
     return { i:i, n:n, next:D.COURSES[(i+1)%n], prev:D.COURSES[(i+n-1)%n],
-      lede:c.lede.map(function(p){return '<p>'+p+'</p>';}).join(''),
-      data:[['Precio',esc(c.price_full)],['Duración',esc(c.dur)],['Sesiones',esc(c.sesiones)+' de 2h'],['Grupo','4 personas'],['Nivel',P.LEVEL[c.id]],['Inicio',P.CONV]],
-      incluye:li(c.incluye), temario:li(c.temario,true), metodologia:li(c.metodologia), teacher:c.teacher,
-      acts:'<a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a>' };
+      lede:c.lede.map(function(p,k){return '<p'+P.E(B+'lede.'+k)+' data-li="'+B+'lede.'+k+'">'+p+'</p>';}).join(''),
+      data:[['Precio',P.X(B+'price_full',esc(c.price_full),'line')],['Duración',P.X(B+'dur',esc(c.dur),'line')],['Sesiones',P.X(B+'sesiones',esc(c.sesiones),'line')+' de 2h'],['Grupo','4 personas'],['Nivel',P.X(B+'nivel',P.LEVEL[c.id],'line')],['Inicio',P.X('general.conv',P.CONV,'line')]],
+      incluye:li(c.incluye,'incluye'), temario:li(c.temario,'temario',true), metodologia:li(c.metodologia,'metodologia'), teacher:c.teacher,
+      acts:'<a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" data-eh="'+B+'dossier" target="_blank" rel="noopener">Dossier</a>' };
   };
   P.dataHTML=function(d,cls){ return '<dl class="'+(cls||'dl')+'">'+d.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl>'; };
   // opiniones en scroll lateral (como la página actual): tarjetas con el ancho según lo largo del texto,
@@ -183,8 +188,9 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   P.OPHTML='<div class="optrack" id="optrack"></div><div class="opctl"><span id="opcount"></span><span><button id="opprev">← Anterior</button> &nbsp; <button id="opnext">Siguiente →</button></span></div>';
   P.opinions=function(pics){ var tr=document.getElementById('optrack'); if(!tr) return; pics=pics||[1,6,9]; var h=[];
     D.OPINIONES.forEach(function(o,i){ var len=o.text.join(' ').length;
-      h.push('<article class="opc" style="--w:'+Math.round(len*1.05)+'px"><div>'+o.text.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</div><footer><b>'+esc(o.name)+'</b><span>Curso '+esc(o.curso)+'</span></footer></article>');
-      if(i%2===1&&pics.length) h.push('<div class="opc ph"><img src="'+D.GALLERY[pics[((i-1)/2)%pics.length]]+'" alt="" loading="lazy"></div>'); });
+      var O='opiniones.'+i+'.';
+      h.push('<article class="opc" data-li="opiniones.'+i+'" style="--w:'+Math.round(len*1.05)+'px"><div>'+o.text.map(function(t,k){return '<p'+P.E(O+'text.'+k,'rich')+' data-li="'+O+'text.'+k+'">'+t+'</p>';}).join('')+'</div><footer><b'+P.E(O+'name','line')+'>'+esc(o.name)+'</b><span>Curso '+P.X(O+'curso',esc(o.curso),'line')+'</span></footer></article>');
+      if(i%2===1&&pics.length){ var gi=pics[((i-1)/2)%pics.length]%D.GALLERY.length; h.push('<div class="opc ph"><img src="'+D.GALLERY[gi]+'" data-im="galeria_estudio.'+gi+'" alt="" loading="lazy"></div>'); } });
     tr.innerHTML=h.join('');
     function step(d){ var c=tr.querySelector('.opc'); tr.scrollBy({left:d*Math.max(c.offsetWidth+6,tr.clientWidth*.6),behavior:'smooth'}); }
     document.getElementById('opprev').onclick=function(){step(-1);}; document.getElementById('opnext').onclick=function(){step(1);};

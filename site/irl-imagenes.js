@@ -24,8 +24,8 @@
   if(P&&D){
     var g=T.general||{};
     if(g.conv) P.CONV=g.conv;
-    if(g.boton_cursos_t||g.boton_cursos_s) P.BIG='<b>'+(g.boton_cursos_t||'Inscríbete')+' <i>→</i></b><span>'+(g.boton_cursos_s||'')+'</span>';
-    if(g.boton_estudio_t||g.boton_estudio_s) P.BIGE='<b>'+(g.boton_estudio_t||'')+' <i>→</i></b><span>'+(g.boton_estudio_s||'')+'</span>';
+    P.BIG='<b>'+P.X('general.boton_cursos_t',g.boton_cursos_t||'Inscríbete','line')+' <i>→</i></b><span>'+P.X('general.boton_cursos_s',g.boton_cursos_s||'Próxima convocatoria · febrero 2027','line')+'</span>';
+    P.BIGE='<b>'+P.X('general.boton_estudio_t',g.boton_estudio_t||'Produce tus canciones con turian boy','line')+' <i>→</i></b><span>'+P.X('general.boton_estudio_s',g.boton_estudio_s||'Escríbenos y hablamos','line')+'</span>';
     if(T.cursos&&D.COURSES) D.COURSES.forEach(function(c){
       var x=T.cursos[c.id]; if(!x) return;
       ['title','frase','price','dur','formato','plazas','sesiones','lede','incluye','temario','metodologia','teacher','price_full','note','dossier','faq'].forEach(function(k){ if(x[k]!=null) c[k]=x[k]; });
@@ -60,6 +60,8 @@
   }
   function scan(root){ textos(root); slots(root); (root.querySelectorAll?root:document).querySelectorAll('img').forEach(frame); if(root.tagName==='IMG') frame(root); }
   window.IRLIMGapply=function(){ scan(document); };
+  // Dentro del editor visual del admin (?editar) se carga la capa de edición.
+  if(/[?&]editar/.test(location.search)&&!document.getElementById('irl-editor')){ var s=document.createElement('script'); s.id='irl-editor'; s.src='/irl-editor.js?v=1'; (document.head||document.documentElement).appendChild(s); }
   scan(document);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ scan(document); });
   new MutationObserver(function(ms){ ms.forEach(function(m){
