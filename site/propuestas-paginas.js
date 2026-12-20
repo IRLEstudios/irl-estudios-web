@@ -41,10 +41,12 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   function fadeIn(m){ m.volume=0; var v=0,t=setInterval(function(){ v=Math.min(1,v+.08); try{m.volume=v;}catch(e){} if(v>=1) clearInterval(t); },40); }
   P.stop=function(){
     audio.pause();
-    if(playing){ playing.classList.remove('playing','loading'); var m=playing.querySelector('.irl-live'); if(m){ if(m.tagName==='VIDEO') m.pause(); if(m._off) m._off(); m.remove(); } }
+    if(playing){ playing.classList.remove('playing','loading'); var m=playing.querySelector('.irl-live'); if(m){ m._dead=1; if(m.tagName==='VIDEO'){ m.pause(); m.muted=true; m.removeAttribute('src'); try{m.load();}catch(e){} } if(m._off) m._off(); clearTimeout(m._t); m.remove(); } }
     playing=null;
   };
   audio.addEventListener('ended',P.stop);
+  function guard(e){ var t=e&&e.target; if(t&&t.classList&&t.classList.contains('reel')) return; if(playing&&hover&&!playing.matches(':hover')) P.stop(); }
+  addEventListener('scroll',guard,{passive:true,capture:true}); addEventListener('blur',P.stop);
   addEventListener('message',function(e){ if(e.data==='irl:off') P.stop(); });
   document.addEventListener('visibilitychange',function(){ if(document.hidden) P.stop(); });
 
@@ -68,8 +70,8 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
       if(k==='mp4'){ m=document.createElement('video'); m.className='irl-live'; m.playsInline=true; m.preload='auto';
         // vista previa: clip ligero de 10 s sacado de la mitad (w.v); si no hay, el vídeo entero desde la mitad
         m.src=w.v||w.src;
-        m.addEventListener('playing',function(){ ready(m); });
-        m.addEventListener('loadedmetadata',function(){ if(!w.v&&isFinite(m.duration)) m.currentTime=m.duration/2; if(canSound()) fadeIn(m); else m.muted=true;
+        m.addEventListener('playing',function(){ if(m._dead){ m.pause(); return; } ready(m); });
+        m.addEventListener('loadedmetadata',function(){ if(m._dead) return; if(!w.v&&isFinite(m.duration)) m.currentTime=m.duration/2; if(canSound()) fadeIn(m); else m.muted=true;
           m.play().catch(function(){ m.muted=true; m.play().catch(function(){}); }); },{once:true});
         if(w.v) m.loop=true; }
       else { m=document.createElement('iframe'); m.className='irl-live'; m.allow='autoplay; encrypted-media';
