@@ -130,8 +130,8 @@
       var fr = $('#vxFrame').getBoundingClientRect();
       var pop = document.createElement('div'); pop.className = 'vx-pop';
       var ops = [['cambiar', 'Cambiar foto…'], ['enc', 'Encuadre…']];
-      if (lista) ops = ops.concat([['antes', '← Moverla antes'], ['despues', 'Moverla después →'], ['anadir', '＋ Añadir fotos después'], ['quitar', '✕ Quitar de la galería']]);
-      pop.innerHTML = '<b>' + (lista ? 'Galería · foto ' + (i + 1) : 'Foto') + '</b>' + ops.map(function (o) { return '<button data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+      if (lista) ops = ops.concat([['antes', '← Moverla antes'], ['despues', 'Moverla después →'], ['anadir', '＋ Añadir fotos después'], ['quitar', '✕ Quitarla']]);
+      pop.innerHTML = '<b>' + (lista ? (p[0] === 'opiniones_fotos' ? 'Opiniones' : 'Galería') + ' · foto ' + (i + 1) : 'Foto') + '</b>' + ops.map(function (o) { return '<button data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('');
       document.body.appendChild(pop);
       var x = fr.left + r.x + Math.min(r.w / 2, 40), y = fr.top + r.y + Math.min(r.h / 2, 40);
       pop.style.left = Math.min(innerWidth - pop.offsetWidth - 8, Math.max(8, x)) + 'px';
@@ -149,7 +149,7 @@
           case 'antes': if (i > 0) { L.splice(i - 1, 0, L.splice(i, 1)[0]); hecho(); } break;
           case 'despues': if (i < L.length - 1) { L.splice(i + 1, 0, L.splice(i, 1)[0]); hecho(); } break;
           case 'anadir': IRLImgUI.elegir({ multiple: true, actual: [] }, function (sel) { L.splice.apply(L, [i + 1, 0].concat(sel)); hecho(); }); break;
-          case 'quitar': if (L.length <= 1) { alert('La galería necesita al menos una foto.'); return; } if (confirm('¿Quitar esta foto de la galería?')) { L.splice(i, 1); hecho(); } break;
+          case 'quitar': if (L.length <= 1) { alert('Tiene que quedar al menos una foto.'); return; } if (confirm('¿Quitar esta foto?')) { L.splice(i, 1); hecho(); } break;
         }
       };
     }

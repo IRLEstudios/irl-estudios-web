@@ -9,6 +9,7 @@
   var P=window.IRLP, D=P&&P.D;
   if(D){
     if(D.COURSES) D.COURSES.forEach(function(c){ if(C['curso_'+c.id]) c.img=C['curso_'+c.id]; });
+    if(C.opiniones_fotos&&C.opiniones_fotos.length) P.OPFOTOS=C.opiniones_fotos.slice();
     if(C.galeria_estudio&&C.galeria_estudio.length){
       var old=D.GALLERY.slice();
       D.GALLERY=C.galeria_estudio.slice();
@@ -61,7 +62,7 @@
   function scan(root){ textos(root); slots(root); (root.querySelectorAll?root:document).querySelectorAll('img').forEach(frame); if(root.tagName==='IMG') frame(root); }
   window.IRLIMGapply=function(){ scan(document); };
   // Dentro del editor visual del admin (?editar) se carga la capa de edición.
-  if(/[?&]editar/.test(location.search)&&!document.getElementById('irl-editor')){ var s=document.createElement('script'); s.id='irl-editor'; s.src='/irl-editor.js?v=1'; (document.head||document.documentElement).appendChild(s); }
+  if(/[?&]editar/.test(location.search)&&!document.getElementById('irl-editor')){ var s=document.createElement('script'); s.id='irl-editor'; s.src='/irl-editor.js?v=2'; (document.head||document.documentElement).appendChild(s); }
   scan(document);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ scan(document); });
   new MutationObserver(function(ms){ ms.forEach(function(m){

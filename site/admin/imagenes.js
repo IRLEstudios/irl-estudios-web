@@ -17,7 +17,8 @@
       { k: 'curso_avanzada', t: 'Producción Musical Avanzada', d: 'Tarjeta del curso y cabecera de su ficha.' },
       { k: 'curso_diseno', t: 'Diseño Sonoro para audiovisual', d: 'Tarjeta del curso y cabecera de su ficha.' },
       { k: 'curso_directo', t: 'Directo en Ableton', d: 'Tarjeta del curso y cabecera de su ficha.' },
-      { k: 'galeria_estudio', lista: true, t: 'Galería del Estudio A', d: 'La misma lista sale en Estudio y en la tira de fotos de Cursos. Arrastra para cambiar el orden.' }
+      { k: 'galeria_estudio', lista: true, t: 'Galería del Estudio A', d: 'La misma lista sale en Estudio y en la tira de fotos de Cursos. Arrastra para cambiar el orden.' },
+      { k: 'opiniones_fotos', lista: true, t: 'Fotos entre las opiniones', d: 'Se van intercalando entre las opiniones de alumn@s, en este orden.' }
     ]},
     { id: 'estudio', titulo: 'Estudio', pagina: '/estudio.html', huecos: [
       { k: 'galeria_estudio', lista: true, t: 'Galería del Estudio A', d: 'Arrastra para cambiar el orden. La primera es la que se ve más grande.' },
@@ -141,7 +142,7 @@
       fetch('/assets/galeria/fotos.json?_=' + Date.now()).then(function (r) { return r.json(); }),
       fetch('/api/content?page=galeria&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
-      cfg = res[0] || {}; if (!cfg.encuadres) cfg.encuadres = {}; if (!cfg.galeria_estudio) cfg.galeria_estudio = [];
+      cfg = res[0] || {}; if (!cfg.encuadres) cfg.encuadres = {}; if (!cfg.galeria_estudio) cfg.galeria_estudio = []; if (!cfg.opiniones_fotos) cfg.opiniones_fotos = [];
       original = JSON.stringify(cfg);
       fotos = res[1] || []; subidas = (res[2] && res[2].subidas) || [];
       if (view.style.display !== 'none') pintar();

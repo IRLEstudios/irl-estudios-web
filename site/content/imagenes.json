@@ -19,6 +19,11 @@
     "assets/galeria/joaco-salon1.jpg",
     "assets/galeria/analogicas-piano-abierto.jpg"
   ],
+  "opiniones_fotos": [
+    "assets/galeria/joaco-estudioa-piano.jpg",
+    "assets/galeria/joaco-mg-4418.jpg",
+    "assets/galeria/analogicas-prodinicial-juanma-meng-polysix.jpg"
+  ],
   "equipo_turian": "assets/turian-boy.jpg",
   "encuadres": {}
 }
