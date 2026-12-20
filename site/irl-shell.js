@@ -38,7 +38,7 @@
   addEventListener('DOMContentLoaded',sinHover); addEventListener('load',function(){ sinHover(); setTimeout(sinHover,1500); });
   // Foto ampliada (.lb): deslizar el dedo a los lados pasa de foto
   var sx=null, sy=0;
-  document.addEventListener('touchstart',function(e){ var lb=e.target.closest&&e.target.closest('.lb.on'); sx=lb&&e.touches.length===1?e.touches[0].clientX:null; sy=sx===null?0:e.touches[0].clientY; },{passive:true});
+  document.addEventListener('touchstart',function(e){ var lb=document.querySelector('.lb.on'); sx=lb&&e.touches.length===1?e.touches[0].clientX:null; sy=sx===null?0:e.touches[0].clientY; },{passive:true});
   document.addEventListener('touchend',function(e){ if(sx===null) return; var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy, lb=document.querySelector('.lb.on'); sx=null;
     if(lb&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ var b=lb.querySelector(dx<0?'.ln':'.lp'); if(b){ b.click(); if(e.cancelable) e.preventDefault(); } } },{passive:false});
 
