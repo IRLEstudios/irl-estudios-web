@@ -19,7 +19,7 @@
   var frames={}, shown=null, busy=false, ownTitle=document.title;
 
   var st=document.createElement('style');
-  st.textContent='.irl-frame{position:fixed;z-index:80;left:0;top:0;width:100%;height:100%;border:0;pointer-events:none;background:#fafaf7;}';
+  st.textContent='.irl-frame{position:fixed;z-index:80;left:0;top:0;width:100%;height:100%;border:0;pointer-events:none;background:#fafaf7;will-change:transform}';
   document.head.appendChild(st);
 
   function parts(){ return document.querySelectorAll(body.dataset.slide); }
@@ -35,7 +35,7 @@
 
   function slide(url, open, push){
     var frame=frames[url], dir=OTHERS[url];
-    busy=true; frame.style.pointerEvents='auto'; frame.style.zIndex=81;
+    busy=true; frame.style.opacity=''; frame.style.pointerEvents='auto'; frame.style.zIndex=81;
     var a=open?0:-dir*100, b=open?-dir*100:0;           // esta página
     var fa=open?dir*100:0, fb=open?0:dir*100;           // la otra
     parts().forEach(function(el){ el.getAnimations().forEach(function(x){x.cancel();}); el.animate([{transform:'translateY('+a+'vh)'},{transform:'translateY('+b+'vh)'}],SLIDE); });
@@ -55,6 +55,28 @@
       }
     });
   }
+
+  // Calentar: Chrome no pinta los marcos que esperan fuera de la pantalla, así que el primer deslizamiento
+  // tenía que pintarlo todo de golpe (tirones de medio segundo). Con la página en reposo, cada marco se
+  // pinta una vez en su sitio, invisible, y vuelve a esperar fuera; luego el deslizamiento va fluido.
+  var warmed={};
+  function warm(){
+    var todo=Object.keys(frames).filter(function(u){ return !warmed[u]; });
+    if(!todo.length) return;
+    var url=todo[0], f=frames[url];
+    if(shown||busy||!ready(url)||document.hidden){ setTimeout(warm,500); return; }
+    warmed[url]=1;
+    f.style.opacity='0.002'; f.style.transform='translateY(0)';
+    var d=f.contentDocument, imgs=[].slice.call(d.images).filter(function(i){ var b=i.getBoundingClientRect(); return b.top<innerHeight&&b.bottom>0&&i.complete&&i.naturalWidth; });
+    Promise.all(imgs.map(function(i){ return i.decode().catch(function(){}); })).then(function(){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){
+        if(!busy&&shown!==url) f.style.transform='translateY('+(OTHERS[url]*100)+'%)';
+        f.style.opacity=''; idle(warm);
+      },120); }); });
+    });
+  }
+  function idle(fn){ (window.requestIdleCallback||function(c){ setTimeout(c,300); })(fn,{timeout:1500}); }
+  if(!EMBED) addEventListener('load',function(){ setTimeout(function(){ idle(warm); },400); });
 
   function parentUrl(){ try{ return parent.document.body.dataset.page==='home'?HOME:parent.location.pathname.split('/').pop(); }catch(e){ return HOME; } }
   function toOther(url){
