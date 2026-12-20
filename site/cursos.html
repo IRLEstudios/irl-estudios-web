@@ -60,37 +60,31 @@
   .page .acts .btn:not(.g)::after{content:'→';display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--accent);transition:transform .6s var(--ease)}
   .page .acts .btn:not(.g):hover{background:var(--ink);transform:translateY(-1px)} .page .acts .btn:not(.g):hover::after{transform:rotate(-45deg)}
 
-  /* ---- Blog bajo las preguntas: tres propuestas (?blog=1, 2 o 3) ---- */
-  #blog{padding-bottom:80px} #blog .head p a{border-bottom:1px solid currentColor} #blog .head p a:hover{color:var(--accent)}
-  /* 1 · Índice con foto que sigue al cursor */
-  .bl1{border-top:1px solid var(--ink);margin:0 var(--pad)}
-  .bl1 a{display:grid;grid-template-columns:50px minmax(0,1fr) 170px 140px 30px;gap:var(--pad);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);transition:color .3s,padding .5s var(--ease)}
-  .bl1 a .n,.bl1 a .c,.bl1 a .l{color:var(--soft)} .bl1 a b{font-weight:500;font-size:clamp(20px,1.9vw,30px);letter-spacing:-.03em;line-height:1.05}
-  .bl1 a .go{text-align:right;transition:transform .5s var(--ease)}
-  .bl1 a:hover{color:var(--accent);padding-left:12px} .bl1 a:hover .go{transform:translateX(4px)}
-  .peek{position:fixed;z-index:70;left:0;top:0;width:300px;height:200px;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .5s var(--ease);border-radius:10px}
-  .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  /* 2 · Tarjetas en scroll lateral, como las opiniones */
-  .bl2{display:flex;gap:var(--g);overflow-x:auto;padding:0 var(--g);scroll-snap-type:x mandatory;scrollbar-width:none} .bl2::-webkit-scrollbar{display:none}
-  .bl2 a{flex:0 0 min(360px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);transition:background .4s,color .4s}
-  .bl2 .im{height:220px;overflow:hidden} .bl2 img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
-  .bl2 .tx{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px var(--pad) 16px}
-  .bl2 .meta{display:flex;gap:8px;flex-wrap:wrap} .bl2 .meta i{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;opacity:.75}
-  .bl2 b{font-weight:500;font-size:21px;letter-spacing:-.025em;line-height:1.1} .bl2 p{color:#55544f;font-size:15px;line-height:1.4} .bl2 .rd{margin-top:auto;padding-top:8px}
-  .bl2 a:hover{background:var(--accent);color:#fff} .bl2 a:hover p{color:rgba(255,255,255,.8)} .bl2 a:hover img{transform:scale(1.05)}
-  .bl2ctl{display:flex;justify-content:flex-end;gap:14px;padding:12px var(--pad) 0}.bl2ctl button:hover{color:var(--accent)}
-  /* 3 · Destacado grande + lista */
-  .bl3{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--g);padding:0 var(--g)}
-  .bl3 .ft{position:relative;min-height:min(62svh,560px);overflow:hidden;color:#fff}
-  .bl3 .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)} .bl3 .ft:hover img{transform:scale(1.03)}
-  .bl3 .ft::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 55%),linear-gradient(to bottom,rgba(0,0,0,.3),transparent 30%)}
-  .bl3 .ft .k{position:absolute;z-index:2;left:var(--pad);top:16px} .bl3 .ft .bt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:16px}
-  .bl3 .ft b{display:block;font-weight:500;font-size:clamp(28px,3vw,48px);letter-spacing:-.04em;line-height:1;text-shadow:0 1px 18px rgba(0,0,0,.35);max-width:720px} .bl3 .ft p{margin-top:12px;max-width:560px;color:rgba(255,255,255,.85)}
-  .bl3 .ls{display:flex;flex-direction:column;background:var(--card);padding:6px var(--pad)}
-  .bl3 .ls a{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} .bl3 .ls a:last-of-type{border-bottom:0}
-  .bl3 .ls img{width:84px;height:60px;object-fit:cover} .bl3 .ls small{color:var(--soft)} .bl3 .ls b{display:block;font-weight:500;font-size:17px;letter-spacing:-.015em;line-height:1.15;transition:color .3s} .bl3 .ls a:hover b{color:var(--accent)}
-  .bl3 .ls .all{margin-top:auto;padding:14px 0 8px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;font-weight:500} .bl3 .ls .all:hover{color:var(--accent)}
-  @media (max-width:900px){.bl1 a{grid-template-columns:30px 1fr 20px}.bl1 a .c,.bl1 a .l{display:none}.peek{display:none}.bl3{grid-template-columns:1fr}}
+  /* ---- Blog bajo las preguntas: tarjetas de foto en scroll lateral; la que tiene el cursor se agranda
+     como un artículo destacado (sin cursor, la primera queda destacada) ---- */
+  #blog{padding-bottom:80px}
+  #blog .head h2 .sub{display:inline-block;margin-left:.45em;font-size:.36em;letter-spacing:-.02em;line-height:1.1;color:var(--soft);vertical-align:.25em;max-width:12em}
+  #blog .head p a{border-bottom:1px solid currentColor} #blog .head p a:hover{color:var(--accent)}
+  .blx{display:flex;gap:var(--g);overflow-x:auto;padding:0 var(--g);height:min(60svh,540px);scrollbar-width:none;cursor:grab;user-select:none;overscroll-behavior-x:contain} .blx::-webkit-scrollbar{display:none}
+  .blx.drag{cursor:grabbing}
+  .blx a{position:relative;flex:0 0 clamp(240px,21vw,320px);overflow:hidden;color:#fff;transition:flex-basis .9s var(--ease)}
+  .blx a:hover,.blx:not(:hover) a.ft{flex-basis:clamp(420px,46vw,680px)}
+  .blx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.6s var(--ease),filter .6s}
+  .blx:hover a:not(:hover) img{filter:brightness(.72) saturate(.85)} .blx a:hover img{transform:scale(1.03)}
+  .blx a::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.66),transparent 58%),linear-gradient(to bottom,rgba(0,0,0,.3),transparent 30%);pointer-events:none}
+  .blx .k{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:14px;display:flex;gap:6px;flex-wrap:wrap}
+  .blx .k i{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .blx .bt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:16px}
+  .blx b{display:block;font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;line-height:1.05;text-shadow:0 1px 18px rgba(0,0,0,.35);transition:font-size .9s var(--ease)}
+  .blx a:hover b,.blx:not(:hover) a.ft b{font-size:clamp(26px,2.6vw,40px)}
+  .blx .ex{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .9s var(--ease),opacity .5s} .blx .ex>div{overflow:hidden}
+  .blx .ex p{padding-top:12px;max-width:520px;color:rgba(255,255,255,.88);font-size:15px;line-height:1.4}
+  .blx .ex span{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500}
+  .blx a:hover .ex,.blx:not(:hover) a.ft .ex{grid-template-rows:1fr;opacity:1;transition-delay:.15s}
+  .blx a.all{display:flex;flex-direction:column;justify-content:space-between;padding:16px var(--pad);background:var(--accent)} .blx a.all::after{display:none}
+  .blx a.all b{font-size:clamp(26px,2.4vw,38px);text-shadow:none} .blx a.all span{font-size:26px;transition:transform .6s var(--ease)} .blx a.all:hover span{transform:translateX(8px)}
+  .blctl{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 0;color:var(--soft)} .blctl button{color:var(--ink)} .blctl button:hover{color:var(--accent)}
+  @media (max-width:900px){#blog .head h2 .sub{display:block;margin:10px 0 0;font-size:.42em;vertical-align:0}.blx{height:62svh}.blx a,.blx a:hover,.blx:not(:hover) a.ft{flex-basis:80vw}.blx .ex{grid-template-rows:1fr;opacity:1}}
 
   /* botón Inscríbete: esquinas redondeadas, brillo que lo recorre de vez en cuando, punto «en directo» y flecha en círculo */
   .big{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 14px 34px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease),box-shadow .5s}
@@ -158,7 +152,7 @@
     </section>
 
     <section id="blog">
-      <div class="head"><h2>Del blog</h2><p>Lo que enseñamos en clase, por escrito.<br><a href="blog.html">Ver todos los artículos →</a></p></div>
+      <div class="head"><h2>Blog <span class="sub">Empieza ya a aprender con nuestro blog</span></h2><p>Lo que enseñamos en clase, por escrito.<br><a href="blog.html">Ver todos los artículos →</a></p></div>
       <div id="blogIn"></div>
     </section>
 
@@ -172,7 +166,7 @@
   <div class="page" id="page" role="dialog" aria-label="Información del curso" data-own-scroll></div>
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=3"></script>
+<script src="propuestas-paginas.js?v=4"></script>
 <script src="irl-shell.js?v=3"></script>
 <script>
   var P=IRLP, D=P.D, esc=P.esc;
@@ -237,25 +231,22 @@
   })();
   P.faq2(document.getElementById('faq'),document.getElementById('pane'));
 
-  // ---- Blog: tres maneras de integrarlo (para elegir: cursos.html?blog=1, 2 o 3) ----
+  // ---- Blog: tarjetas en scroll lateral; la que tiene el cursor se agranda ----
   (function(){
-    var B=D.BLOG, v=(location.search.match(/[?&]blog=(\d)/)||[])[1]||'1', el=document.getElementById('blogIn');
-    if(v==='2'){
-      el.innerHTML='<div class="bl2" id="bl2">'+B.map(function(b){ return '<a href="'+b.h+'"><div class="im"><img src="'+b.img+'" alt="" loading="lazy"></div><div class="tx"><div class="meta"><i>'+esc(b.cat)+'</i><i>'+esc(b.lv)+'</i></div><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="rd">Leer →</span></div></a>'; }).join('')+'</div>'+
-        '<div class="bl2ctl"><button id="b2p">← Anterior</button><button id="b2n">Siguiente →</button></div>';
-      var r=document.getElementById('bl2'); function st(d){ r.scrollBy({left:d*r.clientWidth*.8,behavior:'smooth'}); }
-      document.getElementById('b2p').onclick=function(){st(-1);}; document.getElementById('b2n').onclick=function(){st(1);};
-    } else if(v==='3'){
-      var f=B[0];
-      el.innerHTML='<div class="bl3"><a class="ft" href="'+f.h+'"><img src="'+f.img+'" alt="" loading="lazy"><span class="k">'+esc(f.cat)+' · '+esc(f.lv)+'</span><div class="bt"><b>'+esc(f.t)+'</b><p>'+esc(f.ex)+'</p></div></a>'+
-        '<div class="ls">'+B.slice(1,5).map(function(b){ return '<a href="'+b.h+'"><img src="'+b.img+'" alt="" loading="lazy"><span><small>'+esc(b.cat)+'</small><b>'+esc(b.t)+'</b></span></a>'; }).join('')+'<a class="all" href="blog.html"><span>Todos los artículos ('+B.length+')</span><span>→</span></a></div></div>';
-    } else {
-      el.innerHTML='<div class="bl1">'+B.map(function(b,i){ return '<a href="'+b.h+'" data-img="'+b.img+'"><span class="n">'+P.pad(i+1)+'</span><b>'+esc(b.t)+'</b><span class="c">'+esc(b.cat)+'</span><span class="l">'+esc(b.lv)+'</span><span class="go">→</span></a>'; }).join('')+'</div>';
-      var pk=document.createElement('img'); pk.className='peek'; pk.alt=''; document.body.appendChild(pk);
-      el.addEventListener('mouseover',function(e){ var a=e.target.closest('[data-img]'); if(!a) return; if(pk.getAttribute('src')!==a.dataset.img) pk.src=a.dataset.img; pk.classList.add('on'); pk.style.left=(e.clientX+170)+'px'; pk.style.top=e.clientY+'px'; });
-      el.addEventListener('mousemove',function(e){ pk.style.left=(e.clientX+170)+'px'; pk.style.top=e.clientY+'px'; });
-      el.querySelector('.bl1').addEventListener('mouseleave',function(){ pk.classList.remove('on'); });
-    }
+    var B=D.BLOG, el=document.getElementById('blogIn');
+    el.innerHTML='<div class="blx" id="blx" data-own-scroll>'+B.map(function(b,i){ return '<a href="'+b.h+'"'+(i?'':' class="ft"')+'><img src="'+b.img+'" alt="" loading="lazy"><div class="k"><i>'+esc(b.cat)+'</i><i>'+esc(b.lv)+'</i></div><div class="bt"><b>'+esc(b.t)+'</b><div class="ex"><div><p>'+esc(b.ex)+'</p><span>Leer artículo →</span></div></div></div></a>'; }).join('')+
+      '<a class="all" href="blog.html"><b>Todos los artículos del blog</b><span>→</span></a></div>'+
+      '<div class="blctl"><span>'+B.length+' artículos</span><span><button id="blp">← Anterior</button> &nbsp; <button id="bln">Siguiente →</button></span></div>';
+    var r=document.getElementById('blx');
+    function st(d){ r.scrollBy({left:d*r.clientWidth*.6,behavior:'smooth'}); }
+    document.getElementById('blp').onclick=function(){st(-1);}; document.getElementById('bln').onclick=function(){st(1);};
+    // arrastrar con el ratón sin que el clic abra el artículo
+    var down=false,x0=0,l0=0,moved=false;
+    r.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; down=true; moved=false; x0=e.clientX; l0=r.scrollLeft; });
+    addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-x0; if(Math.abs(dx)>5){ moved=true; r.classList.add('drag'); } if(moved) r.scrollLeft=l0-dx; });
+    addEventListener('pointerup',function(){ down=false; r.classList.remove('drag'); });
+    r.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+    r.addEventListener('dragstart',function(e){ e.preventDefault(); });
   })();
   P.float(); P.mail();
 </script>
