@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos · Propuesta 3 Polysix — IRL Estudios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  /* Propuesta 3 · Azul Polysix: color plano, tipografía ancha, bandas que se abren */
+  :root{--blue:#1c3566;--blue2:#16294f;--paper:#eeece6;--ink:#0f1626;--soft:rgba(255,255,255,.62);--line:rgba(255,255,255,.22);--ease:cubic-bezier(.65,0,.25,1);
+        --f:'Archivo',Helvetica,Arial,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--blue);color:#fff;font:15px/1.45 var(--f);font-variation-settings:'wdth' 100;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .w{font-variation-settings:'wdth' 125;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+  .n{font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+
+  .bar{position:fixed;inset:0 0 auto;z-index:50;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:var(--blue);border-bottom:1px solid var(--line);transition:background .5s,color .5s,border-color .5s}
+  .bar .brand{font-variation-settings:'wdth' 125;font-weight:800;text-transform:uppercase;font-size:15px}
+  .bar nav{display:flex;gap:20px} .bar nav a{opacity:.75} .bar nav a:hover{opacity:1}
+  body.light .bar{background:var(--paper);color:var(--ink);border-color:rgba(15,22,38,.15)}
+  main{padding-top:48px}
+
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:60px 20px 26px}
+  .head h2{font-size:clamp(56px,10.5vw,190px);line-height:.82}
+  .head .hr{display:flex;flex-direction:column;align-items:flex-end;gap:18px;text-align:right;max-width:420px}
+  .head .hr p{color:var(--soft)}
+
+  /* inscripción: un bloque blanco grande */
+  .big{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 26px;width:min(420px,100%);padding:16px 18px;background:#fff;color:var(--blue);text-align:left;transition:background .3s,color .3s}
+  .big b{font-variation-settings:'wdth' 125;font-weight:800;text-transform:uppercase;font-size:34px;line-height:.9;letter-spacing:-.01em}
+  .big i{font-style:normal;font-size:30px;line-height:1;grid-row:1/3;grid-column:2;align-self:center;transition:transform .5s var(--ease)}
+  .big span{font-size:12px;opacity:.7} .big:hover{background:var(--ink);color:#fff} .big:hover i{transform:translateX(6px)}
+  .big.float{position:fixed;right:20px;bottom:20px;z-index:60;width:340px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease),background .3s,color .3s;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+  .big.float b{font-size:26px} .big.float.show{opacity:1;transform:none;pointer-events:auto}
+
+  /* bandas de curso: al pasar se abren y aparece la foto */
+  .bands{border-top:1px solid var(--line)}
+  .band{position:relative;display:flex;align-items:center;gap:20px;height:clamp(120px,17svh,170px);padding:0 20px;border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden;transition:height .8s var(--ease),background .5s}
+  .band .ph{order:4;align-self:stretch;margin:0 -20px 0 0;flex:none;width:0;overflow:hidden;transition:width .9s var(--ease)}
+  .band .no{flex:0 0 50px} .band .mid{flex:1;min-width:0}
+  .band .ph img{width:34vw;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+  .band .ph::after{content:'';position:absolute;inset:0;background:var(--blue);mix-blend-mode:color;opacity:.55;transition:opacity .6s}
+  .band:hover .ph,.band.on .ph{width:34vw} .band:hover .ph::after,.band.on .ph::after{opacity:0}
+  .band:hover,.band.on{height:clamp(220px,34svh,330px)}
+  .band .no{color:var(--soft)}
+  .band h3{font-size:clamp(26px,3.1vw,56px);line-height:.92}
+  .band .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;max-height:0;opacity:0;transition:max-height .7s var(--ease),opacity .5s}
+  .band:hover .tags,.band.on .tags{max-height:80px;opacity:1}
+  .band .tags i{font-style:normal;font-size:12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 10px}
+  .band .meta{flex:none;text-align:right;display:flex;flex-direction:column;justify-content:center}
+  .band .price{font-size:clamp(28px,2.6vw,44px);line-height:1;padding-bottom:8px;border-bottom:1px solid #fff;margin-bottom:8px}
+  .band .facts{display:flex;gap:14px;justify-content:flex-end;color:var(--soft)}
+
+  /* ficha: se abre en papel, como una hoja dentro del azul */
+  .sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease);background:var(--paper);color:var(--ink)}
+  .sheet.shown{grid-template-rows:1fr} .sheet>div{overflow:hidden}
+  .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding:40px 20px 50px}
+  .in .lede{grid-column:1/3;font-size:clamp(20px,1.7vw,26px);line-height:1.25;letter-spacing:-.01em}
+  .in .lede p{margin-bottom:.6em} .in .lede b{font-weight:600}
+  .in .data{display:grid;align-content:start;border-top:2px solid var(--ink)}
+  .in .data div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(15,22,38,.16)}
+  .in .data b{font-weight:600}
+  .in h4{font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:#5b6170;margin-bottom:10px;font-weight:500}
+  .in ul{list-style:none} .in li{padding:7px 0;border-top:1px solid rgba(15,22,38,.16);font-size:14.5px}
+  .in .teacher{grid-column:1/3;color:#3b4252}
+  .in .acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 18px;background:var(--blue);color:#fff;font-variation-settings:'wdth' 125;font-weight:700;text-transform:uppercase;font-size:13px}
+  .btn:hover{background:var(--ink)} .btn.g{background:none;color:var(--ink);border:1px solid var(--ink)} .btn.g:hover{background:var(--ink);color:#fff}
+
+  /* opiniones en papel: cinta que corre sola */
+  .light-sec{background:var(--paper);color:var(--ink)}
+  .light-sec .head .hr p{color:#5b6170}
+  .marq{overflow:hidden;border-top:1px solid rgba(15,22,38,.16);border-bottom:1px solid rgba(15,22,38,.16);padding:26px 0 30px}
+  .marq .tr{display:flex;gap:20px;width:max-content;animation:run 80s linear infinite} .marq:hover .tr{animation-play-state:paused}
+  @keyframes run{to{transform:translateX(-50%)}}
+  .op{width:min(420px,80vw);flex:none;padding:0 0 0 20px;border-left:1px solid rgba(15,22,38,.16)}
+  .op p{font-size:19px;line-height:1.3;letter-spacing:-.01em} .op footer{margin-top:18px;display:flex;justify-content:space-between;color:#5b6170}
+  .op footer b{color:var(--ink)}
+
+  /* preguntas en azul: pregunta en ancho, a la izquierda */
+  .faq{display:grid;grid-template-columns:2fr 1fr;column-gap:6vw;padding:0 20px 60px}
+  .q{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.01em}
+  .q i{font-style:normal;transition:transform .5s var(--ease)} .q.on i{transform:rotate(45deg)} .q:hover{color:var(--soft)}
+  .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)} .ans.shown{grid-template-rows:1fr} .ans>div{overflow:hidden}
+  .ans .bd{padding:12px 0 20px;color:var(--soft);max-width:640px} .ans ul{list-style:none} .ans li{padding:3px 0} .ans b{color:#fff;font-weight:500}
+  .ask{padding-top:28px;font-size:20px} .ask a{border-bottom:1px solid currentColor}
+
+  footer.f{padding:30px 20px 24px;background:var(--ink);overflow:hidden}
+  footer.f .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--soft)} footer.f a:hover{color:#fff}
+  footer.f .word{font-size:clamp(60px,13.2vw,250px);line-height:.82;margin-top:50px;white-space:nowrap}
+
+  @media (max-width:900px){
+    .head{flex-direction:column;align-items:stretch;padding-left:16px;padding-right:16px}.head h2{font-size:12.5vw}.head .hr{align-items:stretch;text-align:left;max-width:none}.big{width:100%}
+    .band{flex-wrap:wrap;height:auto!important;padding:22px 16px;align-items:start}.band .no{flex:0 0 30px}
+    .band h3{white-space:normal}.band .ph,.band:hover .ph{width:100%!important;height:220px;margin:0}.band .ph img{width:100%}
+    .band .tags{max-height:none;opacity:1}.band .meta{flex:0 0 100%;padding-left:50px;text-align:left}.band .facts{justify-content:flex-start}
+    .in{grid-template-columns:1fr}.in .lede,.in .teacher{grid-column:auto}
+    .faq{grid-template-columns:1fr}footer.f .word{font-size:9.6vw}.head .hr p{max-width:100%}.head h2{font-size:11.5vw}.big.float{left:12px;right:12px;bottom:12px;width:auto}
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+    <nav class="n"><a href="#cursos">Cursos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
+  </header>
+  <a class="big float" id="bigFloat" href="inscripcion.html"><b>Inscríbete</b><i>→</i><span>Próxima convocatoria · febrero 2027</span></a>
+
+  <main>
+    <section id="cursos">
+      <div class="head"><h2 class="w">Cursos</h2>
+        <div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4. Pulsa un curso para ver toda la información.</p>
+          <a class="big" id="bigTop" href="inscripcion.html"><b>Inscríbete</b><i>→</i><span>Próxima convocatoria · febrero 2027</span></a></div></div>
+      <div class="bands" id="bands"></div>
+    </section>
+
+    <section id="opiniones" class="light-sec">
+      <div class="head"><h2 class="w">Opiniones</h2><div class="hr"><p class="n">★★★★★ 5,0 en Google · 7 reseñas<br>De alumn@s de los cuatro cursos</p></div></div>
+      <div class="marq"><div class="tr" id="tr"></div></div>
+      <div style="height:60px"></div>
+    </section>
+
+    <section id="preguntas">
+      <div class="head"><h2 class="w">Preguntas</h2><div class="hr"><p class="n">Preguntas frecuentes<br>sobre la Escuela de Sonido</p></div></div>
+      <div class="faq"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div></div>
+    </section>
+
+    <footer class="f">
+      <div class="row n"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
+      <div class="word w">IRL Estudios</div>
+    </footer>
+  </main>
+
+<script src="propuestas-paginas.js"></script>
+<script>
+  var P=IRLP, D=P.D, esc=P.esc; P.mail();
+  function ul(h,a){ return '<div><h4>'+h+'</h4><ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'; }
+  var bands=document.getElementById('bands');
+  bands.innerHTML=D.COURSES.map(function(c,i){
+    return '<div class="band" data-id="'+c.id+'"><div class="ph"><img src="'+c.img+'" alt="" decoding="async"></div>'+
+      '<span class="no n">'+P.pad(i+1)+'</span><div class="mid"><h3 class="w">'+esc(c.title)+'</h3><div class="tags">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div>'+
+      '<div class="meta"><div class="price w">'+esc(c.price)+'</div><div class="facts n"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div></div>'+
+      '<div class="sheet" id="s-'+c.id+'"><div><div class="in">'+
+        '<div class="lede">'+c.lede.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
+        '<div class="data"><div><span>Precio</span><b>'+esc(c.price_full)+'</b></div><div><span>Duración</span><b>'+esc(c.dur)+'</b></div><div><span>Sesiones</span><b>'+esc(c.sesiones)+' de 2h</b></div><div><span>Grupo</span><b>4 personas</b></div><div><span>Nivel</span><b>'+P.LEVEL[c.id]+'</b></div><div><span>Inicio</span><b>'+P.CONV+'</b></div></div>'+
+        ul('Qué incluye',c.incluye)+ul('Temario',c.temario)+ul('Metodología',c.metodologia)+
+        '<p class="teacher">'+c.teacher+'</p>'+
+        '<div class="acts"><a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a></div>'+
+      '</div></div></div>';
+  }).join('');
+  bands.querySelectorAll('.band').forEach(function(b){ var s=document.getElementById('s-'+b.dataset.id);
+    b.addEventListener('click',function(){ var o=!s.classList.contains('shown');
+      bands.querySelectorAll('.sheet').forEach(function(x){x.classList.remove('shown');}); bands.querySelectorAll('.band').forEach(function(x){x.classList.remove('on');});
+      if(o){ s.classList.add('shown'); b.classList.add('on'); setTimeout(function(){ scrollTo({top:b.getBoundingClientRect().top+scrollY-48,behavior:'smooth'}); },80); } }); });
+
+  // opiniones: la cinta se duplica para correr sin fin
+  var ops=D.OPINIONES.map(function(o){ return '<article class="op"><p>“'+esc(o.text[0])+'”</p><footer class="n"><b>'+esc(o.name)+'</b><span>'+esc(o.curso)+'</span></footer></article>'; }).join('');
+  document.getElementById('tr').innerHTML=ops+ops;
+
+  document.getElementById('faq').innerHTML=D.FAQ.map(function(f){ return '<button class="q">'+esc(f.q)+'<i>+</i></button><div class="ans"><div><div class="bd">'+f.a+'</div></div></div>'; }).join('');
+  document.querySelectorAll('.q').forEach(function(q){ P.fold(q,q.nextElementSibling); });
+
+  // la barra cambia a papel cuando pasa por la sección clara
+  var light=document.getElementById('opiniones');
+  addEventListener('scroll',function(){ var r=light.getBoundingClientRect(); document.body.classList.toggle('light',r.top<48&&r.bottom>48); },{passive:true});
+  var bf=document.getElementById('bigFloat');
+  new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(document.getElementById('bigTop'));
+</script>
+</body>
+</html>
