@@ -84,7 +84,7 @@
   function aviso(){
     if(document.getElementById('irl-cookies')) return;
     var d=document.createElement('div'); d.id='irl-cookies'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Cookies');
-    d.innerHTML='<b>Usamos cookies</b><p>Solo para saber cómo nos encontráis y mejorar la web (con Google y Meta). Nunca vendemos tus datos.</p><div><button class="si" type="button">Aceptar</button><button class="no" type="button">Rechazar</button></div>';
+    d.innerHTML='<b>Usamos cookies</b><p>Para saber cómo nos encontráis y mejorar la web. No vendemos tus datos.</p><div><button class="si" type="button">Aceptar</button><button class="no" type="button">Rechazar</button></div>';
     d.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; consentir(b.classList.contains('si')); d.remove(); });
     document.body.appendChild(d);
   }
