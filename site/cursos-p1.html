@@ -27,9 +27,20 @@
   .item:hover .line,.item.on .line{color:var(--ink)}
   .line .go{text-align:right;color:var(--ink);font-size:18px;line-height:1;transition:transform .6s var(--ease)} .item.on .line .go{transform:rotate(45deg)}
   .item .unfold{margin:0 calc(var(--g)*-1)}
+  /* ficha en pestañas: se cambia de apartado sin alargar la página */
+  .tabsheet{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:0 56px;padding:22px var(--pad) 44px}
+  .tabbar{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .tabbar button{position:relative;padding:10px 14px 12px 0;margin-right:14px;color:var(--soft);font-size:15px;transition:color .3s}
+  .tabbar button::after{content:'';position:absolute;left:0;right:14px;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .tabbar button:hover,.tabbar button.on{color:var(--ink)} .tabbar button.on::after{transform:none}
+  .tabpane{display:none;min-height:230px;font-size:clamp(17px,1.3vw,20px);line-height:1.4;letter-spacing:-.01em;max-width:760px}
+  .tabpane.on{display:block;animation:paneIn .6s var(--ease)} .tabpane p+p{margin-top:.6em}
+  .tabsheet .side{border-top:1px solid var(--ink)} .tabsheet .side .acts{margin-top:20px}
+  .tabsheet .nx{display:block;margin-top:18px;color:var(--soft)} .tabsheet .nx:hover{color:var(--accent)}
 
 
   @media (max-width:900px){
+    .tabsheet{grid-template-columns:1fr}.tabsheet .side{margin-top:26px}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbar button{white-space:nowrap}
     .line{grid-template-columns:30px 1fr 1fr 30px}.line .du,.line .fo{display:none}
     .list .item .strip{height:200px}
     .strip .tags{opacity:1;transform:none}
@@ -73,17 +84,22 @@
   var P=IRLP, D=P.D, esc=P.esc;
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
   var list=document.getElementById('list');
+  function tabs(c){ var x=P.parts(c), T=[['Resumen',x.lede],['Qué incluye',x.incluye],['Temario',x.temario],['Metodología',x.metodologia],['Profesor','<p>'+x.teacher+'</p>']];
+    return '<div class="tabsheet"><div><div class="tabbar">'+T.map(function(t,k){return '<button data-tab="'+k+'"'+(k?'':' class="on"')+'>'+t[0]+'</button>';}).join('')+'</div>'+
+      T.map(function(t,k){return '<div class="tabpane lst'+(k?'':' on')+'">'+t[1]+'</div>';}).join('')+'</div>'+
+      '<aside class="side">'+P.dataHTML(x.data)+'<div class="acts">'+x.acts+'</div><button class="nx" data-next="'+x.next.id+'">Siguiente curso: '+esc(x.next.title)+' →</button></aside></div>'; }
   list.innerHTML=D.COURSES.map(function(c,i){
     return '<div class="item" data-id="'+c.id+'" id="curso-'+c.id+'"><div class="strip"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high">'+
       '<span class="lab t">'+esc(c.title)+'</span><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div><span class="lab p">'+esc(c.price)+'</span></div>'+
       '<div class="line"><span>'+P.pad(i+1)+'</span><span>'+P.LEVEL[c.id]+'</span><span>'+esc(c.sesiones)+'</span><span class="du">'+esc(c.dur)+'</span><span class="fo">'+esc(c.formato)+' · grupos de 4</span><span class="go">+</span></div>'+
-      '<div class="unfold"><div>'+P.sheetHTML(c,{next:true,shots:false})+'</div></div></div>';
+      '<div class="unfold"><div>'+tabs(c)+'</div></div></div>';
   }).join('');
   function toggle(it,force){ var u=it.querySelector('.unfold'), o=force!==undefined?force:!u.classList.contains('shown');
     list.querySelectorAll('.item').forEach(function(x){ x.classList.remove('on'); x.querySelector('.unfold').classList.remove('shown'); });
     if(o){ it.classList.add('on'); u.classList.add('shown'); setTimeout(function(){ scrollTo({top:it.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },120); } }
   list.addEventListener('click',function(e){
     var n=e.target.closest('[data-next]'); if(n){ toggle(document.getElementById('curso-'+n.dataset.next),true); return; }
+    var tb=e.target.closest('[data-tab]'); if(tb){ var sh=tb.closest('.tabsheet'); sh.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('on',b===tb);}); sh.querySelectorAll('.tabpane').forEach(function(p,k){p.classList.toggle('on',k==tb.dataset.tab);}); return; }
     if(e.target.closest('.unfold')) return; var it=e.target.closest('.item'); if(it) toggle(it); });
   var m=location.hash.match(/^#curso-(\w+)/); if(m&&document.getElementById('curso-'+m[1])) toggle(document.getElementById('curso-'+m[1]),true);
 

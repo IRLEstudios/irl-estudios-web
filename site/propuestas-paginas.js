@@ -148,6 +148,16 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   };
   P.float=function(){ var bf=document.getElementById('bigFloat'), bt=document.getElementById('bigTop'); if(!bf||!bt) return;
     new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(bt); };
+  // piezas sueltas de la ficha, para que cada propuesta las monte a su manera
+  P.parts=function(c){ var i=D.COURSES.indexOf(c), n=D.COURSES.length;
+    function li(a,num){ return '<ul class="'+(num?'num':'')+'">'+a.map(function(x,k){return '<li>'+(num?'<span>'+P.pad(k+1)+'</span>':'')+x+'</li>';}).join('')+'</ul>'; }
+    return { i:i, n:n, next:D.COURSES[(i+1)%n], prev:D.COURSES[(i+n-1)%n],
+      lede:c.lede.map(function(p){return '<p>'+p+'</p>';}).join(''),
+      data:[['Precio',esc(c.price_full)],['Duración',esc(c.dur)],['Sesiones',esc(c.sesiones)+' de 2h'],['Grupo','4 personas'],['Nivel',P.LEVEL[c.id]],['Inicio',P.CONV]],
+      incluye:li(c.incluye), temario:li(c.temario,true), metodologia:li(c.metodologia), teacher:c.teacher,
+      acts:'<a class="btn" href="'+c.cta.href+'">Inscribirme</a><a class="btn g" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier</a>' };
+  };
+  P.dataHTML=function(d,cls){ return '<dl class="'+(cls||'dl')+'">'+d.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl>'; };
   // opiniones en scroll lateral (como la página actual): tarjetas con el ancho según lo largo del texto,
   // con fotos del estudio intercaladas; se arrastra con el ratón, con el trackpad o con los botones
   P.OPHTML='<div class="optrack" id="optrack"></div><div class="opctl"><span id="opcount"></span><span><button id="opprev">← Anterior</button> &nbsp; <button id="opnext">Siguiente →</button></span></div>';

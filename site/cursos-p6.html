@@ -31,7 +31,29 @@
   .reel img{height:min(34svh,300px);width:auto;display:block} @keyframes run{to{transform:translateX(-50%)}}
 
 
+  /* ficha como página completa: sube desde abajo y tapa la rejilla; se lee como una página propia */
+  .page{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform 1s var(--ease);visibility:hidden}
+  body.pg .page{transform:none;visibility:visible} body.pg{overflow:hidden}
+  .page .ph{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:0 var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
+  .page .ph .c{text-align:center;color:var(--soft)} .page .ph button{justify-self:end} .page .ph button:hover,.page .ph .bk:hover{color:var(--accent)} .page .ph .bk{justify-self:start}
+  .page .hero{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:var(--g);padding:var(--g)}
+  .page .hero .tl{display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:18px calc(var(--pad) - var(--g)) 8px}
+  .page h3{font-weight:500;font-size:clamp(48px,7vw,124px);line-height:.88;letter-spacing:-.055em}
+  .page .tags{color:var(--ink)}
+  .page .hero img{width:100%;height:min(46svh,420px);object-fit:cover;display:block}
+  .page .body{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:0 56px;padding:34px var(--pad) 60px}
+  .page .aside{position:sticky;top:76px;align-self:start;border-top:1px solid var(--ink)}
+  .page .aside .acts{margin-top:20px}
+  .page .lede{font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-.02em;max-width:820px} .page .lede p+p{margin-top:.55em}
+  .page .sec{display:grid;grid-template-columns:160px 1fr;gap:20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--ink)}
+  .page .sec h4{font-weight:500}
+  .page .sec li{font-size:17px}
+  .page .pf{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:0 var(--g) var(--g)}
+  .page .pf button{position:relative;height:200px;overflow:hidden;text-align:left;color:#fff}
+  .page .pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)} .page .pf button:hover img{transform:scale(1.04)}
+  .page .pf span{position:absolute;z-index:2;left:var(--pad);top:14px;font-size:clamp(20px,2vw,32px);font-weight:500;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(0,0,0,.35)} .page .pf small{display:block;font-size:13px;font-weight:400;margin-bottom:4px}
   @media (max-width:900px){
+    .page .hero,.page .body,.page .pf{grid-template-columns:1fr}.page .aside{position:static;margin-bottom:28px}.page .sec{grid-template-columns:1fr;gap:6px}.page .ph .c{display:none}
     .grid{grid-template-columns:1fr;grid-template-rows:none;height:auto}.tile{height:60svh}
     .tile .bot{flex-direction:column;align-items:flex-start}.tile .tags{justify-content:flex-start;max-width:none}
     .grid-head{flex-direction:column;align-items:stretch}
@@ -50,7 +72,6 @@
     <section id="cursos">
       <div class="grid" id="grid"></div>
       <div class="grid-head"><p class="soft">100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div>
-      <div class="unfold" id="sheet"><div id="sheetIn"></div></div>
       <div class="reel"><div class="tr" id="reel"></div></div>
     </section>
 
@@ -70,23 +91,31 @@
     </footer>
   </main>
 
+<div class="page" id="page" role="dialog" aria-label="Información del curso"></div>
+
 <script src="propuestas-paginas.js"></script>
 <script src="irl-shell.js"></script>
 <script>
   var P=IRLP, D=P.D, esc=P.esc;
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
-  var grid=document.getElementById('grid'), sheet=document.getElementById('sheet'), sin=document.getElementById('sheetIn'), cur=null;
+  var grid=document.getElementById('grid'), page=document.getElementById('page'), cur=null;
   grid.innerHTML=D.COURSES.map(function(c,i){
     return '<div class="tile" data-id="'+c.id+'"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high"><span class="lab t">'+esc(c.title)+'</span><span class="n">'+P.pad(i+1)+' · '+P.LEVEL[c.id]+'</span>'+
       '<div class="bot"><div><div class="price">'+esc(c.price)+'</div><div class="facts">'+esc(c.dur)+' · '+esc(c.sesiones)+' · '+esc(c.formato)+'</div></div>'+
       '<div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div></div>';
   }).join('');
-  function open(id){ cur=id; sin.innerHTML=P.sheetHTML(P.course(id),{next:true,shots:false}); sheet.classList.add('shown');
-    grid.querySelectorAll('.tile').forEach(function(x){x.classList.toggle('on',x.dataset.id===id);});
-    setTimeout(function(){ scrollTo({top:sheet.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },150); }
-  function close(){ cur=null; sheet.classList.remove('shown'); grid.querySelectorAll('.tile').forEach(function(x){x.classList.remove('on');}); }
-  grid.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(!t) return; if(cur===t.dataset.id) close(); else open(t.dataset.id); });
-  sin.addEventListener('click',function(e){ var n=e.target.closest('[data-next]'); if(n) open(n.dataset.next); });
+  function open(id){ cur=id; var c=P.course(id), x=P.parts(c);
+    function card(o,l){ return '<button data-go="'+o.id+'"><img src="'+o.img+'" alt="" loading="lazy"><span><small>'+l+'</small>'+esc(o.title)+'</span></button>'; }
+    page.innerHTML='<div class="ph"><button class="bk" data-x>← Todos los cursos</button><span class="c">Curso '+P.pad(x.i+1)+' / '+P.pad(x.n)+'</span><button data-x>Cerrar ×</button></div>'+
+      '<div class="hero"><div class="tl"><h3>'+esc(c.title)+'</h3><div class="tags">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div><img src="'+c.img+'" alt=""></div>'+
+      '<div class="body"><aside class="aside">'+P.dataHTML(x.data)+'<div class="acts">'+x.acts+'</div></aside><div><div class="lede">'+x.lede+'</div>'+
+      '<div class="sec lst"><h4>Qué incluye</h4>'+x.incluye+'</div><div class="sec lst"><h4>Temario</h4>'+x.temario+'</div><div class="sec lst"><h4>Metodología</h4>'+x.metodologia+'</div><div class="sec"><h4>Profesor</h4><p>'+x.teacher+'</p></div></div></div>'+
+      '<div class="pf">'+card(x.prev,'← Anterior')+card(x.next,'Siguiente →')+'</div>';
+    page.scrollTop=0; document.body.classList.add('pg'); history.replaceState(null,'','#curso-'+id); }
+  function close(){ cur=null; document.body.classList.remove('pg'); history.replaceState(null,'',location.pathname+location.search); }
+  grid.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(t) open(t.dataset.id); });
+  page.addEventListener('click',function(e){ if(e.target.closest('[data-x]')){ close(); return; } var g=e.target.closest('[data-go]'); if(g) open(g.dataset.go); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(); });
   var m=location.hash.match(/^#curso-(\w+)/); if(m&&P.course(m[1])) open(m[1]);
 
   var r=D.GALLERY.map(function(s){return '<img src="'+s+'" alt="" loading="lazy">';}).join(''); document.getElementById('reel').innerHTML=r+r;

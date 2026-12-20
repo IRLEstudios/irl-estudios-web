@@ -12,8 +12,7 @@
 <link rel="stylesheet" href="propuestas-base.css">
 <style>
   /* Propuesta 4 · Columnas (fusión con la actual): las cuatro columnas de foto de la página actual,
-     con las etiquetas siempre visibles; al abrir un curso las demás pasan a blanco y negro y la ficha
-     se abre debajo con fotos, datos y el paso al siguiente curso */
+     con las etiquetas siempre visibles */
   .cols{display:flex;gap:var(--g);height:calc(100svh - 52px - 140px);min-height:540px;padding:0 var(--g)}
   .col{position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;color:#fff;transition:flex-grow 1s var(--ease)}
   .cols:hover .col{flex-grow:.8} .cols .col:hover{flex-grow:1.6}
@@ -30,11 +29,35 @@
   .col .price{font-weight:500;padding-bottom:10px}
   .col .facts{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;border-top:1px solid rgba(255,255,255,.45)}
 
-  .sheetbar{display:flex;justify-content:space-between;padding:12px var(--pad) 0;color:var(--soft)}
-  .sheetbar button{color:var(--ink)} .sheetbar button:hover{color:var(--accent)}
+  /* la ficha se abre DENTRO de la columna: la columna elegida ocupa todo el ancho, la foto queda a la izquierda
+     y la información entra por la derecha; las otras se quedan como tiras finas con el título en vertical */
+  .cols{transition:height .9s var(--ease)}
+  .cols.has-open{height:calc(100svh - 64px)}
+  .cols.has-open .col:not(.on),.cols.has-open:hover .col:not(.on){flex:0 0 64px}
+  .cols.has-open .col.on,.cols.has-open:hover .col.on{flex:1 1 auto}
+  .cols.has-open .col:not(.on) .top,.cols.has-open .col:not(.on) .bot{opacity:0}
+  .col .top,.col .bot{transition:opacity .4s,right .9s var(--ease)}
+  .col.on .top,.col.on .bot{right:calc(58% + var(--pad))}
+  .col .vt{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-weight:500;font-size:17px;opacity:0;transition:opacity .4s}
+  .cols.has-open .col:not(.on) .vt{opacity:1;transition-delay:.4s}
+  .col .info{position:absolute;z-index:3;top:0;right:0;bottom:0;width:58%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);cursor:auto;transform:translateX(101%);transition:transform 1s var(--ease)}
+  .col.on .info{transform:none;transition-delay:.15s}
+  .info .ih{display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);color:var(--soft)} .info .ih button{color:var(--ink)} .info .ih button:hover{color:var(--accent)}
+  .info .ib{flex:1;overflow-y:auto;padding:22px 22px 26px;overscroll-behavior:contain}
+  .info .lede{font-size:clamp(17px,1.3vw,20px);line-height:1.4;letter-spacing:-.01em} .info .lede p+p{margin-top:.6em}
+  .info .dl{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:24px 0 6px;border-top:1px solid var(--ink)}
+  .info .three{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px;margin-top:26px} .info .three>div:last-child{grid-column:1/-1}
+  .info h4{font-weight:500;color:var(--soft);margin-bottom:6px}
+  .info .tch{margin-top:24px;color:#55544f}
+  .info .if{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px 22px;border-top:1px solid var(--line)}
+  .info .if .nx{margin-left:auto;color:var(--soft)} .info .if .nx:hover{color:var(--accent)}
 
   @media (max-width:900px){
-    .cols{flex-direction:column;height:auto}.col,.cols:hover .col,.cols .col:hover,.cols.has-open .col:not(.on),.cols.has-open .col.on{flex:none;height:66svh}
+    .cols,.cols.has-open{flex-direction:column;height:auto}.col,.cols:hover .col,.cols .col:hover,.cols.has-open .col:not(.on),.cols.has-open:hover .col:not(.on){flex:none;height:66svh}
+    .cols.has-open .col.on,.cols.has-open:hover .col.on{flex:none;height:auto;min-height:66svh;display:flex;flex-direction:column}
+    .col.on img{position:relative;height:56svh;flex:none}.col.on .top,.col.on .bot{right:var(--pad)}.col.on .bot{bottom:auto;top:calc(56svh - 90px)}
+    .col .info{display:none}.col.on .info{display:flex;position:relative;width:100%;transform:none}.info .ib{overflow:visible}
+    .cols.has-open .col:not(.on) .top,.cols.has-open .col:not(.on) .bot{opacity:1}.col .vt{display:none}.info .dl,.info .three{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -50,7 +73,6 @@
     <section id="cursos">
       <div class="head first"><h2>Cursos</h2><div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
       <div class="cols" id="cols"></div>
-      <div class="unfold" id="sheet"><div><div class="sheetbar"><span id="sheetN"></span><button data-x>Cerrar ×</button></div><div id="sheetIn"></div></div></div>
     </section>
 
     <section id="opiniones">
@@ -74,22 +96,30 @@
 <script>
   var P=IRLP, D=P.D, esc=P.esc;
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
-  var cols=document.getElementById('cols'), sheet=document.getElementById('sheet'), sin=document.getElementById('sheetIn'), cur=null;
+  var cols=document.getElementById('cols'), cur=null;
+  function info(c){ var x=P.parts(c);
+    return '<div class="info"><div class="ih"><span>Curso '+(x.i+1)+' de '+x.n+'</span><button data-x>Cerrar ×</button></div><div class="ib">'+
+      '<div class="lede">'+x.lede+'</div>'+P.dataHTML(x.data)+
+      '<div class="three lst"><div><h4>Qué incluye</h4>'+x.incluye+'</div><div><h4>Metodología</h4>'+x.metodologia+'</div><div><h4>Temario</h4>'+x.temario+'</div></div>'+
+      '<p class="tch">'+x.teacher+'</p></div><div class="if">'+x.acts+'<button class="nx" data-next="'+x.next.id+'">Siguiente: '+esc(x.next.title)+' →</button></div></div>'; }
   cols.innerHTML=D.COURSES.map(function(c){
     return '<div class="col" data-id="'+c.id+'"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high">'+
       '<div class="top"><span class="lab">'+esc(c.title)+'</span><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div>'+
-      '<div class="bot"><div class="price">'+esc(c.price)+'</div><div class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div></div>';
+      '<div class="bot"><div class="price">'+esc(c.price)+'</div><div class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></div></div>'+
+      '<span class="vt">'+esc(c.title)+'</span>'+info(c)+'</div>';
   }).join('');
-  function open(id){ cur=id; var c=P.course(id); sin.innerHTML=P.sheetHTML(c,{next:true,shots:false}); sheet.classList.add('shown'); cols.classList.add('has-open');
-    document.getElementById('sheetN').textContent='Curso '+(D.COURSES.indexOf(c)+1)+' de '+D.COURSES.length;
-    cols.querySelectorAll('.col').forEach(function(x){x.classList.toggle('on',x.dataset.id===id);});
+  function open(id){ cur=id; cols.classList.add('has-open');
+    cols.querySelectorAll('.col').forEach(function(x){ x.classList.toggle('on',x.dataset.id===id); if(x.dataset.id===id) x.querySelector('.ib').scrollTop=0; });
     history.replaceState(null,'','#curso-'+id);
-    setTimeout(function(){ scrollTo({top:sheet.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },150); }
-  function close(){ cur=null; sheet.classList.remove('shown'); cols.classList.remove('has-open'); cols.querySelectorAll('.col').forEach(function(x){x.classList.remove('on');});
+    setTimeout(function(){ scrollTo({top:cols.getBoundingClientRect().top+scrollY-58,behavior:'smooth'}); },120); }
+  function close(){ cur=null; cols.classList.remove('has-open'); cols.querySelectorAll('.col').forEach(function(x){x.classList.remove('on');});
     history.replaceState(null,'',location.pathname+location.search); }
-  cols.addEventListener('click',function(e){ var c=e.target.closest('.col'); if(!c) return; if(cur===c.dataset.id) close(); else open(c.dataset.id); });
-  sheet.addEventListener('click',function(e){ if(e.target.closest('[data-x]')){ close(); scrollTo({top:cols.getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); return; }
-    var n=e.target.closest('[data-next]'); if(n) open(n.dataset.next); });
+  cols.addEventListener('click',function(e){
+    if(e.target.closest('[data-x]')){ close(); return; }
+    var n=e.target.closest('[data-next]'); if(n){ open(n.dataset.next); return; }
+    if(e.target.closest('.info')) return;
+    var c=e.target.closest('.col'); if(!c) return; if(cur===c.dataset.id) close(); else open(c.dataset.id); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(); });
   var m=location.hash.match(/^#curso-(\w+)/); if(m&&P.course(m[1])) open(m[1]);
 
   document.getElementById('opw').outerHTML=P.OPHTML; P.opinions([1,6,9]);
