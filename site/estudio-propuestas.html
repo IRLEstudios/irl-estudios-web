@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuestas · Página de Estudio — IRL Estudios</title>
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propuestas-base.css?v=4">
+<style>
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px var(--g);padding:0 var(--g) 60px}
+  .pr{display:flex;flex-direction:column;gap:10px}
+  .pr .sh{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+  .pr .sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .6s,transform 1.4s var(--ease)}
+  .pr .sh img+img{opacity:0} .pr:hover .sh img+img{opacity:1} .pr:hover .sh img{transform:scale(1.02)}
+  .pr .sh .k{position:absolute;z-index:2;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(250,250,247,.92);font-size:12px;color:var(--soft);transition:opacity .4s} .pr:hover .sh .k{opacity:0}
+  .pr .tt{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:0 calc(var(--pad) - var(--g));border-top:1px solid var(--ink);padding-top:10px}
+  .pr .tt b{font-weight:500;font-size:clamp(22px,2vw,30px);letter-spacing:-.035em;line-height:1;transition:color .3s}
+  .pr .tt span{color:var(--soft)}
+  .pr p{padding:0 calc(var(--pad) - var(--g));color:#55544f;line-height:1.45}
+  .pr .go{padding:0 calc(var(--pad) - var(--g));color:var(--accent)}
+  .pr:hover .tt b{color:var(--accent)}
+  .pr.old .tt{border-top-style:dashed}
+  @media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+    <span class="here">Propuestas</span>
+    <nav><a href="cursos.html">Cursos</a><a href="propuesta-9.html">Portada</a></nav>
+  </header>
+  <main>
+    <div class="head first"><h2>Página de Estudio<br>6 propuestas</h2><p>Todas con la misma estructura: primero Estudio A, luego Trabajos (Producción musical / Publicidad y audiovisual) y al final Equipo humano. Pasa el cursor por una propuesta para ver su parte de Trabajos.</p></div>
+    <div class="grid" id="g"></div>
+  </main>
+<script>
+  var L=[
+    ['antes','Anterior','La que teníamos antes','Estilo propio, previo a Cursos. Galería de fotos que se pasa con flechas, «Equipo disponible +», dos fichas de trabajos que se despliegan y la tarjeta de turian boy.',1],
+    ['p1','Desplegables','Propuesta 1','La más parecida a la anterior, con la identidad de Cursos: tres fotos, texto y datos; dos fotos grandes de trabajos que despliegan su rejilla de canciones o de spots.'],
+    ['p2','Scroll lateral','Propuesta 2','Galería en movimiento continuo, el equipo siempre a la vista y los trabajos en dos filas con scroll lateral (tarjetas que se ponen azules). Persona en tarjeta beige.'],
+    ['p3','Índice','Propuesta 3','La más editorial: foto a pantalla completa, equipo como índice y trabajos en dos listas numeradas; los spots se ven en una pantalla fija al pasar el cursor.'],
+    ['p4','Mosaico','Propuesta 4','Mosaico de fotos con texto y un bloque azul de equipo; trabajos en dos pestañas grandes con rejilla de portadas que muestran el título en azul.'],
+    ['p5','Columna fija','Propuesta 5','El texto de Estudio A se queda fijo mientras pasan las fotos; trabajos en dos columnas con foto de cabecera; equipo con bloque negro.']
+  ];
+  document.getElementById('g').innerHTML=L.map(function(p,i){
+    return '<a class="pr'+(p[4]?' old':'')+'" href="estudio-'+p[0]+'.html"><div class="sh"><img src="assets/propuestas/estudio-'+p[0]+'.jpg" alt=""><img src="assets/propuestas/estudio-'+p[0]+'-t.jpg" alt="" loading="lazy"><span class="k">Trabajos al pasar el cursor</span></div>'+
+      '<div class="tt"><b>'+p[1]+'</b><span>'+(p[4]?'Antes':P(i))+'</span></div><p>'+p[3]+'</p><span class="go">Ver propuesta →</span></a>';
+  }).join('');
+  function P(i){ return String(i).padStart(2,'0'); }
+</script>
+</body>
+</html>

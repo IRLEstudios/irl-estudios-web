@@ -109,7 +109,7 @@
     '<div class="join"><p>Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto.</p><a data-mail></a></div>'+
     '<footer class="footer"><div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></span></div><div class="word">IRL Estudios</div></footer>';
   document.getElementById('bigFloat').innerHTML=BIG; var bt=document.getElementById('bigTop'); if(bt) bt.innerHTML=BIG;
-  var sw=document.createElement('nav'); sw.className='switch'; sw.innerHTML='<em>Estudio · '+NAMES[N-1]+'</em>'+[1,2,3,4,5].map(function(k){return '<a href="estudio-p'+k+'.html"'+(k===N?' class="on"':'')+'>'+k+'</a>';}).join('');
+  var sw=document.createElement('nav'); sw.className='switch'; sw.innerHTML='<a class="all" href="estudio-propuestas.html">Estudio · '+NAMES[N-1]+'</a><a class="ant" href="estudio-antes.html">Antes</a>'+[1,2,3,4,5].map(function(k){return '<a href="estudio-p'+k+'.html"'+(k===N?' class="on"':'')+'>'+k+'</a>';}).join('');
   document.body.appendChild(sw);
 
   var eqBtn=document.getElementById('eqBtn'), eqF=document.getElementById('eqF');

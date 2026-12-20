@@ -90,7 +90,7 @@
 /* selector de propuestas */
 .switch{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--g);z-index:70;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 12px;background:rgba(250,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 0 0 1px var(--line);color:var(--soft);font-size:12.5px}
 .switch a{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;color:var(--ink)} .switch a:hover{color:var(--accent)} .switch a.on{background:var(--ink);color:#fff}
-.switch em{font-style:normal;margin:0 8px 0 2px}
+.switch a.all{display:inline;min-width:0;color:var(--soft);margin:0 8px 0 2px} .switch a.all:hover{color:var(--ink)} .switch a.ant{padding:0 9px}
 
 /* ===== 1 · Desplegables ===== */
 .p1 .shots3{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:var(--g);padding:0 var(--g);height:min(70svh,640px)}
