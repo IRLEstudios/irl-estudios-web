@@ -16,38 +16,14 @@
   body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:14px;line-height:1.3;overflow:hidden;-webkit-font-smoothing:antialiased;}
   a{color:inherit;text-decoration:none;}
 
-  /* Barra lateral fija: logo, nombre, ciudad, qué somos y contacto.
-     Cuatro composiciones para elegir: propuesta-9.html?side=1, 2, 3 o 4 */
+  /* Barra lateral fija: solo el logo arriba y el contacto abajo */
   .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:22px 18px 18px;display:flex;flex-direction:column;overflow:auto;}
-  .side .head{display:flex;flex-direction:column;}
-  .side .logo{display:block;width:84px;} .side .logo img{display:block;width:100%;height:auto;}
-  .side .id{display:flex;flex-direction:column;}
-  .side .name{font-weight:500;font-size:20px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;}
-  .side .city{color:var(--soft);}
-  .side .about{line-height:1.4;color:var(--soft);}
+  .side .logo{display:block;width:120px;} .side .logo img{display:block;width:100%;height:auto;}
+  .side .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   .side .contact{margin-top:auto;border-top:1px solid var(--ink);}
   .side .contact a{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(17,17,17,.14);font-size:15px;transition:color .3s;}
   .side .contact a span:last-child{color:var(--soft);transition:color .3s,transform .5s cubic-bezier(.22,1,.36,1);}
   .side .contact a:hover{color:#1c3566;} .side .contact a:hover span:last-child{color:#1c3566;transform:translate(2px,-2px);}
-
-  /* 1 · Un solo eje a la izquierda: todo cae sobre la misma línea */
-  [data-side="1"] .side .id{margin-top:26px;} [data-side="1"] .side .city{margin-top:2px;}
-  [data-side="1"] .side .about{margin-top:14px;max-width:190px;}
-  /* 2 · Centrado: logo, nombre, ciudad y frase sobre el eje central */
-  [data-side="2"] .side .head{align-items:center;text-align:center;padding-top:10px;}
-  [data-side="2"] .side .logo{width:96px;} [data-side="2"] .side .id{margin-top:22px;align-items:center;}
-  [data-side="2"] .side .city{margin-top:2px;} [data-side="2"] .side .about{margin-top:12px;max-width:180px;}
-  [data-side="2"] .side .contact a{justify-content:center;gap:8px;}
-  /* 3 · Firma: logo y nombre en una fila, la frase debajo a todo el ancho */
-  [data-side="3"] .side .head{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:end;}
-  [data-side="3"] .side .logo{width:58px;} [data-side="3"] .side .id{padding-bottom:1px;} [data-side="3"] .side .city{margin-top:1px;}
-  [data-side="3"] .side .about{grid-column:1/-1;margin-top:16px;padding-top:12px;border-top:1px solid rgba(17,17,17,.14);}
-  /* 4 · Bloque a todo el ancho: logo, nombre, ciudad, frase y contacto comparten los dos bordes */
-  [data-side="4"] .side .logo{width:100%;padding:0 22%;} 
-  [data-side="4"] .side .id{margin-top:20px;}
-  [data-side="4"] .side .name{font-size:var(--fit,40px);letter-spacing:-.04em;line-height:.95;}
-  [data-side="4"] .side .city{margin-top:4px;text-align:right;}
-  [data-side="4"] .side .about{margin-top:16px;padding-top:10px;border-top:1px solid rgba(17,17,17,.14);}
 
   /* Dos columnas verticales que se reparten el ancho */
   .bands{position:fixed;left:var(--side);right:0;top:0;bottom:0;display:flex;flex-direction:row;gap:6px;padding:6px 6px 6px 0;}
@@ -75,11 +51,8 @@
 </head>
 <body data-page="home" data-slide=".side,.bands">
   <aside class="side">
-    <div class="head">
-      <a class="logo" href="index.html" aria-label="IRL Estudios, inicio"><img src="assets/logo-irl.png" alt="Logo de IRL Estudios" width="640" height="474"></a>
-      <div class="id"><span class="name">IRL Estudios</span><span class="city">Madrid</span></div>
-      <p class="about">Escuela de sonido y estudio de grabación.</p>
-    </div>
+    <h1 class="vh">IRL Estudios · Escuela de sonido y estudio de grabación en Madrid</h1>
+    <a class="logo" href="index.html" aria-label="IRL Estudios, inicio"><img src="assets/logo-irl.png" alt="Logo de IRL Estudios" width="640" height="474"></a>
     <nav class="contact">
       <a data-mail href="#"><span>Escríbenos</span><span>↗</span></a>
       <a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
@@ -100,11 +73,6 @@
 
 <script src="irl-shell.js"></script>
 <script>
-  // Composición del menú lateral (?side=1…4); en la 4 el nombre se ajusta al ancho del menú
-  var SIDE=(location.search.match(/[?&]side=(\d)/)||[])[1]||'1'; document.documentElement.dataset.side=SIDE;
-  function fit(){ if(SIDE!=='4') return; var n=document.querySelector('.side .name'), w=n.parentNode.clientWidth; n.style.fontSize='40px'; document.documentElement.style.setProperty('--fit',(40*w/n.scrollWidth).toFixed(2)+'px'); n.style.fontSize=''; }
-  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
-
   // Botón de correo (la dirección se compone aquí para no dejarla escrita tal cual)
   document.querySelectorAll('[data-mail]').forEach(function(a){ a.href='mailto:'+'irlestudiosmadrid'+'@'+'gmail.com'; });
 
