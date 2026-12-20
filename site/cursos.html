@@ -7,218 +7,76 @@
 <title>Escuela de Sonido · Cursos — IRL Estudios</title>
 <meta name="description" content="Cursos presenciales de producción musical, diseño sonoro y directo en Ableton en Madrid. Grupos de 4 en el Estudio A de IRL Estudios.">
 <link rel="icon" href="/assets/favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- No pintar la página hasta que exista la rejilla de cursos: así no hay un fotograma vacío al llegar -->
+<!-- No pintar la página hasta que exista la rejilla de cursos: así no hay un fotograma vacío al llegar desde la portada -->
 <link rel="expect" href="#courses-ready" blocking="render">
-<script>
-  // Llegada deslizando desde la portada: la página ya se vio entera durante el desplazamiento, sin animación de entrada
-  try{ if(sessionStorage.getItem('irlSlide')){ sessionStorage.removeItem('irlSlide'); document.documentElement.classList.add('no-intro'); } }catch(e){}
-  // Dentro de la portada (iframe de precarga) no se activa nada interactivo de página
-  // (también sin animación de entrada: ya se ve entera mientras se desliza, no debe volver a animarse al activarse)
-  if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed','no-intro');
-</script>
+<script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="propuestas-base.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  :root{--side:260px;--ink:#111;--soft:#9a9a96;--line:rgba(0,0,0,.12);--bg:#fafaf7;--card:#efeee8;--accent:#1c3566;--on-accent:#fff;--ease:cubic-bezier(.22,1,.36,1);}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:14px;line-height:1.35;-webkit-font-smoothing:antialiased;}
-  a{color:inherit;text-decoration:none;}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
-  b,strong{font-weight:600;}
+  /* Página de Cursos (versión Columnas): cuatro columnas de foto fijas, con la animación de Mosaico
+     (al pasar por una, las demás se oscurecen y la foto se acerca) y la ficha en ventana que sube */
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);height:calc(100svh - 52px - 140px);min-height:540px;padding:0 var(--g)}
+  .tile{position:relative;overflow:hidden;cursor:pointer;color:#fff}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter .6s}
+  .cols:hover .tile img{filter:brightness(.7) saturate(.8)} .cols .tile:hover img{filter:none;transform:scale(1.04)}
+  .tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 46%),linear-gradient(to bottom,rgba(0,0,0,.28),transparent 30%);pointer-events:none}
+  .tile .lab.t{left:var(--pad);top:16px;right:var(--pad);font-size:clamp(24px,2.2vw,38px);line-height:1}
+  .tile .n{position:absolute;z-index:2;left:var(--pad);top:calc(16px + 2.3em + clamp(24px,2.2vw,38px));color:rgba(255,255,255,.85);display:none}
+  .tile .bot{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:14px}
+  .tile .tags{margin-bottom:14px;transition:transform .8s var(--ease)}
+  .tile .price{font-size:clamp(24px,2.2vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1}
+  .tile .facts{color:rgba(255,255,255,.85);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.4)}
+  .tile .more{display:inline-block;margin-top:12px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .6s var(--ease)}
+  .tile:hover .more{opacity:1;transform:none}
 
-  /* ---------- Barra lateral (la misma de la portada 9) ---------- */
-  .side{position:fixed;z-index:20;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px;display:flex;flex-direction:column;gap:22px;overflow:auto;background:var(--bg);}
-  .side .brand{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;}
-  .side h3{font-weight:400;margin-bottom:2px;}
-  .side ul{list-style:none;padding-left:14px;}
-  .side li a{color:var(--soft);transition:color .25s;}
-  .side li a:hover,.side li a.lit{color:var(--ink);}
-  .side .foot{margin-top:auto;color:var(--soft);display:flex;gap:14px;}
-  .side .foot a:hover{color:var(--ink);}
-  .topbar{display:none;}
+  /* opiniones: al pasar el cursor, la tarjeta se resalta en azul */
+  .opc{transition:background .4s,color .4s} .opc footer{transition:border-color .4s}
+  .opc:not(.ph):hover{background:var(--accent);color:#fff} .opc:not(.ph):hover footer{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.7)} .opc:not(.ph):hover footer b{color:#fff}
 
-  main{padding:0 6px;}
+  /* galería del estudio en deslizamiento continuo, bajo las opiniones */
+  .reel{overflow:hidden;margin-top:56px} .reel .tr{display:flex;gap:var(--g);width:max-content;animation:run 70s linear infinite} .reel:hover .tr{animation-play-state:paused}
+  .reel img{height:min(34svh,300px);width:auto;display:block} @keyframes run{to{transform:translateX(-50%)}}
+  #preguntas .head{padding-top:70px}
 
-  /* Desplazamiento continuo con la portada: la portada está "encima" de esta página */
-  @view-transition{navigation:auto;}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;}
-  html.no-intro .course,html.embed .course{animation:none;}
-  html.embed .enroll.float{display:none;}
+  /* botón Inscríbete: esquinas redondeadas, brillo que lo recorre de vez en cuando, punto «en directo» y flecha en círculo */
+  .big{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 14px 34px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease),box-shadow .5s}
+  .big::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 5.5s ease-in-out infinite 1.5s;pointer-events:none}
+  @keyframes sheen{0%{left:-60%}22%,100%{left:130%}}
+  .big b i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);font-size:20px;transition:transform .6s var(--ease),background .3s,color .3s}
+  .big b{align-items:center}
+  .big span{display:flex;align-items:center;gap:8px}
+  .big span::before{content:'';width:7px;height:7px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:live 2s infinite}
+  @keyframes live{70%{box-shadow:0 0 0 7px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
+  .big:hover{background:var(--ink);transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.55)} .big:hover b i{transform:translateX(4px) rotate(-45deg)}
+  .big.float{transform:translateY(14px)} .big.float.show{transform:none} .big.float.show:hover{transform:translateY(-2px)}
 
-  /* Barra superior fina */
-  .bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;padding:0 18px;background:rgba(250,250,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-  .bar .brand{font-weight:600;font-size:18px;letter-spacing:-.02em;}
-  .bar .here{color:var(--soft);}
-  .bar nav{justify-self:end;display:flex;gap:18px;}
-  .bar a:hover{color:var(--soft);}
-  .head.first{padding-top:22px;}
-  section{scroll-margin-top:54px;}
-
-  /* Botón de inscripción, siempre a mano */
-  .headr{display:flex;align-items:center;gap:28px;}
-  .enroll.inline{position:static;box-shadow:none;}
-  .enroll.float{opacity:0;pointer-events:none;transform:translateY(16px);}
-  .enroll.float.show{opacity:1;pointer-events:auto;transform:none;}
-  .enroll.float.show:hover{transform:translateY(-3px);}
-  .enroll{position:fixed;z-index:25;right:18px;bottom:18px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:68px;padding:12px 30px 12px 26px;border-radius:60px;background:var(--accent);color:var(--on-accent);box-shadow:0 8px 30px rgba(0,0,0,.18);transition:transform .4s var(--ease),opacity .4s,background .3s,color .3s;}
-  .enroll b{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1;}
-  .enroll span{font-size:12px;}
-  .enroll:hover{transform:translateY(-3px);background:var(--ink);color:#fff;}
-
-  /* Entrada: las columnas suben al llegar desde la portada */
-  .course{animation:rise 1.1s var(--ease) both;}
-  .course:nth-child(2){animation-delay:.06s;} .course:nth-child(3){animation-delay:.12s;} .course:nth-child(4){animation-delay:.18s;}
-  @keyframes rise{from{opacity:0;transform:translateY(40px);}}
-  .hero-nav{position:absolute;z-index:3;top:18px;right:22px;left:auto;display:flex;gap:28px;font-size:14px;}
-  .hero-nav > a{font-weight:600;}
-  .hero-nav span{display:flex;gap:18px;color:rgba(255,255,255,.85);}
-  .hero-nav a:hover{color:#fff;opacity:.7;}
-  section{scroll-margin-top:6px;}
-
-  /* ---------- Cabecera de módulo ---------- */
-  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:96px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px;}
-  .head h2{font-weight:500;font-size:clamp(34px,3.4vw,56px);line-height:1;letter-spacing:-.03em;}
-  .head p{color:var(--soft);text-align:right;}
-
-  .pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:40px;background:var(--ink);color:#fff;font-weight:500;transition:background .25s,color .25s;}
-  .pill:hover{background:#333;}
-  .pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor;}
-  .pill.ghost:hover{background:var(--ink);color:#fff;box-shadow:none;}
-  .pill.light{background:#fff;color:var(--ink);}
-  .pill.light:hover{background:var(--accent);color:var(--on-accent);}
-  .pill.light.ghost{background:transparent;color:#fff;}
-  .pill.light.ghost:hover{background:#fff;color:var(--ink);}
-
-  /* ---------- 1 · Portada ---------- */
-  .hero{position:relative;height:calc(100svh - 12px);min-height:520px;overflow:hidden;color:#fff;}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:heroIn 2.4s var(--ease) forwards;}
-  @keyframes heroIn{to{transform:scale(1);}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 55%),linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,0) 30%);}
-  .hero h1{position:absolute;z-index:2;left:22px;top:16px;font-weight:500;font-size:clamp(52px,6.6vw,118px);line-height:.92;letter-spacing:-.045em;}
-  .hero .bottom{position:absolute;z-index:2;left:22px;right:22px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;}
-  .hero .intro{max-width:520px;font-size:16px;line-height:1.4;}
-  .hero .intro p+p{margin-top:8px;color:rgba(255,255,255,.78);}
-  .hero .actions{display:flex;gap:8px;margin-top:22px;}
-  .hero .facts{color:rgba(255,255,255,.8);text-align:right;white-space:nowrap;}
-
-  /* ---------- 2 · Cursos ---------- */
-  .courses{display:flex;gap:6px;height:calc(100svh - 160px);min-height:520px;}
-  .course{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;display:block;transition:flex-grow 1s var(--ease);}
-  .course img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter .6s;}
-  .course::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,0) 50%),linear-gradient(to bottom,rgba(0,0,0,.3),rgba(0,0,0,0) 28%);transition:background-color .5s;}
-  .courses:hover .course{flex-grow:.8;}
-  .courses:hover .course:hover{flex-grow:1.6;}
-  .course:hover img{transform:scale(1.05);}
-  .courses.has-open .course:not(.on){flex-grow:.8;}
-  .courses.has-open .course:not(.on) img{filter:grayscale(1);}
-  .courses.has-open .course.on{flex-grow:1.6;}
-  .courses.has-open:hover .course:hover{flex-grow:1.6;}
-  .course .t{position:absolute;z-index:2;left:18px;right:18px;top:16px;font-weight:500;font-size:clamp(22px,2vw,36px);line-height:1;letter-spacing:-.025em;}
-  .course .b{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;}
-  .course .b{font-size:clamp(16px,1.3vw,21px);letter-spacing:-.01em;}
-  .course .price{display:block;font-weight:500;padding-bottom:10px;}
-  .course .facts{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;border-top:1px solid rgba(255,255,255,.4);}
-  .course .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
-  .course .tags i{font-style:normal;font-weight:400;font-size:13px;line-height:1;letter-spacing:0;padding:6px 11px 7px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;}
-  .course .more{position:absolute;z-index:2;right:18px;top:18px;opacity:0;transition:opacity .4s;}
-  .course:hover .more,.course.on .more{opacity:1;}
-
-  /* Ficha del curso: se despliega bajo los cursos */
-  .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--ease);}
-  .detail.open{grid-template-rows:1fr;}
-  .detail > div{overflow:hidden;}
-  .sheet{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:6vw;padding:56px 18px 64px;border-bottom:1px solid var(--line);opacity:0;transition:opacity .5s ease .2s;}
-  .detail.open .sheet{opacity:1;}
-  .sheet .left{position:sticky;top:24px;align-self:start;}
-  .sheet .kicker{color:var(--soft);margin-bottom:10px;}
-  .sheet h3{font-weight:500;font-size:clamp(30px,2.8vw,46px);line-height:1;letter-spacing:-.03em;}
-  .sheet dl{display:grid;grid-template-columns:auto 1fr;margin-top:28px;border-top:1px solid var(--line);}
-  .sheet dt,.sheet dd{padding:9px 0;border-bottom:1px solid var(--line);}
-  .sheet dt{color:var(--soft);padding-right:24px;}
-  .sheet dd{text-align:right;}
-  .sheet .price{margin-top:22px;font-size:22px;font-weight:500;letter-spacing:-.02em;}
-  .sheet .note{color:var(--soft);margin-top:6px;}
-  .sheet .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
-  .sheet .close{position:absolute;}
-  .sheet .right{display:grid;gap:34px;max-width:760px;}
-  .sheet .lede p{font-size:16px;line-height:1.45;}
-  .sheet .lede p:first-child{font-size:clamp(22px,1.9vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:500;margin-bottom:14px;}
-  .sheet .lede p+p{margin-top:8px;}
-  .sheet .block h4{font-weight:500;font-size:13px;color:var(--soft);margin-bottom:8px;}
-  .sheet .block ul{list-style:none;border-top:1px solid var(--line);}
-  .sheet .block li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;}
-  .sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
-  .sheet .teacher{font-size:15px;}
-  .sheet-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;color:var(--soft);}
-  .sheet-top button:hover{color:var(--ink);}
-
-  /* ---------- 3 · Opiniones ---------- */
-  .track{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px;}
-  .track::-webkit-scrollbar{display:none;}
-  .quote{flex:0 0 min(max(320px,var(--w,380px)),82vw);scroll-snap-align:start;background:var(--card);padding:20px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;transition:background .35s;}
-  .quote:hover{background:var(--accent);color:var(--on-accent);}
-  .quote:hover footer{border-color:currentColor;} .quote:hover footer span{color:inherit;opacity:.75;}
-  .quote p{font-size:21px;line-height:1.3;letter-spacing:-.015em;}
-  .quote p+p{margin-top:10px;}
-  .quote footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px;}
-  .quote footer b{font-weight:600;}
-  .quote footer span{color:#6f6e69;text-align:right;}
-  .ctrl{display:flex;gap:16px;justify-content:flex-end;padding:12px 0 0;color:var(--soft);}
-  .ctrl button:hover{color:var(--ink);}
-
-  /* ---------- 4 · Preguntas frecuentes ---------- */
-  .faq{display:grid;grid-template-columns:2fr 1fr;column-gap:6vw;padding:0 0 40px;}
-  .faq .aside{order:2;grid-column:1;color:var(--soft);padding-top:26px;font-size:18px;letter-spacing:-.01em;}
-  .faq .aside a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
-  .faq details{border-bottom:1px solid var(--line);}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:16px 0;font-size:18px;letter-spacing:-.01em;}
-  .faq summary::-webkit-details-marker{display:none;}
-  .faq summary i{font-style:normal;transition:transform .4s var(--ease);flex:none;}
-  .faq details[open] summary i{transform:rotate(45deg);}
-  .faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease);}
-  .faq details.shown .ans{grid-template-rows:1fr;}
-  .faq .ans > div{overflow:hidden;}
-  .faq .ans p{color:#55544f;font-size:15px;line-height:1.45;max-width:640px;padding:0 0 18px;}
-  .faq .ans ul{list-style:none;color:#55544f;font-size:15px;padding:0 0 18px;}
-  .faq .ans li{padding:2px 0;}
-
-  /* ---------- Pie ---------- */
-  .footer{margin-top:60px;padding:18px 18px 10px;background:var(--ink);color:#fff;}
-  .footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:rgba(255,255,255,.7);}
-  .footer .row a:hover{color:#fff;}
-  .footer .word{font-weight:600;font-size:clamp(64px,13.5vw,250px);line-height:.85;letter-spacing:-.055em;margin-top:60px;white-space:nowrap;}
-
-  /* ---------- Móvil ---------- */
+  /* ficha en ventana: sube desde abajo sobre la rejilla oscurecida, que se sigue viendo detrás;
+     se cierra con «Volver a los cursos», con la ×, pulsando fuera, con Esc o con el botón atrás del navegador */
+  .scrim{position:fixed;inset:0;z-index:85;background:rgba(10,10,10,.45);opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer}
+  .page{position:fixed;z-index:90;left:50%;bottom:0;width:min(1120px,calc(100% - 12px));height:calc(100svh - 70px);display:flex;flex-direction:column;background:var(--bg);transform:translate(-50%,104%);transition:transform .9s var(--ease)}
+  body.pg .scrim{opacity:1;pointer-events:auto} body.pg .page{transform:translate(-50%,0)} body.pg{overflow:hidden}
+  .page .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px var(--pad);border-bottom:1px solid var(--line)}
+  .page .ph .bk{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;box-shadow:inset 0 0 0 1px var(--ink);transition:background .3s,color .3s} .page .ph .bk:hover{background:var(--ink);color:#fff}
+  .page .ph .c{color:var(--soft)}
+  .page .ph .x{width:40px;height:40px;font-size:22px;line-height:1} .page .ph .x:hover{color:var(--accent)}
+  .page .sc{flex:1;overflow-y:auto;overscroll-behavior:contain}
+  .page .hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:end;padding:22px var(--pad) 0}
+  .page h3{font-weight:500;font-size:clamp(32px,3.4vw,54px);line-height:.95;letter-spacing:-.045em}
+  .page .tags{color:var(--ink);margin-top:14px}
+  .page .hero img{width:100%;height:150px;object-fit:cover;display:block}
+  .page .body{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:0 44px;padding:26px var(--pad) 40px}
+  .page .aside{position:sticky;top:0;align-self:start;border-top:1px solid var(--ink)}
+  .page .aside .acts{margin-top:18px}
+  .page .lede{font-size:clamp(17px,1.3vw,20px);line-height:1.4;letter-spacing:-.01em} .page .lede p+p{margin-top:.6em}
+  .page .sec{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-top:30px;padding-top:10px;border-top:1px solid var(--line)}
+  .page .sec h4{font-weight:500;color:var(--soft)}
+  .page .pf{display:flex;justify-content:space-between;gap:20px;padding:14px var(--pad);border-top:1px solid var(--line)}
+  .page .pf button{color:var(--soft)} .page .pf button:hover{color:var(--accent)} .page .pf b{font-weight:500;color:var(--ink)}
   @media (max-width:900px){
-    .bar{grid-template-columns:1fr auto;padding:0 14px;}
-    .bar .here{display:none;}
-    .bar nav{gap:12px;}
-    .headr{flex-direction:column;align-items:stretch;gap:14px;width:100%;}
-    .enroll.inline{width:100%;}
-    .enroll{left:12px;right:12px;bottom:12px;min-height:58px;align-items:center;text-align:center;padding:10px 20px;}
-    .enroll b{font-size:21px;}
-    .footer{padding-bottom:84px;}
-    .head{padding-top:64px;flex-direction:column;align-items:flex-start;}
-    .head.first{padding-top:14px;}
-    .head p{text-align:left;}
-    .hero{height:78svh;min-height:460px;}
-    .hero .bottom{flex-direction:column;align-items:flex-start;}
-    .hero .facts{text-align:left;}
-    .courses{height:auto;min-height:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
-    .courses::-webkit-scrollbar{display:none;}
-    .course{flex:0 0 80vw!important;height:66svh;scroll-snap-align:start;}
-    .course img{filter:none!important;}
-    .course .more{display:none;}
-    .sheet{grid-template-columns:1fr;gap:34px;padding:34px 6px 48px;}
-    .sheet .left{position:static;}
-    .sheet .cols{grid-template-columns:1fr;}
-    .faq{grid-template-columns:1fr;gap:10px;}
-    .faq .aside{text-align:left;}
-    .quote p{font-size:18px;}
+    .cols{grid-template-columns:1fr;height:auto}.tile{height:64svh}.tile .more{opacity:1;transform:none}
+    .page{height:calc(100svh - 40px)}.page .hero,.page .body{grid-template-columns:1fr}.page .hero img{display:none}.page .aside{position:static;margin-bottom:28px}.page .sec{grid-template-columns:1fr;gap:6px}.page .ph .c{display:none}.page .pf{flex-direction:column}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}}
 </style>
 </head>
 <body data-page="cursos" data-slide=".bar,main">
@@ -227,144 +85,71 @@
     <span class="here">Escuela de sonido</span>
     <nav><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="estudio.html">Estudio</a></nav>
   </header>
-
-
-  <a class="enroll float" id="enrollFloat" href="inscripcion.html"><b>Inscríbete</b><span>Próxima convocatoria · febrero 2027</span></a>
+  <a class="big float" id="bigFloat" href="inscripcion.html"></a>
 
   <main>
-    <!-- 1 · Cursos -->
     <section id="cursos">
-      <div class="head first"><h2>Cursos</h2><div class="headr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="enroll inline" id="enrollTop" href="inscripcion.html"><b>Inscríbete</b><span>Próxima convocatoria · febrero 2027</span></a></div></div>
-      <div class="courses" id="courses"></div>
-      <div class="detail" id="detail" aria-live="polite"><div id="detailInner"></div></div>
+      <div class="head first"><h2>Cursos</h2><div class="hr"><p>100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
+      <div class="cols" id="grid"></div>
     </section>
 
-    <!-- 3 · Opiniones -->
     <section id="opiniones">
       <div class="head"><h2>Opiniones de alumn@s</h2><p>★★★★★ 5,0 en Google<br>7 reseñas</p></div>
-      <div class="track" id="track"></div>
-      <div class="ctrl"><button id="prev">Anterior</button><button id="next">Siguiente</button></div>
+      <div id="opw"></div>
+      <div class="reel" aria-hidden="true"><div class="tr" id="reel"></div></div>
     </section>
 
-    <!-- 4 · Preguntas frecuentes -->
     <section id="preguntas">
       <div class="head"><h2>Preguntas frecuentes</h2><p>Sobre los cursos de la Escuela de Sonido</p></div>
-      <div class="faq">
-        <div class="aside">¿Te queda alguna duda? Escríbenos a <a href="mailto:irlestudiosmadrid@gmail.com">irlestudiosmadrid@gmail.com</a></div>
-        <div id="faqList"></div>
-      </div>
+      <div class="faq2"><div><div id="faq"></div><p class="ask">¿Te queda alguna duda? Escríbenos a <a data-mail></a></p></div><aside class="pane" id="pane"><h4></h4><div class="bd"></div></aside></div>
     </section>
 
     <footer class="footer">
-      <div class="row">
-        <span>Calle Lenguas 14 · Villaverde Alto · Madrid</span>
-        <span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a href="mailto:irlestudiosmadrid@gmail.com">Mail</a></span>
-        <span><a href="inscripcion.html">Inscripciones</a></span>
-      </div>
+      <div class="row"><span>Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
       <div class="word">IRL Estudios</div>
     </footer>
   </main>
 
+  <div class="scrim" id="scrim" title="Volver a los cursos" data-own-scroll></div>
+  <div class="page" id="page" role="dialog" aria-label="Información del curso" data-own-scroll></div>
+
+<script src="propuestas-paginas.js"></script>
 <script src="irl-shell.js"></script>
 <script>
-  var COURSES = [{"id": "iniciacion", "page": "produccion-musical-iniciacion", "title": "Producción Musical Iniciación", "img": "assets/produccion-iniciacion.jpg", "frase": "Aprende a producir desde cero en pop, indie, reggaeton y electrónica.", "price": "500€", "dur": "2 meses", "formato": "Presencial", "plazas": "Grupos de 4", "sesiones": "8 sesiones", "lede": ["Aprende a producir desde cero todos los estilos musicales.", "El curso va dirigido a personas que quieran introducirse en la <b>producción musical y la composición</b> en géneros como el pop, indie, reggaeton o electrónica.", "<b>Para todos los niveles iniciales.</b> Enseñanzas prácticas y adaptadas al trabajo profesional desde el primer día, aprende creando y genera un lenguaje propio con tu música.", "Trabajaremos desde el estudio y aplicaremos cada día los aprendizajes en la práctica."], "incluye": ["8 sesiones de 2h presenciales en el estudio.", "Sample pack exclusivo, curado y creado por turian boy con los sonidos que usa en sus propias producciones.", "Acceso a un campus virtual (Google Classroom) con diapositivas, materiales, foro de dudas y calendario del curso."], "temario": ["Producción y composición: básicos, referencias, herramientas.", "Aprendizaje práctico en Ableton.", "Organización y flujo de trabajo en el DAW (programa de edición).", "Tipos de instrumentos y uso de instrumentos digitales.", "Samples y bancos de samples: uso, nomenclaturas y búsqueda.", "Uso de MIDI.", "Síntesis básica.", "Edición de sonido: cortes, ecualización, warping, automatizaciones...", "Efectos de sonido: delay, reverb, chorus, phaser, distorsión..."], "metodologia": ["8 sesiones de 2 horas. (1 sesión por semana)", "Horarios adaptables al grupo. (Tardes entresemana o sábado por la mañana)", "Grupos reducidos de 4 personas para facilitar la comunicación y el aprendizaje."], "teacher": "Impartido por <b>TURIAN BOY</b>, productor musical, compositor, diseñador sonoro y docente en nuestro Estudio A.", "price_full": "500 € IVA incluido", "note": "Incluye las 8 sesiones de aprendizaje en el estudio donde usaremos todo el material y grabaremos juntos instrumentos y voces.", "cta": {"label": "Inscripciones ENERO/FEBRERO 2027", "href": "inscripcion.html?curso=Producci%C3%B3n%20musical%20Iniciaci%C3%B3n"}, "dossier": "https://www.canva.com/design/DAHD0MAj0uU/x7L8pDnD9M67oLbzF98Byg/view?utm_content=DAHD0MAj0uU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h56e83decda", "faq": [["¿Necesito experiencia previa?", "No, este curso está adaptado a cualquier nivel inicial."], ["¿Tengo que llevar Ableton Live ya instalado?", "Sí, el estudio no proporciona el DAW: cada alumno debe traer su propia licencia de Ableton Live instalada en su portátil."], ["¿Qué equipo tengo que llevar a clase?", "Se recomienda traer tu propio portátil y unos auriculares."], ["¿Cuántos alumnos hay por grupo?", "Máximo 4 alumnos por grupo, para poder dar atención personalizada a cada uno."], ["¿Cómo puedo pagar el curso?", "Por transferencia, Bizum o pasarela de pago; te enviamos la factura correspondiente."], ["¿Qué pasa si falto a una sesión?", "Las sesiones no se recuperan, ya que trabajamos en grupos reducidos de 4 personas y cada clase avanza en conjunto con el resto del grupo."], ["¿Dónde se encuentra el estudio?", "El estudio está en Calle Lenguas 14, en el barrio de Villaverde Alto (Madrid)."], ["¿Cómo funcionan los horarios?", "Los horarios se cierran una vez se completa el grupo de 4 personas — buscamos la máxima flexibilidad para encajar la disponibilidad de todos. Normalmente las clases son entre semana por las tardes (17h-21h) o los sábados por la mañana (10:30h-15h). En el formulario de inscripción nos cuentas tu disponibilidad, y en cuanto el grupo está completo, cerramos el calendario definitivo entre todos a través del campus virtual."], ["¿Cuándo empieza la próxima convocatoria?", "La próxima convocatoria empieza la primera semana de febrero de 2027."]]}, {"id": "avanzada", "page": "produccion-musical-avanzada", "title": "Producción Musical Avanzada", "img": "assets/curso-avanzada-2.jpg", "frase": "Lleva tus producciones al siguiente nivel aplicando procesos de mezcla y mastering.", "price": "500€", "dur": "2 meses", "formato": "Presencial", "plazas": "Grupos de 4", "sesiones": "8 sesiones", "lede": ["Aprende a llevar tus ideas un paso más allá con <b>técnicas avanzadas de producción musical</b> e <b>iniciación de mezcla</b> en géneros como el pop, indie, reggaeton o electrónica.", "Trabajaremos desde el estudio utilizando herramientas que se utilizan a <b>nivel profesional</b> y potenciaremos el desarrollo de una voz creativa propia.", "<b>Necesario un nivel básico en producción y Ableton.</b> Exploraremos la selección de sonidos, optimizaremos los flujos de trabajo, crearemos nuestros propios sonidos y presets y nos introduciremos en la mezcla y mastering."], "incluye": ["8 sesiones de 2h presenciales en el estudio.", "Sample pack exclusivo, curado y creado por turian boy con los sonidos que usa en sus propias producciones.", "Acceso a un campus virtual (Google Classroom) con diapositivas, materiales, foro de dudas y calendario del curso."], "temario": ["Producción y composición avanzada.", "Sound selection.", "Procesamiento de sonido avanzado: procesamientos paralelos, multibanda, mid side...", "Efectos de sonido avanzados: cadena de efectos, saturación/excitación, clipper, limitadores...", "Mezcla: equilibrio frecuencial, espacialidad, transientes, fase…", "Mastering básico: medidores, clipping, limitación y excitación."], "metodologia": ["8 sesiones de 2 horas. (1 sesión por semana)", "Horarios adaptables al grupo. (Tardes entresemana o sábado por la mañana)", "Grupos reducidos de 4 personas para facilitar la comunicación y el aprendizaje."], "teacher": "Impartido por <b>TURIAN BOY</b>, productor musical, compositor, diseñador sonoro y docente en nuestro Estudio A.", "price_full": "500€", "note": "Incluye las 8 sesiones de aprendizaje en el estudio, acceso al aula virtual y dossier de apuntes para cada materia.", "cta": {"label": "Inscripciones Enero/FeBRERO 2027", "href": "inscripcion.html?curso=Producci%C3%B3n%20musical%20Avanzada%20-%20Iniciaci%C3%B3n%20a%20la%20mezcla"}, "dossier": "https://www.canva.com/design/DAHD0MAj0uU/x7L8pDnD9M67oLbzF98Byg/view?utm_content=DAHD0MAj0uU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h56e83decda", "faq": [["¿Necesito experiencia previa?", "Sí, es necesario tener nivel inicial en producción musical y en Ableton Live (por ejemplo, haber hecho el curso de Producción Musical Iniciación)."], ["¿Tengo que llevar Ableton Live ya instalado?", "Sí, el estudio no proporciona el DAW: cada alumno debe traer su propia licencia de Ableton Live instalada en su portátil."], ["¿Qué equipo tengo que llevar a clase?", "Se recomienda traer tu propio portátil y unos auriculares."], ["¿Cuántos alumnos hay por grupo?", "Máximo 4 alumnos por grupo, para poder dar atención personalizada a cada uno."], ["¿Cómo puedo pagar el curso?", "Por transferencia, Bizum o pasarela de pago; te enviamos la factura correspondiente."], ["¿Qué pasa si falto a una sesión?", "Las sesiones no se recuperan, ya que trabajamos en grupos reducidos de 4 personas y cada clase avanza en conjunto con el resto del grupo."], ["¿Dónde se encuentra el estudio?", "El estudio está en Calle Lenguas 14, en el barrio de Villaverde Alto (Madrid)."], ["¿Cómo funcionan los horarios?", "Los horarios se cierran una vez se completa el grupo de 4 personas — buscamos la máxima flexibilidad para encajar la disponibilidad de todos. Normalmente las clases son entre semana por las tardes (17h-21h) o los sábados por la mañana (10:30h-15h). En el formulario de inscripción nos cuentas tu disponibilidad, y en cuanto el grupo está completo, cerramos el calendario definitivo entre todos a través del campus virtual."], ["¿Cuándo empieza la próxima convocatoria?", "La próxima convocatoria empieza la primera semana de febrero de 2027."]]}, {"id": "diseno", "page": "diseno-sonoro-audiovisual", "title": "Diseño Sonoro para audiovisual", "img": "assets/diseno-sonoro.jpg", "frase": "Sonido y efectos para cine, publicidad, podcast y videoarte: diseño sonoro aplicado a proyectos audiovisuales.", "price": "250€", "dur": "1 mes", "formato": "Presencial", "plazas": "Grupos de 4", "sesiones": "4 sesiones", "lede": ["Sumérgete en el proceso de la creación de <b>diseño sonoro</b> desde cero y aplicado al mundo audiovisual.", "El curso va dirigido a personas con inquietud en iniciarse en el sonido y efectos de sonido para cine, publicidad, diseño web, podcast, fashion films o videoarte.", "<b>Para todos los niveles.</b> Enseñanzas prácticas y adaptadas al trabajo profesional desde el primer día, aprende la parte técnica, la creativa y las claves para las relaciones profesionales en la industria.", "Aprenderemos desde el estudio y aplicaremos cada día los aprendizajes en ejemplos reales."], "incluye": ["4 sesiones de 2h presenciales en el estudio.", "Acceso a un campus virtual (Google Classroom) con diapositivas, materiales, foro de dudas y calendario del curso."], "temario": ["El diseño sonoro y sus aplicaciones.", "Organización y flujo de trabajo en el DAW (programa de edición).", "Aprendizaje práctico en Ableton.", "Samples y bancos de samples: uso, nomenclaturas y búsqueda.", "Audio Branding.", "Edición de sonido: cortes, ecualización, warping, automatizaciones...", "Efectos de sonido: delay, reverb, chorus, phaser, distorsión...", "Mezcla y mastering."], "metodologia": ["4 sesiones de 2 horas. (1 sesión por semana)", "Horarios adaptables al grupo. (Tardes entresemana o sábado por la mañana)", "Grupos reducidos de 4 personas para facilitar la comunicación y el aprendizaje."], "teacher": "Impartido por <b>TURIAN BOY</b>, diseñador sonoro, docente, compositor y productor musical en nuestro Estudio A.", "price_full": "250 € IVA incluido", "note": "Incluye las 4 sesiones de aprendizaje en el estudio, acceso al aula virtual y dossier de apuntes para cada materia.", "cta": {"label": "Inscripciones 2027", "href": "inscripcion.html?curso=Dise%C3%B1o%20Sonoro%20para%20audiovisual"}, "dossier": "https://www.canva.com/design/DAHD0MAj0uU/x7L8pDnD9M67oLbzF98Byg/view?utm_content=DAHD0MAj0uU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h56e83decda#5", "faq": [["¿Para quién es este curso?", "Está pensado para editores de vídeo, diseñadores gráficos, performers y cualquier persona con inquietud por iniciarse en el sonido y los efectos de sonido para cine, publicidad, diseño web, performances o videoarte."], ["¿Necesito experiencia previa?", "No, este curso está adaptado a cualquier nivel inicial."], ["¿Tengo que llevar Ableton Live ya instalado?", "Sí, el estudio no proporciona el DAW: cada alumno debe traer su propia licencia de Ableton Live instalada en su portátil."], ["¿Qué equipo tengo que llevar a clase?", "Se recomienda traer tu propio portátil y unos auriculares."], ["¿Cuántos alumnos hay por grupo?", "Máximo 4 alumnos por grupo, para poder dar atención personalizada a cada uno."], ["¿Cómo puedo pagar el curso?", "Por transferencia, Bizum o pasarela de pago; te enviamos la factura correspondiente."], ["¿Qué pasa si falto a una sesión?", "Las sesiones no se recuperan, ya que trabajamos en grupos reducidos de 4 personas y cada clase avanza en conjunto con el resto del grupo."], ["¿Dónde se encuentra el estudio?", "El estudio está en Calle Lenguas 14, en el barrio de Villaverde Alto (Madrid)."], ["¿Cómo funcionan los horarios?", "Los horarios se cierran una vez se completa el grupo de 4 personas — buscamos la máxima flexibilidad para encajar la disponibilidad de todos. Normalmente las clases son entre semana por las tardes (17h-21h) o los sábados por la mañana (10:30h-15h). En el formulario de inscripción nos cuentas tu disponibilidad, y en cuanto el grupo está completo, cerramos el calendario definitivo entre todos a través del campus virtual."], ["¿Cuándo empieza la próxima convocatoria?", "La próxima convocatoria empieza la primera semana de febrero de 2027."]]}, {"id": "directo", "page": "directo-en-ableton", "title": "Directo en Ableton", "img": "assets/directo-ableton.jpg", "frase": "Lleva tu proyecto musical al directo: hardware y controladores MIDI con Ableton Live.", "price": "250€", "dur": "1 mes", "formato": "Presencial", "plazas": "Grupos de 4", "sesiones": "4 sesiones", "lede": ["Aprende a llevar tu proyecto musical o performativo al directo con Ableton.", "El curso va dirigido a músicos, cantantes, performers, diseñadores sonoros... <b>con experiencia en Ableton</b>.", "De una forma práctica y adaptada a tus objetivos veremos las <b>herramientas básicas, tipologías de directo, mapeos, uso de hardware de sonido y controladores MIDI</b>.", "Trabajaremos desde el estudio y aplicaremos cada día los aprendizajes en la práctica."], "incluye": ["4 sesiones de 2h presenciales en el estudio.", "Acceso a un campus virtual (Google Classroom) con diapositivas, materiales, foro de dudas y calendario del curso."], "temario": ["Elección de hardware de sonido y tipos: tarjeta de sonido, entradas salidas y ruteos para hacer eficiente el trabajo en directo.", "Traducción al directo de nuestro proyecto en Ableton, organización y trabajo en el DAW.", "Control de DAW en directo: controladores MIDI, mapeo de parámetros, automatizaciones, dummy clips…", "Optimización de CPU para el directo.", "Creación de racks y presets."], "metodologia": ["4 clases de 2 horas. (1 clase por semana)", "Horarios adaptables al grupo. (Tardes entresemana o sábado por la mañana)", "Grupos reducidos de 4 personas para facilitar la comunicación y el aprendizaje."], "teacher": "Impartido por <b>TURIAN BOY</b>, productor musical, compositor, diseñador sonoro y docente en nuestro Estudio A.", "price_full": "250 € IVA incluido", "note": "Incluye las 4 sesiones de aprendizaje en el estudio, acceso al aula virtual y dossier de apuntes para cada materia.", "cta": {"label": "Inscripciones 2027", "href": "inscripcion.html?curso=Directo%20en%20Ableton"}, "dossier": "https://www.canva.com/design/DAHD0MAj0uU/x7L8pDnD9M67oLbzF98Byg/view?utm_content=DAHD0MAj0uU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h56e83decda", "faq": [["¿Necesito experiencia previa?", "Sí, es necesario tener nivel inicial en Ableton Live."], ["¿Tengo que llevar Ableton Live ya instalado?", "Sí, el estudio no proporciona el DAW: cada alumno debe traer su propia licencia de Ableton Live instalada en su portátil."], ["¿Qué equipo tengo que llevar a clase?", "Se recomienda traer tu propio portátil y unos auriculares."], ["¿Cuántos alumnos hay por grupo?", "Máximo 4 alumnos por grupo, para poder dar atención personalizada a cada uno."], ["¿Cómo puedo pagar el curso?", "Por transferencia, Bizum o pasarela de pago; te enviamos la factura correspondiente."], ["¿Qué pasa si falto a una sesión?", "Las sesiones no se recuperan, ya que trabajamos en grupos reducidos de 4 personas y cada una de las 4 clases avanza en conjunto con el resto del grupo."], ["¿Dónde se encuentra el estudio?", "El estudio está en Calle Lenguas 14, en el barrio de Villaverde Alto (Madrid)."], ["¿Cómo funcionan los horarios?", "Los horarios se cierran una vez se completa el grupo de 4 personas — buscamos la máxima flexibilidad para encajar la disponibilidad de todos. Normalmente las clases son entre semana por las tardes (17h-21h) o los sábados por la mañana (10:30h-15h). En el formulario de inscripción nos cuentas tu disponibilidad, y en cuanto el grupo está completo, cerramos el calendario definitivo entre todos a través del campus virtual."], ["¿Cuándo empieza la próxima convocatoria?", "La próxima convocatoria empieza la primera semana de febrero de 2027."]]}];
-  var OPINIONES = [{"name": "Carlos", "curso": "Producción Musical Iniciación", "text": ["Me ha encantado el curso, ha cumplido con creces mis expectativas y me ha dado una nueva forma de disfrutar de la música... técnicamente es bastante completo y cubre todo lo que necesitaba."]}, {"name": "Yisel", "curso": "Producción Musical Iniciación", "text": ["Gracias Alex por la capacidad didáctica que tienes y por haber creado este curso que ha sido un regalo. Y también a mis compañerxs que han generado un ambiente súper bueno, de 0 juicio y mucho apoyo."]}, {"name": "Celia", "curso": "Producción Musical Iniciación", "text": ["Termino el curso con conocimientos y herramientas que me hacen sentir súper capaz. Los bloqueos que podía tener antes de no saber por dónde empezar a hacer cosas se han deshecho completamente. El temario y el orden es lo justo para, en poco tiempo, aprender cosas básicas y bien aprendidas."]}, {"name": "Meng", "curso": "Producción Musical Iniciación", "text": ["En general el curso súper bien, aprendes un montón y está muy bien organizado. He notado un gran cambio desde la primera hasta la última clase, sobre todo el haber aprendido a seguir avanzando, encontrar una respuesta, terminar un proyecto, etc… en vez de bloquearme o quedarme estancada en una parte de algún proyecto. Sería un curso que recomendaría 100% por todo el enfoque tanto práctico como teórico."]}, {"name": "Jorge", "curso": "Producción Musical Avanzada", "text": ["Para mí la verdad ha sido mazo lo que necesitaba, al final llevo tiempo haciendo todo yo solo a base de tutoriales y de prueba-error y desde las primeras clases noto que todo lo que hago porfin me suena limpio. Ojalá lo hubiera hecho antes !!", "Alex lo explica desde una base que simplifica todo bastante y el resultado ves que suena mejor. Su energía personal creo que se presta muy bien a que aprendamos y a sacar del curso todo lo que podamos. Lo que más agradezco es que se nota que te flipa la música y eso es algo que yo creo que importa."]}, {"name": "Carlos", "curso": "Producción Musical Avanzada", "text": ["Este curso ha sido la continuación natural del curso de iniciación y ha respondido todas las preguntas que me quedaban pendientes para tener un tema listo para compartirlo. Cubre aspectos de producción más complejos y en detalle, así como conceptos de mezcla y mastering.", "Ahora noto que me siento mucho más preparado para identificar y afrontar los problemas que se me presentan con los temas y tengo habilidades nuevas para hacer que suenen de manera mucho más profesional."]}, {"name": "Pablo", "curso": "Diseño Sonoro", "text": ["Ha sido ultra útil el apoyo con las diapositivas teóricas porque ayudan a entender fácil todo y una vez terminadas las clases, esa ha sido mi manera de resolver dudas: volver a las diapos.", "El poner en práctica desde el primer minuto toda la teoría, hace que lo entiendas 100/100 porque lo haces allí y se resuelven las dudas en clase. Entender haciendo.Ha sido súper atractivo el enfoque tan creativo desde el que se trataba el trabajo con el diseño del sonido."]}, {"name": "Celia", "curso": "Directo en Ableton", "text": ["Este curso me ha abierto la cabeza a muchísimas posibilidades para el directo que ni siquiera sabía que existían.Me ha ayudado a llevar mi directo a un punto mucho más rico y más profesional, más controlado y a un lugar en el que sacar más partido de la producción de las canciones.", "Alex crea un ambiente de aprendizaje súper cómodo, cercano y generoso. Además me pareció muy guay que una de las sesiones fuera práctica para realmente poder asentar todos los conocimientos y armar una sesión de directo a partir de unas canciones dadas. Con unas pocas sesiones terminas sabiendo todo lo que puedes hacer con Ableton y conocimientos de hardware y cosas técnicas. Lo recomendaría 100%"]}];
-  var FAQ = [{"q": "¿Necesito experiencia previa?", "a": "<ul><li><b>Producción Musical Iniciación:</b> No, este curso está adaptado a cualquier nivel inicial.</li><li><b>Producción Musical Avanzada:</b> Sí, es necesario tener nivel inicial en producción musical y en Ableton Live (por ejemplo, haber hecho el curso de Producción Musical Iniciación).</li><li><b>Diseño Sonoro para audiovisual:</b> No, este curso está adaptado a cualquier nivel inicial.</li><li><b>Directo en Ableton:</b> Sí, es necesario tener nivel inicial en Ableton Live.</li></ul>"}, {"q": "¿Tengo que llevar Ableton Live ya instalado?", "a": "<p>Sí, el estudio no proporciona el DAW: cada alumno debe traer su propia licencia de Ableton Live instalada en su portátil.</p>"}, {"q": "¿Qué equipo tengo que llevar a clase?", "a": "<p>Se recomienda traer tu propio portátil y unos auriculares.</p>"}, {"q": "¿Cuántos alumnos hay por grupo?", "a": "<p>Máximo 4 alumnos por grupo, para poder dar atención personalizada a cada uno.</p>"}, {"q": "¿Cómo puedo pagar el curso?", "a": "<p>Por transferencia, Bizum o pasarela de pago; te enviamos la factura correspondiente.</p>"}, {"q": "¿Qué pasa si falto a una sesión?", "a": "<p>Las sesiones no se recuperan, ya que trabajamos en grupos reducidos de 4 personas y cada clase avanza en conjunto con el resto del grupo.</p>"}, {"q": "¿Dónde se encuentra el estudio?", "a": "<p>El estudio está en Calle Lenguas 14, en el barrio de Villaverde Alto (Madrid).</p>"}, {"q": "¿Cómo funcionan los horarios?", "a": "<p>Los horarios se cierran una vez se completa el grupo de 4 personas — buscamos la máxima flexibilidad para encajar la disponibilidad de todos. Normalmente las clases son entre semana por las tardes (17h-21h) o los sábados por la mañana (10:30h-15h). En el formulario de inscripción nos cuentas tu disponibilidad, y en cuanto el grupo está completo, cerramos el calendario definitivo entre todos a través del campus virtual.</p>"}, {"q": "¿Cuándo empieza la próxima convocatoria?", "a": "<p>La próxima convocatoria empieza la primera semana de febrero de 2027.</p>"}];
-
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-
-  // ---- Cursos: cuatro fotos en vertical, como la portada ----
-  // Palabras clave de cada curso (sacadas de su temario)
-  var TAGS={
-    iniciacion:['Desde cero','Ableton','Composición','MIDI','Síntesis'],
-    avanzada:['Mezcla','Mastering','Sound selection','Procesado avanzado'],
-    diseno:['Cine y publicidad','Efectos de sonido','Audio branding','Ableton'],
-    directo:['Ableton Live','Controladores MIDI','Hardware','Racks y presets']
-  };
-  var wrap=document.getElementById('courses');
-  wrap.innerHTML=COURSES.map(function(c){
-    return '<a class="course" href="#curso-'+c.id+'" data-id="'+c.id+'">'+
-      '<img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high">'+
-      '<span class="t">'+esc(c.title)+'<span class="tags">'+(TAGS[c.id]||[]).map(function(t){return '<i>'+esc(t)+'</i>';}).join('')+'</span></span><span class="more">Ver curso +</span>'+
-      '<span class="b"><span class="price">'+esc(c.price)+'</span>'+
-      '<span class="facts"><span>'+esc(c.dur)+'</span><span>'+esc(c.sesiones)+'</span><span>'+esc(c.formato)+'</span></span></span></a>';
+  var P=IRLP, D=P.D, esc=P.esc;
+  document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
+  var grid=document.getElementById('grid'), page=document.getElementById('page'), cur=null;
+  grid.innerHTML=D.COURSES.map(function(c){
+    return '<div class="tile" data-id="'+c.id+'"><img src="'+c.img+'" alt="" decoding="sync" fetchpriority="high"><span class="lab t">'+esc(c.title)+'</span>'+
+      '<div class="bot"><div class="tags glass">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'+
+      '<div class="price">'+esc(c.price)+'</div><div class="facts">'+esc(c.dur)+' · '+esc(c.sesiones)+' · '+esc(c.formato)+'</div><span class="more">Ver curso →</span></div></div>';
   }).join('');
-  wrap.insertAdjacentHTML('afterend','<i id="courses-ready" hidden></i>');
+  grid.insertAdjacentHTML('afterend','<i id="courses-ready" hidden></i>');
+  var scrim=document.getElementById('scrim');
+  function open(id,push){ var first=!cur; cur=id; var c=P.course(id), x=P.parts(c);
+    page.innerHTML='<div class="ph"><button class="bk" data-x>← Volver a los cursos</button><span class="c">Curso '+P.pad(x.i+1)+' / '+P.pad(x.n)+'</span><button class="x" data-x aria-label="Cerrar">×</button></div>'+
+      '<div class="sc"><div class="hero"><div><h3>'+esc(c.title)+'</h3><div class="tags">'+P.TAGS[c.id].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div></div><img src="'+c.img+'" alt=""></div>'+
+      '<div class="body"><aside class="aside">'+P.dataHTML(x.data)+'<div class="acts">'+x.acts+'</div></aside><div><div class="lede">'+x.lede+'</div>'+
+      '<div class="sec lst"><h4>Qué incluye</h4>'+x.incluye+'</div><div class="sec lst"><h4>Temario</h4>'+x.temario+'</div><div class="sec lst"><h4>Metodología</h4>'+x.metodologia+'</div><div class="sec"><h4>Profesor</h4><p>'+x.teacher+'</p></div></div></div></div>'+
+      '<div class="pf"><button data-go="'+x.prev.id+'">← Anterior: <b>'+esc(x.prev.title)+'</b></button><button data-go="'+x.next.id+'">Siguiente: <b>'+esc(x.next.title)+'</b> →</button></div>';
+    document.body.classList.add('pg'); document.documentElement.classList.add('irl-lock');
+    // el botón «atrás» del navegador también cierra la ficha
+    if(first&&push!==false) history.pushState({curso:id},'','#curso-'+id); else history.replaceState({curso:id},'','#curso-'+id); }
+  function shut(){ cur=null; document.body.classList.remove('pg'); document.documentElement.classList.remove('irl-lock'); }
+  function close(){ if(history.state&&history.state.curso) history.back(); else { shut(); history.replaceState(null,'',location.pathname+location.search); } }
+  addEventListener('popstate',function(){ if(cur) shut(); });
+  grid.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(t) open(t.dataset.id); });
+  page.addEventListener('click',function(e){ if(e.target.closest('[data-x]')){ close(); return; } var g=e.target.closest('[data-go]'); if(g){ open(g.dataset.go); page.querySelector('.sc').scrollTop=0; } });
+  scrim.onclick=close;
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(); });
+  var m=location.hash.match(/^#curso-(\w+)/); if(m&&P.course(m[1])) open(m[1],false);
+  // enlaces a cursos.html#curso-… (menú de la portada): abren su ficha
+  addEventListener('hashchange',function(){ var h=location.hash.match(/^#curso-(\w+)/); if(h&&P.course(h[1])&&h[1]!==cur) open(h[1],false); });
 
-  var detail=document.getElementById('detail'), inner=document.getElementById('detailInner'), current=null;
-  function list(title,items){return '<div class="block"><h4>'+title+'</h4><ul>'+items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul></div>';}
-  function sheet(c){
-    var i=COURSES.indexOf(c), nx=COURSES[(i+1)%COURSES.length];
-    return '<div class="sheet-top"><span>Curso '+(i+1)+' de '+COURSES.length+'</span><button data-close>Cerrar ×</button></div>'+
-    '<div class="sheet"><div class="left">'+
-      '<p class="kicker">Curso</p><h3>'+esc(c.title)+'</h3>'+
-      '<dl><dt>Precio</dt><dd>'+esc(c.price)+'</dd><dt>Duración</dt><dd>'+esc(c.dur)+'</dd><dt>Sesiones</dt><dd>'+esc(c.sesiones)+' de 2h</dd><dt>Formato</dt><dd>'+esc(c.formato)+'</dd><dt>Plazas</dt><dd>'+esc(c.plazas)+'</dd></dl>'+
-      '<p class="price">'+c.price_full+'</p>'+(c.note?'<p class="note">'+c.note+'</p>':'')+
-      '<div class="actions"><a class="pill" href="'+c.cta.href+'">'+esc(c.cta.label)+'</a><a class="pill ghost" href="'+c.dossier+'" target="_blank" rel="noopener">Dossier cursos</a></div>'+
-    '</div><div class="right">'+
-      '<div class="lede">'+c.lede.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
-      list('Qué incluye',c.incluye)+
-      '<div class="cols">'+list('Temario',c.temario)+list('Metodología',c.metodologia)+'</div>'+
-      '<p class="teacher">'+c.teacher+'</p>'+
-      '<p><button class="pill ghost" data-open="'+nx.id+'">Siguiente curso: '+esc(nx.title)+'</button></p>'+
-    '</div></div>';
-  }
-  function openCourse(id,scroll){
-    var c=COURSES.filter(function(x){return x.id===id;})[0]; if(!c) return;
-    current=id; inner.innerHTML=sheet(c); detail.classList.add('open');
-    wrap.classList.add('has-open');
-    wrap.querySelectorAll('.course').forEach(function(el){el.classList.toggle('on',el.dataset.id===id);});
-    document.querySelectorAll('.side a[data-course]').forEach(function(a){a.classList.toggle('lit',a.dataset.course===id);});
-    history.replaceState(null,'','#curso-'+id);
-    if(scroll) setTimeout(function(){detail.scrollIntoView({behavior:'smooth',block:'start'});},120);
-  }
-  function closeCourse(){
-    current=null; detail.classList.remove('open'); wrap.classList.remove('has-open');
-    wrap.querySelectorAll('.course').forEach(function(el){el.classList.remove('on');});
-    document.querySelectorAll('.side a[data-course]').forEach(function(a){a.classList.remove('lit');});
-    history.replaceState(null,'','#cursos');
-    document.getElementById('cursos').scrollIntoView({behavior:'smooth'});
-  }
-  wrap.addEventListener('click',function(e){var a=e.target.closest('.course'); if(!a) return; e.preventDefault();
-    if(current===a.dataset.id) closeCourse(); else openCourse(a.dataset.id,true);});
-  inner.addEventListener('click',function(e){
-    if(e.target.closest('[data-close]')) closeCourse();
-    var o=e.target.closest('[data-open]'); if(o) openCourse(o.dataset.open,true);
-  });
-  var m=location.hash.match(/^#curso-(\w+)/); if(m) openCourse(m[1],true);
-
-  // ---- Opiniones ----
-  var track=document.getElementById('track');
-  track.innerHTML=OPINIONES.map(function(o){
-    // el ancho de cada tarjeta va según lo largo de la opinión, para que todas queden igual de llenas
-    var len=o.text.join(' ').length;
-    return '<article class="quote" style="--w:'+Math.round(len*1.05)+'px"><div>'+o.text.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</div>'+
-      '<footer><b>'+esc(o.name)+'</b><span>Curso '+esc(o.curso)+'</span></footer></article>';
-  }).join('');
-  function step(dir){var card=track.querySelector('.quote'); track.scrollBy({left:dir*(card.offsetWidth+6),behavior:'smooth'});}
-  document.getElementById('prev').onclick=function(){step(-1);};
-  document.getElementById('next').onclick=function(){step(1);};
-
-  // ---- Preguntas frecuentes: desplegables ----
-  document.getElementById('faqList').innerHTML=FAQ.map(function(f){
-    return '<details><summary><span>'+esc(f.q)+'</span><i>+</i></summary><div class="ans"><div>'+f.a+'</div></div></details>';
-  }).join('');
-  document.querySelectorAll('.faq details').forEach(function(d){
-    d.querySelector('summary').addEventListener('click',function(e){
-      e.preventDefault();
-      if(d.open){d.classList.remove('shown'); setTimeout(function(){d.open=false;},450);}
-      else{d.open=true; requestAnimationFrame(function(){d.classList.add('shown');});}
-    });
-  });
-
-  // El botón flotante de inscripción aparece cuando el de arriba deja de verse
-  var fl=document.getElementById('enrollFloat');
-  new IntersectionObserver(function(es){fl.classList.toggle('show',!es[0].isIntersecting && es[0].boundingClientRect.top<0);}).observe(document.getElementById('enrollTop'));
-
-  // (subir desde arriba del todo para volver a la portada: lo hace irl-shell.js)
-
-  // Al cambiar el #curso-… de la dirección (enlaces desde la portada) se abre su ficha
-  addEventListener('hashchange',function(){var h=location.hash.match(/^#curso-(\w+)/); if(h&&h[1]!==current) openCourse(h[1],true);});
+  document.getElementById('opw').outerHTML=P.OPHTML; P.opinions([1,6,9]);
+  var r=D.GALLERY.map(function(s){return '<img src="'+s+'" alt="" loading="lazy">';}).join(''); document.getElementById('reel').innerHTML=r+r;
+  P.faq2(document.getElementById('faq'),document.getElementById('pane'));
+  P.float(); P.mail();
 </script>
 </body>
 </html>
