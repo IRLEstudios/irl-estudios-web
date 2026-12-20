@@ -60,34 +60,17 @@
   .page .acts .btn:not(.g)::after{content:'→';display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--accent);transition:transform .6s var(--ease)}
   .page .acts .btn:not(.g):hover{background:var(--ink);transform:translateY(-1px)} .page .acts .btn:not(.g):hover::after{transform:rotate(-45deg)}
 
-  /* ---- Blog bajo las preguntas: cuatro propuestas ligeras (cursos.html?blog=1…4) ---- */
+  /* ---- Blog bajo las preguntas: tarjetas de texto en scroll lateral ---- */
   #blog{padding:56px var(--pad) 72px}
   .bh{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--ink)}
   .bh h2{font-weight:500;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em;line-height:1}
   .bh h2 span{margin-left:.5em;font-size:.55em;letter-spacing:-.015em;color:var(--soft)}
   .bh a{font-weight:500;transition:color .3s} .bh a:hover{color:var(--accent)}
-  /* 1 · Lista breve: los 4 últimos, solo texto */
-  .bk1 a{display:grid;grid-template-columns:44px minmax(0,1fr) 160px 24px;gap:var(--pad);align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);transition:color .3s}
-  .bk1 a .n,.bk1 a .c{color:var(--soft);font-size:14px} .bk1 a b{font-weight:500;font-size:19px;letter-spacing:-.02em} .bk1 a .go{text-align:right;transition:transform .5s var(--ease)}
-  .bk1 a:hover{color:var(--accent)} .bk1 a:hover .go{transform:translateX(4px)}
-  /* 2 · Tarjetas de texto en scroll lateral, del mismo tamaño, se ponen azules como las opiniones */
   .bk2{display:flex;gap:var(--g);overflow-x:auto;overflow-y:hidden;margin:16px calc(var(--pad)*-1) 0;padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain} .bk2::-webkit-scrollbar{display:none}
   .bk2 a{flex:0 0 min(300px,78vw);min-height:190px;display:flex;flex-direction:column;gap:10px;padding:14px var(--pad) 16px;background:var(--card);transition:background .35s,color .35s}
   .bk2 small{color:var(--soft);transition:color .35s} .bk2 b{font-weight:500;font-size:19px;letter-spacing:-.02em;line-height:1.15} .bk2 p{font-size:14px;line-height:1.4;color:#55544f;transition:color .35s} .bk2 .go{margin-top:auto}
   .bk2 a:hover{background:var(--accent);color:#fff} .bk2 a:hover small,.bk2 a:hover p{color:rgba(255,255,255,.8)}
   .bk2ctl{display:flex;justify-content:flex-end;gap:14px;padding-top:10px} .bk2ctl button:hover{color:var(--accent)}
-  /* 3 · Cinta: los títulos pasan en una línea, como un teletipo */
-  .bk3{overflow:hidden;margin:0 calc(var(--pad)*-1);padding:16px 0;border-bottom:1px solid var(--line)}
-  .bk3 .tr{display:flex;width:max-content;animation:tick 60s linear infinite} .bk3:hover .tr{animation-play-state:paused}
-  .bk3 a{display:flex;align-items:baseline;gap:12px;padding:0 28px;white-space:nowrap;font-weight:500;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.025em;transition:color .3s}
-  .bk3 a small{font-weight:400;font-size:13px;letter-spacing:0;color:var(--soft)} .bk3 a::after{content:'✳';margin-left:28px;color:var(--soft);font-size:.6em} .bk3 a:hover{color:var(--accent)}
-  @keyframes tick{to{transform:translateX(-50%)}}
-  /* 4 · Tres columnas de texto: el último de cada tema */
-  .bk4{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
-  .bk4 a{display:flex;flex-direction:column;gap:8px;padding:16px 0 0;border-top:1px solid transparent;transition:color .3s}
-  .bk4 small{color:var(--soft)} .bk4 b{font-weight:500;font-size:20px;letter-spacing:-.025em;line-height:1.12} .bk4 p{font-size:14px;line-height:1.4;color:#55544f} .bk4 .go{font-weight:500}
-  .bk4 a:hover{color:var(--accent)} .bk4 a:hover .go{text-decoration:underline}
-  @media (max-width:900px){.bk1 a{grid-template-columns:30px 1fr 20px}.bk1 a .c{display:none}.bk4{grid-template-columns:1fr}}
 
   /* botón Inscríbete: esquinas redondeadas, brillo que lo recorre de vez en cuando, punto «en directo» y flecha en círculo */
   .big{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 14px 34px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease),box-shadow .5s}
@@ -234,24 +217,13 @@
   })();
   P.faq2(document.getElementById('faq'),document.getElementById('pane'));
 
-  // ---- Blog: cuatro propuestas ligeras (cursos.html?blog=1, 2, 3 o 4) ----
+  // ---- Blog: tarjetas de texto en scroll lateral; se ponen azules como las opiniones ----
   (function(){
-    var B=D.BLOG, v=(location.search.match(/[?&]blog=(\d)/)||[])[1]||'1', el=document.getElementById('blogIn'), h='';
-    if(v==='2'){
-      h='<div class="bk2" id="bk2">'+B.map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+' · '+esc(b.lv)+'</small><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>'+
-        '<div class="bk2ctl"><button data-d="-1">← Anterior</button><button data-d="1">Siguiente →</button></div>';
-    } else if(v==='3'){
-      var one=B.map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+'</small>'+esc(b.t)+'</a>'; }).join('');
-      h='<div class="bk3"><div class="tr">'+one+one+'</div></div>';
-    } else if(v==='4'){
-      var seen={}, pick=[]; B.forEach(function(b){ if(!seen[b.cat]){ seen[b.cat]=1; pick.push(b); } }); B.forEach(function(b){ if(pick.length<3&&pick.indexOf(b)<0) pick.push(b); });
-      h='<div class="bk4">'+pick.slice(0,3).map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+' · '+esc(b.lv)+'</small><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>';
-    } else {
-      h='<div class="bk1">'+B.slice(0,4).map(function(b,i){ return '<a href="'+b.h+'"><span class="n">'+P.pad(i+1)+'</span><b>'+esc(b.t)+'</b><span class="c">'+esc(b.cat)+'</span><span class="go">→</span></a>'; }).join('')+'</div>';
-    }
-    el.innerHTML=h;
+    var B=D.BLOG, el=document.getElementById('blogIn');
+    el.innerHTML='<div class="bk2" id="bk2">'+B.map(function(b){ return '<a href="'+b.h+'"><small>'+esc(b.cat)+' · '+esc(b.lv)+'</small><b>'+esc(b.t)+'</b><p>'+esc(b.ex)+'</p><span class="go">Leer →</span></a>'; }).join('')+'</div>'+
+      '<div class="bk2ctl"><button data-d="-1">← Anterior</button><button data-d="1">Siguiente →</button></div>';
     var r=document.getElementById('bk2');
-    if(r) el.querySelectorAll('.bk2ctl button').forEach(function(bt){ bt.onclick=function(){ r.scrollBy({left:+bt.dataset.d*r.clientWidth*.7,behavior:'smooth'}); }; });
+    el.querySelectorAll('.bk2ctl button').forEach(function(bt){ bt.onclick=function(){ r.scrollBy({left:+bt.dataset.d*r.clientWidth*.7,behavior:'smooth'}); }; });
   })();
   P.float(); P.mail();
 </script>
