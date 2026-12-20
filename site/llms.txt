@@ -6,15 +6,15 @@ IRL Estudios combina un estudio de grabación profesional (Estudio A) con una es
 
 ## Cursos
 
-- [Producción Musical Iniciación](https://irlestudios.com/produccion-musical-iniciacion.html): curso presencial para aprender a producir música desde cero, 8 sesiones a lo largo de 2 meses.
-- [Producción Musical Avanzada](https://irlestudios.com/produccion-musical-avanzada.html): técnicas avanzadas de producción, mezcla y mastering, 8 sesiones a lo largo de 2 meses.
-- [Diseño Sonoro para audiovisual](https://irlestudios.com/diseno-sonoro-audiovisual.html): sonido y efectos para cine, publicidad, podcast y videoarte, 4 sesiones a lo largo de 1 mes.
-- [Directo en Ableton](https://irlestudios.com/directo-en-ableton.html): cómo llevar un proyecto musical al directo con Ableton, hardware y controladores MIDI, 4 sesiones a lo largo de 1 mes.
+- [Producción Musical Iniciación](https://irlestudios.com/cursos.html#curso-iniciacion): curso presencial para aprender a producir música desde cero, 8 sesiones a lo largo de 2 meses.
+- [Producción Musical Avanzada](https://irlestudios.com/cursos.html#curso-avanzada): técnicas avanzadas de producción, mezcla y mastering, 8 sesiones a lo largo de 2 meses.
+- [Diseño Sonoro para audiovisual](https://irlestudios.com/cursos.html#curso-diseno): sonido y efectos para cine, publicidad, podcast y videoarte, 4 sesiones a lo largo de 1 mes.
+- [Directo en Ableton](https://irlestudios.com/cursos.html#curso-directo): cómo llevar un proyecto musical al directo con Ableton, hardware y controladores MIDI, 4 sesiones a lo largo de 1 mes.
 
 ## Estudio
 
-- [Estudio A](https://irlestudios.com/estudio-a.html): espacio de grabación con equipo analógico y digital, piano, guitarras y sintetizadores.
-- [turian boy](https://irlestudios.com/turian-boy.html): compositor, productor musical, docente y fundador de IRL Estudios.
+- [Estudio A](https://irlestudios.com/estudio.html#estudio-a): espacio de grabación con equipo analógico y digital, piano, guitarras y sintetizadores.
+- [turian boy](https://irlestudios.com/estudio.html#equipo): compositor, productor musical, docente y fundador de IRL Estudios.
 - [Opiniones de alumn@s](https://irlestudios.com/opiniones.html): testimonios reales de antiguos alumnos.
 
 ## Blog
