@@ -16,16 +16,26 @@
   body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:14px;line-height:1.3;overflow:hidden;-webkit-font-smoothing:antialiased;}
   a{color:inherit;text-decoration:none;}
 
-  /* Barra lateral fija: el menú siempre visible, en texto pequeño */
-  .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px;display:flex;flex-direction:column;gap:22px;overflow:auto;}
-  .side .brand{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;}
-  .side h3{font-weight:400;margin-bottom:2px;}
-  .side ul{list-style:none;padding-left:14px;}
-  .side li a{color:var(--soft);transition:color .25s;}
-  .side li a:hover, .side li a.lit{color:var(--ink);}
-  .side h3 a{transition:color .25s;}
-  .side .foot{margin-top:auto;color:var(--soft);display:flex;gap:14px;}
-  .side .foot a:hover{color:var(--ink);}
+  /* Barra lateral fija: logo, nombre, ciudad, qué somos y contacto */
+  .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:18px 18px 16px;display:flex;flex-direction:column;overflow:auto;}
+  .side .logo{display:block;margin:2px 6px 0 0;}
+  .side .logo img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.22,1,.36,1);}
+  .side .logo:hover img{transform:rotate(-3deg) scale(1.02);}
+  .side .name{margin-top:18px;font-weight:600;font-size:26px;line-height:1;letter-spacing:-.025em;color:var(--ink);}
+  .side .city{margin-top:4px;text-align:right;font-size:15px;color:var(--soft);}
+  .side .about{margin-top:22px;font-size:15px;line-height:1.38;color:#3d3d3a;}
+  .side .about b{font-weight:500;color:var(--ink);}
+  .side .contact{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:6px;}
+  .side .contact a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 7px 7px 16px;border-radius:14px;font-size:16px;font-weight:500;transition:background .3s,color .3s,transform .5s cubic-bezier(.22,1,.36,1);}
+  .side .contact a i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-style:normal;transition:transform .6s cubic-bezier(.22,1,.36,1);}
+  .side .contact a i svg{width:16px;height:16px;}
+  .side .contact .mail{background:#1c3566;color:#fff;box-shadow:0 12px 28px -12px rgba(28,53,102,.7);}
+  .side .contact .mail i{background:#fff;color:#1c3566;}
+  .side .contact .ig{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+  .side .contact .ig i{background:var(--ink);color:#fff;}
+  .side .contact a:hover{transform:translateY(-1px);} .side .contact a:hover i{transform:rotate(-12deg);}
+  .side .contact .mail:hover{background:var(--ink);} .side .contact .ig:hover{background:var(--ink);color:#fff;} .side .contact .ig:hover i{background:#fff;color:var(--ink);}
+  .side .contact small{margin-top:6px;font-size:12px;color:var(--soft);}
 
   /* Dos columnas verticales que se reparten el ancho */
   .bands{position:fixed;left:var(--side);right:0;top:0;bottom:0;display:flex;flex-direction:row;gap:6px;padding:6px 6px 6px 0;}
@@ -43,44 +53,25 @@
   @view-transition{navigation:auto;}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;}
 
-  .switch{position:fixed;z-index:9;left:18px;bottom:44px;font:11px/1 ui-monospace,monospace;color:var(--soft);}
-  .switch a{padding:0 3px;} .switch a.on{color:var(--ink);text-decoration:underline;}
-
   @media (max-width:720px){
     body{overflow:auto;}
     .side{position:static;width:auto;}
     .bands{position:static;flex-direction:column;height:110svh;padding:0 6px 6px;}
-    .switch{position:static;padding:0 18px 18px;}
+    .side .logo{width:62%;}
   }
 </style>
 </head>
-<body data-page="home" data-slide=".side,.bands,.switch">
+<body data-page="home" data-slide=".side,.bands">
   <aside class="side">
-    <a class="brand" href="index.html">IRL Estudios</a>
-    <div>
-      <h3><a href="cursos.html" data-band="cursos">Cursos</a></h3>
-      <ul>
-        <li><a href="cursos.html#curso-iniciacion" data-band="cursos">Producción Iniciación</a></li>
-        <li><a href="cursos.html#curso-avanzada" data-band="cursos">Producción Avanzada</a></li>
-        <li><a href="cursos.html#curso-diseno" data-band="cursos">Diseño Sonoro</a></li>
-        <li><a href="cursos.html#curso-directo" data-band="cursos">Directo en Ableton</a></li>
-        <li><a href="cursos.html#opiniones" data-band="cursos">Opiniones</a></li>
-        <li><a href="inscripcion.html" data-band="cursos">Inscripción</a></li>
-      </ul>
+    <a class="logo" href="index.html" aria-label="IRL Estudios, inicio"><img src="assets/logo-irl.png" alt="Logo de IRL Estudios" width="640" height="474"></a>
+    <div class="name">IRL Estudios</div>
+    <div class="city">Madrid</div>
+    <p class="about">Escuela de sonido y estudio de grabación en Villaverde Alto. Enseñamos <b>producción musical, diseño sonoro y directo en Ableton</b> en grupos de 4 personas, y en el Estudio A grabamos y creamos música y sonido para artistas, marcas y audiovisual.</p>
+    <div class="contact">
+      <a class="mail" data-mail href="#"><span>Escríbenos</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i></a>
+      <a class="ig" href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener"><span>Instagram</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></i></a>
+      <small>@irl_estudios</small>
     </div>
-    <div>
-      <h3><a href="estudio.html" data-band="estudio">Estudio</a></h3>
-      <ul>
-        <li><a href="estudio.html#estudio-a" data-band="estudio">Estudio A</a></li>
-        <li><a href="estudio.html#trabajos" data-band="estudio">Publicidad y audiovisual</a></li>
-        <li><a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener" data-band="estudio">Podcast A-7</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Equipo</h3>
-      <ul><li><a href="turian-boy.html">turian boy</a></li></ul>
-    </div>
-    <div class="foot"><span>Madrid</span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a><a href="blog.html">Blog</a></div>
   </aside>
 
   <main class="bands">
@@ -94,10 +85,12 @@
     </a>
   </main>
 
-  <div class="switch">Propuesta <a href="propuesta-2.html">2</a><a href="propuesta-3.html">3</a><a href="propuesta-4.html">4</a><a href="index.html">5</a><a href="propuesta-6.html">6</a><a href="propuesta-7.html">7</a><a href="propuesta-8.html">8</a><a class="on" href="propuesta-9.html">9</a></div>
 
 <script src="irl-shell.js"></script>
 <script>
+  // Botón de correo (la dirección se compone aquí para no dejarla escrita tal cual)
+  document.querySelectorAll('[data-mail]').forEach(function(a){ a.href='mailto:'+'irlestudiosmadrid'+'@'+'gmail.com'; });
+
   // Al pasar por una columna se encienden sus enlaces en la barra lateral, y al revés
   var bands=document.querySelectorAll('.band'), links=document.querySelectorAll('.side a[data-band]');
   function lit(name){if(going) return; links.forEach(function(l){l.classList.toggle('lit',l.dataset.band===name);});
