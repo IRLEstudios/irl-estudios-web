@@ -110,8 +110,8 @@
   $('.layout').appendChild(view);
 
   var nav = document.createElement('div');
-  nav.innerHTML = '<div class="sidebar-sep"></div><div class="sidebar-section-label">Web nueva</div><button id="imgNavButton">🖼 Imágenes</button>';
-  $('.sidebar').appendChild(nav);
+  nav.innerHTML = '<div class="sidebar-section-label">Web nueva</div><button id="imgNavButton">🖼 Imágenes (portada, Cursos, Estudio)</button><div class="sidebar-sep"></div>';
+  $('.sidebar').insertBefore(nav, $('.sidebar').firstChild);
 
   function mostrar() {
     if (typeof hasUnsavedChanges === 'function' && hasUnsavedChanges() && !confirm('Tienes cambios sin guardar en esta página. ¿Seguro que quieres salir sin guardarlos?')) return;
@@ -122,6 +122,9 @@
     if (!cfg) cargar(); else pintar();
   }
   $('#imgNavButton').onclick = mostrar;
+  // Al entrar al admin se abre directamente esta sección.
+  var showApp0 = window.showApp;
+  window.showApp = function () { showApp0(); mostrar(); };
   // Al ir a otra sección del admin, se oculta esta (avisando si hay cambios).
   $('.sidebar').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.id === 'imgNavButton' || view.style.display === 'none') return;

@@ -227,6 +227,7 @@
   </div>
   <div class="layout">
     <div class="sidebar">
+      <div class="sidebar-section-label">Textos</div>
       <div id="pageList"></div>
       <div class="sidebar-sep"></div>
       <div class="sidebar-section-label">Inscripciones</div>
@@ -271,17 +272,10 @@
 </div>
 
 <script>
+// Web nueva: las páginas antiguas de portada, cursos, Estudio A, turian boy y publicidad
+// ya no existen (redirigen a Cursos/Estudio), así que no se editan aquí.
 var PAGES = [
-  { slug: 'home', label: 'Home' },
-  { slug: 'escuela-de-sonido', label: 'Escuela de Sonido' },
-  { slug: 'produccion-musical-avanzada', label: 'Producción Musical Avanzada' },
-  { slug: 'produccion-musical-iniciacion', label: 'Producción Musical Iniciación' },
-  { slug: 'diseno-sonoro-audiovisual', label: 'Diseño Sonoro para audiovisual' },
-  { slug: 'directo-en-ableton', label: 'Directo en Ableton' },
   { slug: 'opiniones', label: 'Opiniones de alumn@s' },
-  { slug: 'turian-boy', label: 'turian boy' },
-  { slug: 'estudio-a', label: 'Estudio A' },
-  { slug: 'publicidad-audiovisual', label: 'Publicidad y audiovisual' },
   { slug: 'inscripcion', label: 'Inscripción' },
   { slug: 'blog', label: 'Blog' },
   { slug: 'blog-efectos-de-audio', label: 'Blog · Efectos de audio' },
@@ -350,7 +344,7 @@ function loadPage(slug, btnEl) {
   if (btnEl) btnEl.classList.add('active');
   else {
     var idx = PAGES.findIndex(function (p) { return p.slug === slug; });
-    var btns = document.querySelectorAll('.sidebar button');
+    var btns = document.querySelectorAll('#pageList button');
     if (btns[idx]) btns[idx].classList.add('active');
   }
 
@@ -1540,6 +1534,6 @@ fetch('/api/session')
     }
   });
 </script>
-<script src="/admin/imagenes.js?v=1"></script>
+<script src="/admin/imagenes.js?v=2"></script>
 </body>
 </html>
