@@ -26,8 +26,8 @@
     'html.irl-ed-on [data-ed]{outline:1.5px dashed transparent;outline-offset:3px;border-radius:2px;cursor:text;transition:outline-color .12s}',
     'html.irl-ed-on [data-ed]:hover{outline-color:rgba(58,91,217,.75)}',
     'html.irl-ed-on [data-ed][contenteditable]{outline:2px solid #3a5bd9!important;background:rgba(58,91,217,.06)}',
-    'html.irl-ed-on img[data-im]{pointer-events:auto!important;cursor:pointer;transition:filter .15s,outline-color .15s;outline:3px solid transparent;outline-offset:-3px}',
-    'html.irl-ed-on img[data-im]:hover{filter:brightness(.82);outline-color:#3a5bd9}',
+    'html.irl-ed-on [data-im]{pointer-events:auto!important;cursor:pointer;transition:filter .15s,outline-color .15s;outline:3px solid transparent;outline-offset:-3px}',
+    'html.irl-ed-on [data-im]:hover{filter:brightness(.82);outline-color:#3a5bd9}',
     'html.irl-ed-on [data-eh]{outline:1.5px dashed rgba(58,91,217,.6);outline-offset:2px}',
     '#irl-ed-bar{position:fixed;z-index:2147483646;display:none;gap:2px;background:#232323;border-radius:8px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 12px/1 ui-monospace,Menlo,monospace}',
     '#irl-ed-bar button{all:unset;cursor:pointer;color:#eaeaea;padding:6px 8px;border-radius:5px;white-space:nowrap}',
@@ -45,6 +45,8 @@
     var t = activo.getAttribute('data-et') || 'rich', li = activo.closest('[data-li]'), h = '';
     if (t !== 'line') h += '<button data-c="bold" title="Negrita"><b>N</b></button><button data-c="italic" title="Cursiva"><i>C</i></button><button data-c="link" title="Enlace">🔗</button>';
     if (t === 'block') h += '<button data-c="insertUnorderedList" title="Lista">• Lista</button>';
+    var lk = activo.closest('[data-lk]');
+    if (lk) lk.getAttribute('data-lk').split('|').forEach(function (x) { var k = x.indexOf(':'); h += (h ? '<i class="s"></i>' : '') + '<button data-k="' + x.slice(0, k) + '" title="Cambiar la dirección">' + x.slice(k + 1) + '</button>'; });
     if (li) h += (h ? '<i class="s"></i>' : '') + '<button data-l="up" title="Mover antes">↑</button><button data-l="down" title="Mover después">↓</button><button data-l="add" title="Añadir otro debajo">＋</button><button data-l="del" title="Quitar">✕</button>';
     h += '<i class="s"></i><button data-c="fin" title="Terminar (Esc)">Listo</button>';
     bar.innerHTML = h; if (!bar.parentNode) document.body.appendChild(bar);
@@ -56,6 +58,11 @@
   bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !activo) return; e.stopPropagation();
+    if (b.dataset.k) {
+      var u = prompt(b.textContent.replace(/^\S+\s/, '') + ': pega la dirección (https://…). Déjalo vacío para quitarla.', A.valor(b.dataset.k) || '');
+      if (u !== null) { terminar(); A.enlace(b.dataset.k, u.trim()); }
+      return;
+    }
     if (b.dataset.l) { var li = activo.closest('[data-li]').getAttribute('data-li'); terminar(); A.lista(li, b.dataset.l); return; }
     var c = b.dataset.c;
     if (c === 'fin') { terminar(); return; }
@@ -94,6 +101,7 @@
     if (!activo) return;
     var t = activo.getAttribute('data-et');
     if (e.key === 'Escape') { e.preventDefault(); terminar(); return; }
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); var rg = document.createRange(); rg.selectNodeContents(activo); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); return; }
     if (e.key === 'Enter' && t === 'line') { e.preventDefault(); terminar(); return; }
     if (e.key === 'Enter' && t !== 'block') { e.preventDefault(); document.execCommand('insertLineBreak'); }
     e.stopPropagation();
@@ -142,7 +150,7 @@
       if (activo && activo.contains(e.target)) { e.stopPropagation(); e.stopImmediatePropagation(); if (e.target.closest('a')) e.preventDefault(); return; }
       var t = e.target.closest('[data-ed]');
       if (t) { parar(e); empezar(t, e); return; }
-      var im = e.target.closest('img[data-im]');
+      var im = e.target.closest('[data-im]');
       if (im) { parar(e); terminar(); var r = im.getBoundingClientRect(); A.imagen(im.getAttribute('data-im'), { x: r.left, y: r.top, w: r.width, h: r.height }); return; }
       var lk = e.target.closest('[data-eh]');
       if (lk) {
@@ -152,6 +160,7 @@
         return;
       }
       if (activo) terminar();
+      if (e.target.closest('[data-song],[data-spot]')) { parar(e); return; }
     }
     // En los dos modos: los enlaces a otras páginas de la web siguen dentro del editor.
     var a = e.target.closest('a[href]');
@@ -162,7 +171,9 @@
   }, true);
   // Que arrastrar o pulsar sobre textos en edición no active los gestos de la página.
   ['pointerdown', 'mousedown'].forEach(function (ev) {
-    window.addEventListener(ev, function (e) { if (A.modo() === 'editar' && (bar.contains(e.target) || e.target.closest('[data-ed],img[data-im]'))) e.stopPropagation(); }, true);
+    window.addEventListener(ev, function (e) { if (A.modo() === 'editar' && (bar.contains(e.target) || e.target.closest('[data-ed],[data-im]'))) e.stopPropagation(); }, true);
   });
+  // En modo editar, canciones y spots no suenan al pasar el ratón ni se abren al pulsar.
+  window.addEventListener('mouseenter', function (e) { if (A.modo() === 'editar' && e.target.closest && e.target.closest('[data-song],[data-spot]')) e.stopPropagation(); }, true);
   A.listo(location.pathname + location.search + location.hash);
 })();

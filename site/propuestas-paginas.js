@@ -60,13 +60,13 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   };
 
   /* Spots: el elemento lleva data-i (índice en WORKS); la vista previa va dentro de 'ph' */
-  function yt(u){ var m=u.match(/(?:v=|youtu\.be\/)([\w-]{11})/); return m?m[1]:null; }
-  P.kind=function(u){ return /\.mp4/.test(u)?'mp4':yt(u)?'yt':'link'; };
+  function yt(u){ var m=(u||'').match(/(?:v=|youtu\.be\/)([\w-]{11})/); return m?m[1]:null; }
+  P.kind=function(u){ return !u?'none':/\.mp4/.test(u)?'mp4':yt(u)?'yt':'link'; };
   P.spot=function(el,phSel){
     var w=D.WORKS[+el.dataset.i], k=P.kind(w.src), ph=typeof phSel==='string'?el.querySelector(phSel):(phSel||el);
     function ready(m){ m.style.opacity=1; el.classList.remove('loading'); }
     function preview(){
-      if(k==='link'||playing===el) return; P.stop(); playing=el; el.classList.add('playing','loading'); var m;
+      if(k==='link'||k==='none'||playing===el) return; P.stop(); playing=el; el.classList.add('playing','loading'); var m;
       if(k==='mp4'){ m=document.createElement('video'); m.className='irl-live'; m.playsInline=true; m.preload='auto';
         // vista previa: clip ligero de 10 s sacado de la mitad (w.v); si no hay, el vídeo entero desde la mitad
         m.src=w.v||w.src;
@@ -101,7 +101,7 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
 
   var modal;
   P.open=function(w){
-    var k=P.kind(w.src); if(k==='link'){ window.open(w.src,'_blank','noopener'); return; }
+    var k=P.kind(w.src); if(k==='none') return; if(k==='link'){ window.open(w.src,'_blank','noopener'); return; }
     P.stop();
     if(!modal){ modal=document.createElement('div'); modal.className='irl-modal';
       modal.innerHTML='<span class="ttl"></span><button class="x">Cerrar ×</button><div class="box"></div>'; document.body.appendChild(modal);

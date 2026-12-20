@@ -43,7 +43,7 @@
   function botones() { var s = !!sucio(); $('#vxSave').disabled = !s; $('#vxDiscard').disabled = !s; if (s && !/Guardando/.test($('#vxStatus').textContent)) estado('Cambios sin guardar'); }
   function tip() {
     $('#vxTip').innerHTML = modoAct === 'editar'
-      ? 'Pulsa cualquier texto para escribir (Esc o «Listo» para terminar) o una foto para cambiarla o encuadrarla. En las listas aparecen ↑ ↓ ＋ ✕. Para abrir una ficha o un desplegable pulsa fuera del texto, o cambia a <b>Navegar</b>.'
+      ? 'Pulsa cualquier texto para escribir (Esc o «Listo» para terminar) o una foto para cambiarla o encuadrarla. En las listas aparecen ↑ ↓ ＋ ✕; en canciones y spots, al pulsar el título salen también los botones del audio o del vídeo. Para abrir una ficha o un desplegable pulsa fuera del texto, o cambia a <b>Navegar</b>.'
       : 'Modo navegar: la web funciona como la verán los visitantes. Vuelve a <b>Editar</b> para cambiar textos y fotos.';
   }
   function pintarBarra() {
@@ -101,6 +101,9 @@
   function coger(raiz, path) { var p = partes(path), o = raiz; for (var i = 0; i < p.length; i++) { if (o == null) return undefined; o = o[p[i]]; } return o; }
   function vacio(m) {
     if (typeof m === 'string') return 'Nuevo texto';
+    if (m && typeof m === 'object' && !Array.isArray(m)) {
+      var o = {}; Object.keys(m).forEach(function (k) { o[k] = /^(p|src|v|img|href|d)$/.test(k) ? null : vacio(m[k]); }); return o;
+    }
     if (Array.isArray(m)) return m.length ? [vacio(m[0])].concat(m.length > 1 && typeof m[1] === 'string' ? [''] : []) : [];
     if (m && typeof m === 'object') { var o = {}; Object.keys(m).forEach(function (k) { o[k] = vacio(m[k]); }); return o; }
     return m;
@@ -114,6 +117,8 @@
     normalBloque: function (h) { return IRLTxtUI.normalBloque(h); },
     listo: function (u) { urlAct = limpia(u); pintarBarra(); },
     texto: function (path, v) { poner(IRLTxtUI.cfg(), path, v); borradores(); botones(); },
+    valor: function (path) { return coger(IRLTxtUI.cfg(), path); },
+    enlace: function (path, v) { poner(IRLTxtUI.cfg(), path, v || null); botones(); recargar(); },
     lista: function (liPath, op) {
       var p = partes(liPath), i = p.pop(), arr = coger(IRLTxtUI.cfg(), p.join('.'));
       if (!Array.isArray(arr)) return;
@@ -125,6 +130,7 @@
       botones(); recargar();
     },
     imagen: function (slot, r) {
+      if (slot.indexOf('txt:') === 0) return imagenTxt(slot.slice(4), r);
       var cfg = IRLImgUI.cfg(), p = slot.split('.'), lista = p.length > 1, i = lista ? +p[1] : -1;
       var src = lista ? cfg[p[0]][i] : cfg[slot];
       var fr = $('#vxFrame').getBoundingClientRect();
@@ -155,6 +161,29 @@
     }
   };
 
+  // Portadas de canciones y spots: se guardan con los textos (canciones.N.img / spots.N.p).
+  function imagenTxt(path, r) {
+    var actual = coger(IRLTxtUI.cfg(), path), fr = $('#vxFrame').getBoundingClientRect();
+    var pop = document.createElement('div'); pop.className = 'vx-pop';
+    var ops = [['cambiar', 'Elegir de la biblioteca…'], ['url', 'Pegar dirección de imagen…']];
+    if (actual) ops.push(['enc', 'Encuadre…'], ['quitar', '✕ Quitar portada']);
+    pop.innerHTML = '<b>Portada</b>' + ops.map(function (o) { return '<button data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+    document.body.appendChild(pop);
+    pop.style.left = Math.min(innerWidth - pop.offsetWidth - 8, Math.max(8, fr.left + r.x + Math.min(r.w / 2, 40))) + 'px';
+    pop.style.top = Math.min(innerHeight - pop.offsetHeight - 8, Math.max(8, fr.top + r.y + Math.min(r.h / 2, 40))) + 'px';
+    function fuera(e) { if (!pop.contains(e.target)) cerrar(); }
+    function cerrar() { pop.remove(); document.removeEventListener('mousedown', fuera, true); }
+    setTimeout(function () { document.addEventListener('mousedown', fuera, true); }, 0);
+    function poner2(v) { poner(IRLTxtUI.cfg(), path, v); botones(); recargar(); }
+    pop.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; cerrar();
+      if (b.dataset.o === 'cambiar') IRLImgUI.elegir({ multiple: false, actual: actual ? [actual] : [] }, function (sel) { poner2(sel[0]); });
+      else if (b.dataset.o === 'url') { var u = prompt('Dirección de la imagen (https://…):', actual || ''); if (u !== null && u.trim()) poner2(u.trim()); }
+      else if (b.dataset.o === 'enc') IRLImgUI.encuadre(actual, function () { botones(); recargar(); });
+      else if (b.dataset.o === 'quitar') { if (confirm('¿Quitar la portada? Se verá el título en su lugar.')) poner2(null); }
+    };
+  }
+
   // ---------- Mostrar / ocultar ----------
   function mostrar() {
     if (typeof hasUnsavedChanges === 'function' && hasUnsavedChanges() && !confirm('Tienes cambios sin guardar en esta página. ¿Seguro que quieres salir sin guardarlos?')) return;
@@ -175,6 +204,8 @@
   // Al entrar al admin se abre el editor visual.
   var showApp0 = window.showApp;
   window.showApp = function () { showApp0(); setTimeout(mostrar, 0); };
+  // Si la sesión ya se comprobó antes de cargar este archivo, se abre ahora.
+  if (document.getElementById('app').style.display === 'flex') setTimeout(mostrar, 0);
 
   $('#vxSave').onclick = function () {
     var b = this; b.disabled = true; estado('Guardando…');

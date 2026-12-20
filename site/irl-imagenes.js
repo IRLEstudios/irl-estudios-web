@@ -37,6 +37,8 @@
     if(T.faq&&T.faq.length) D.FAQ=T.faq;
     if(T.opiniones&&T.opiniones.length) D.OPINIONES=T.opiniones;
     if(T.equipo&&T.equipo.length) D.EQUIP=T.equipo;
+    if(T.canciones&&T.canciones.length) D.SONGS=T.canciones;
+    if(T.spots&&T.spots.length) D.WORKS=T.spots;
   }
   var H=T.html||{};
   function textos(root){
@@ -62,7 +64,7 @@
   function scan(root){ textos(root); slots(root); (root.querySelectorAll?root:document).querySelectorAll('img').forEach(frame); if(root.tagName==='IMG') frame(root); }
   window.IRLIMGapply=function(){ scan(document); };
   // Dentro del editor visual del admin (?editar) se carga la capa de edición.
-  if(/[?&]editar/.test(location.search)&&!document.getElementById('irl-editor')){ var s=document.createElement('script'); s.id='irl-editor'; s.src='/irl-editor.js?v=2'; (document.head||document.documentElement).appendChild(s); }
+  if(/[?&]editar/.test(location.search)&&!document.getElementById('irl-editor')){ var s=document.createElement('script'); s.id='irl-editor'; s.src='/irl-editor.js?v=4'; (document.head||document.documentElement).appendChild(s); }
   scan(document);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ scan(document); });
   new MutationObserver(function(ms){ ms.forEach(function(m){
