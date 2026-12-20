@@ -28,17 +28,6 @@
   .line .go{text-align:right;color:var(--ink);font-size:18px;line-height:1;transition:transform .6s var(--ease)} .item.on .line .go{transform:rotate(45deg)}
   .item .unfold{margin:0 calc(var(--g)*-1)}
 
-  /* opiniones: foto del estudio a la izquierda, opinión grande a la derecha; cambian juntas */
-  .ops{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:0 var(--g)}
-  .ops .ph{position:relative;height:min(70svh,640px);overflow:hidden}
-  .ops .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s,transform 6s linear;transform:scale(1.04)}
-  .ops .ph img.on{opacity:1;transform:scale(1)}
-  .ops .ph .lab{left:var(--pad);top:16px;font-size:clamp(22px,2vw,32px)}
-  .ops .tx{display:flex;flex-direction:column;justify-content:space-between;padding:16px var(--pad) 14px;background:var(--card)}
-  .ops .q{font-size:clamp(22px,2.2vw,36px);line-height:1.15;letter-spacing:-.03em;font-weight:500;transition:opacity .5s}
-  .ops .who{color:var(--soft);margin-top:20px}
-  .ops .nav{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
-  .ops .nav button:hover{color:var(--accent)}
 
   @media (max-width:900px){
     .line{grid-template-columns:30px 1fr 1fr 30px}.line .du,.line .fo{display:none}
@@ -64,11 +53,7 @@
 
     <section id="opiniones">
       <div class="head"><h2>Opiniones de alumn@s</h2><p>★★★★★ 5,0 en Google<br>7 reseñas</p></div>
-      <div class="ops">
-        <div class="ph" id="oph"><span class="lab" id="olab">Estudio A</span></div>
-        <div class="tx"><div><p class="q" id="q"></p><p class="who" id="who"></p></div>
-          <div class="nav"><span class="soft" id="opn"></span><span><button id="op">← Anterior</button> &nbsp; <button id="on">Siguiente →</button></span></div></div>
-      </div>
+      <div id="opw"></div>
     </section>
 
     <section id="preguntas">
@@ -102,13 +87,7 @@
     if(e.target.closest('.unfold')) return; var it=e.target.closest('.item'); if(it) toggle(it); });
   var m=location.hash.match(/^#curso-(\w+)/); if(m&&document.getElementById('curso-'+m[1])) toggle(document.getElementById('curso-'+m[1]),true);
 
-  // opiniones con foto del estudio que cambia a la vez
-  var ph=document.getElementById('oph'), imgs=D.GALLERY.slice(0,8).map(function(s,i){ var im=document.createElement('img'); im.src=s; im.alt=''; if(i) im.loading='lazy'; ph.insertBefore(im,ph.firstChild); return im; });
-  var oi=0,q=document.getElementById('q'),who=document.getElementById('who'),opn=document.getElementById('opn');
-  function op(d){ oi=(oi+d+D.OPINIONES.length)%D.OPINIONES.length; var o=D.OPINIONES[oi]; q.style.opacity=0;
-    imgs.forEach(function(im,j){ im.classList.toggle('on',j===oi%imgs.length); });
-    setTimeout(function(){ q.textContent='“'+o.text[0]+'”'; who.textContent=o.name+' · Curso '+o.curso; opn.textContent=P.pad(oi+1)+' / '+P.pad(D.OPINIONES.length); q.style.opacity=1; },d?300:0); }
-  op(0); document.getElementById('op').onclick=function(){op(-1);}; document.getElementById('on').onclick=function(){op(1);};
+  document.getElementById('opw').outerHTML=P.OPHTML; P.opinions([0,6,9]);
 
   P.faq2(document.getElementById('faq'),document.getElementById('pane'));
   P.float(); P.mail();

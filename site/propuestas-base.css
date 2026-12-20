@@ -85,3 +85,14 @@ html.embed .big.float{display:none}
   .footer{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* opiniones en scroll lateral */
+.optrack{display:flex;gap:var(--g);overflow-x:auto;padding:0 var(--g);scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;user-select:none}
+.optrack::-webkit-scrollbar{display:none}
+.optrack.drag{cursor:grabbing;scroll-snap-type:none}
+.opc{flex:0 0 clamp(300px,var(--w,380px),560px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:340px;padding:16px var(--pad) 14px;background:var(--card)}
+.opc p{font-size:clamp(17px,1.3vw,20px);line-height:1.32;letter-spacing:-.015em}.opc p+p{margin-top:.6em}
+.opc footer{display:flex;justify-content:space-between;gap:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--soft)}.opc footer b{color:var(--ink);font-weight:500}
+.opc.ph{flex:0 0 clamp(220px,20vw,300px);padding:0;position:relative;overflow:hidden}.opc.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.opctl{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 0;color:var(--soft)}.opctl button{color:var(--ink)}.opctl button:hover{color:var(--accent)}
+@media (max-width:900px){.opc{flex-basis:84vw;min-height:0}.opc.ph{flex-basis:60vw;min-height:300px}}

@@ -148,6 +148,25 @@ _D.SONGS=[{"t": "1 por si volvemos a vernos", "a": "Farga", "p": null, "img": nu
   };
   P.float=function(){ var bf=document.getElementById('bigFloat'), bt=document.getElementById('bigTop'); if(!bf||!bt) return;
     new IntersectionObserver(function(es){ bf.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0); }).observe(bt); };
+  // opiniones en scroll lateral (como la página actual): tarjetas con el ancho según lo largo del texto,
+  // con fotos del estudio intercaladas; se arrastra con el ratón, con el trackpad o con los botones
+  P.OPHTML='<div class="optrack" id="optrack"></div><div class="opctl"><span id="opcount"></span><span><button id="opprev">← Anterior</button> &nbsp; <button id="opnext">Siguiente →</button></span></div>';
+  P.opinions=function(pics){ var tr=document.getElementById('optrack'); if(!tr) return; pics=pics||[1,6,9]; var h=[];
+    D.OPINIONES.forEach(function(o,i){ var len=o.text.join(' ').length;
+      h.push('<article class="opc" style="--w:'+Math.round(len*1.05)+'px"><div>'+o.text.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</div><footer><b>'+esc(o.name)+'</b><span>Curso '+esc(o.curso)+'</span></footer></article>');
+      if(i%2===1&&pics.length) h.push('<div class="opc ph"><img src="'+D.GALLERY[pics[((i-1)/2)%pics.length]]+'" alt="" loading="lazy"></div>'); });
+    tr.innerHTML=h.join('');
+    function step(d){ var c=tr.querySelector('.opc'); tr.scrollBy({left:d*Math.max(c.offsetWidth+6,tr.clientWidth*.6),behavior:'smooth'}); }
+    document.getElementById('opprev').onclick=function(){step(-1);}; document.getElementById('opnext').onclick=function(){step(1);};
+    var cnt=document.getElementById('opcount'); function upd(){ var m=tr.scrollWidth-tr.clientWidth; cnt.innerHTML='<i style="display:block;width:120px;height:2px;background:var(--line);position:relative"><i style="position:absolute;left:0;top:0;height:2px;background:var(--ink);width:'+Math.max(12,Math.round((m?tr.scrollLeft/m:0)*100))+'%"></i></i>'; }
+    tr.addEventListener('scroll',upd,{passive:true}); upd();
+    // arrastrar con el ratón
+    var down=false,x0=0,l0=0,moved=false;
+    tr.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; down=true; moved=false; x0=e.clientX; l0=tr.scrollLeft; tr.classList.add('drag'); });
+    addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-x0; if(Math.abs(dx)>4) moved=true; tr.scrollLeft=l0-dx; });
+    addEventListener('pointerup',function(){ if(!down) return; down=false; tr.classList.remove('drag'); });
+    tr.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); } },true);
+  };
   P.BIG='<b>Inscríbete <i>→</i></b><span>Próxima convocatoria · febrero 2027</span>';
   P.mail();
 })();
