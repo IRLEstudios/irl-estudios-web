@@ -174,7 +174,7 @@ _D.SONGS=[{"t": "por si volvemos a vernos", "a": "Farga", "p": "https://audio-ss
     var pasado=false, pie=false; function upd(){ bf.classList.toggle('show',pasado&&!pie); }
     new IntersectionObserver(function(es){ pasado=!es[0].isIntersecting&&es[0].boundingClientRect.top<0; upd(); }).observe(bt);
     // al llegar al pie se aparta, para no tapar la dirección y los enlaces
-    if(ft) new IntersectionObserver(function(es){ pie=es[0].isIntersecting; upd(); }).observe(ft); };
+    var vis={}; [ft,document.getElementById('bigEnd')].forEach(function(el,k){ if(el) new IntersectionObserver(function(es){ vis[k]=es[0].isIntersecting; pie=!!(vis[0]||vis[1]); upd(); }).observe(el); }); };
   // piezas sueltas de la ficha, para que cada propuesta las monte a su manera
   P.parts=function(c){ var i=D.COURSES.indexOf(c), n=D.COURSES.length;
     var B='cursos.'+c.id+'.';

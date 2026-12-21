@@ -26,7 +26,6 @@
     ['e_pub_h', 'Subtítulo de publicidad y audiovisual', 'line'], ['e_pub_p2', 'Texto de publicidad y audiovisual', 'rich'],
     ['e_eqh_h', 'Título «Equipo humano»', 'line'], ['e_eqh_p', 'Texto junto al título', 'rich'],
     ['e_tb_n', 'Nombre', 'line'], ['e_tb_role', 'Cargo', 'line'], ['e_tb_bio', 'Biografía de turian boy', 'block'],
-    ['e_join', 'Frase final antes del correo', 'rich']
   ];
 
   var cfg = null, original = '', pest = 'general', curso = 'iniciacion', previaT = null;

@@ -29,7 +29,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <link rel="expect" href="#estudio-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="propuestas-base.css?v=8">
-<link rel="stylesheet" href="estudio-props.css?v=8">
+<link rel="stylesheet" href="estudio-props.css?v=9">
 <style>
   /* Estudio: versión «Scroll lateral» elegida (20/12/2026) */
   .big{min-width:0;max-width:300px;gap:10px;padding:12px 14px;border-radius:13px}
@@ -98,7 +98,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
       </div>
     </section>
 
-    <div class="join"><p data-txt="e_join">Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto.</p><a data-mail></a></div>
+    <div class="join"><a class="big" id="bigEnd" data-mail data-contact="Producir mis canciones" href="#"></a></div>
     <footer class="footer">
       <div class="row"><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a> · <a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></div>
       <div class="word"><img src="assets/logo-irl-blanco.png" alt="IRL Estudios" width="640" height="474" loading="lazy"></div>
@@ -108,7 +108,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=22"></script>
+<script src="propuestas-paginas.js?v=23"></script>
 <script src="/api/imagenes"></script>
 <script src="irl-imagenes.js?v=11"></script>
 <script src="irl-shell.js?v=8"></script>
@@ -117,7 +117,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <script>
   var P=IRLP, D=P.D, esc=P.esc, G=D.GALLERY;
   var BIG=P.BIGE||'<b>Produce tus canciones con turian boy <i>→</i></b><span>Escríbenos y hablamos</span>';
-  document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=BIG;
+  document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=document.getElementById('bigEnd').innerHTML=BIG;
 
   // equipo disponible (desplegable)
   document.getElementById('eq').innerHTML='<div class="eq">'+D.EQUIP.map(function(c,g){ var Q='equipo.'+g; return '<div data-li="'+Q+'"><h4'+P.E(Q+'.h','line')+'>'+esc(c.h)+'</h4><ul>'+c.items.map(function(i,j){ var R=Q+'.items.'+j; return '<li data-li="'+R+'">'+P.X(R+'.0',esc(i[0]),'line')+(i[1]?' <span>· '+P.X(R+'.1',esc(i[1]),'line')+'</span>':'')+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
