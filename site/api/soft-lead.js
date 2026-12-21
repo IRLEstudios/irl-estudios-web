@@ -1,6 +1,7 @@
 const { put } = require('@vercel/blob');
 const { sendLeadNotification } = require('./_notify');
 const { IS_PREVIEW, blobPath } = require('./_env');
+const E = require('./_email');
 
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'IRL Estudios <inscripciones@irlestudios.com>';
 const RESEND_REPLY_TO = process.env.RESEND_REPLY_TO || 'irlestudiosmadrid@gmail.com';
@@ -41,7 +42,7 @@ async function sendWelcomeEmail(lead) {
   const duracion = escapeHtml(info.duracion);
 
   const bullets = [
-    'Nuestros cursos son 100% presenciales desde el estudio (puedes ver algunas imágenes aquí: https://irlestudios.com/estudio-a.html) para aplicar lo aprendido de forma práctica desde el primer día.',
+    'Nuestros cursos son 100% presenciales desde el estudio (puedes ver algunas imágenes aquí: https://irlestudios.com/estudio.html) para aplicar lo aprendido de forma práctica desde el primer día.',
     'Los grupos son reducidos, de 4 personas, para poder adaptarnos a las necesidades y objetivos de cada alumno.',
     `${info.duracion}.`,
   ];
@@ -57,70 +58,27 @@ async function sendWelcomeEmail(lead) {
     bullets.map((b) => `- ${b}`).join('\n') + '\n\n' +
     extraText +
     `Si tienes cualquier duda —sobre el nivel que hace falta, horarios, o lo que sea— puedes responder directamente a este email, lo leo yo mismo.\n\n` +
-    `¡Nos vemos en el estudio!\nAlex — Turian Boy\nIRL Estudios`;
+    `¡Nos vemos en el estudio!\nAlex · turian boy\nIRL Estudios`;
 
-  const bodyFont = "font-family:-apple-system,Helvetica,Arial,sans-serif;";
-  const monoFont = "font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,monospace;";
-  const linkStyle = 'color:#232323;text-decoration:underline;';
-
-  const bulletsHtml = [
-    `Nuestros cursos son 100% presenciales desde el estudio (puedes ver algunas imágenes <a href="https://irlestudios.com/estudio-a.html" style="${linkStyle}">aquí</a>) para aplicar lo aprendido de forma práctica desde el primer día.`,
-    `Los grupos son reducidos, de 4 personas, para poder adaptarnos a las necesidades y objetivos de cada alumno.`,
-    `${duracion}.`,
-  ]
-    .map(
-      (b) =>
-        `<tr><td valign="top" style="padding:0 8px 12px 0;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">•</td>` +
-        `<td style="padding:0 0 12px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">${b}</td></tr>`
-    )
-    .join('');
-
-  const extraHtml = info.esProduccion
-    ? `<p style="margin:0 0 16px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Grabé un vídeo corto contándote cómo son las clases y haciendo un pequeño adelanto de un beat, para que le eches un vistazo antes de decidir:</p>` +
-      `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">` +
-      `<tr><td style="background:#232323;border-radius:9px;">` +
-      `<a href="https://youtu.be/zmW5EDQQwds" style="display:inline-block;padding:13px 22px;${bodyFont}font-size:14px;font-weight:700;letter-spacing:0.02em;color:#eaeaea;text-decoration:none;">Ver la clase de muestra</a>` +
-      `</td></tr></table>` +
-      `<p style="margin:0 0 20px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Te adjunto también la guía` +
-      ` <a href="https://irlestudios.com/assets/blog/guia-detectar-tonalidad.pdf" style="${linkStyle}">"Cómo detectar la tonalidad de una canción"</a>` +
-      ` — otro adelanto de cómo trabajamos. Y te invito a echarle un vistazo a nuestro <a href="https://irlestudios.com/blog.html" style="${linkStyle}">blog</a>,` +
-      ` donde ya vamos dando algunas pinceladas de los temas que profundizamos en clase.</p>`
-    : `<p style="margin:0 0 20px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Te invito también a echarle un vistazo a nuestro` +
-      ` <a href="https://irlestudios.com/blog.html" style="${linkStyle}">blog</a>, donde ya vamos dando algunas pinceladas de los temas que profundizamos en clase.</p>`;
-
-  const html =
-    `<div style="display:none;max-height:0;overflow:hidden;">Sin compromiso — solo para que le eches un vistazo con calma.</div>` +
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000;padding:32px 16px;">` +
-    `<tr><td align="center">` +
-    `<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">` +
-
-    `<tr><td align="center" style="padding-bottom:22px;">` +
-    `<img src="https://irlestudios.com/assets/logo-tag.png" alt="IRL Estudios" width="140" style="display:block;width:140px;">` +
-    `</td></tr>` +
-
-    `<tr><td style="background:#eaeaea;border-radius:14px;padding:32px 30px;">` +
-    `<p style="margin:0 0 16px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Hola ${nombre},</p>` +
-    `<p style="margin:0 0 20px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Gracias por interesarte en` +
-    ` <span style="display:inline-block;background:rgba(0,0,0,0.6);color:#eaeaea;${monoFont}font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;border-radius:6px;padding:4px 9px;">${curso}</span>` +
-    ` en IRL Estudios. No hace falta que decidas nada todavía — te dejo por aquí lo esencial para que le eches un ojo con calma:</p>` +
-
-    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">${bulletsHtml}</table>` +
-
-    extraHtml +
-
-    `<div style="border-top:1px solid rgba(0,0,0,0.15);margin:0 0 20px;"></div>` +
-
-    `<p style="margin:0;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Si tienes cualquier duda —sobre el nivel que hace falta, horarios, o lo que sea— puedes responder directamente a este email, lo leo yo mismo.</p>` +
-    `<p style="margin:20px 0 0;${bodyFont}font-size:15px;line-height:1.4;color:#232323;">¡Nos vemos en el estudio!<br>Alex — Turian Boy<br>IRL Estudios</p>` +
-    `</td></tr>` +
-
-    `<tr><td align="center" style="padding-top:22px;">` +
-    `<p style="margin:0;${monoFont}font-size:11px;color:rgba(255,255,255,0.4);">IRL Estudios · Madrid</p>` +
-    `</td></tr>` +
-
-    `</table>` +
-    `</td></tr>` +
-    `</table>`;
+  const html = E.layout({
+    preheader: 'Sin compromiso, solo para que le eches un vistazo con calma.',
+    title: `Hola ${nombre}`,
+    body:
+      E.p(`Gracias por interesarte en <strong style="font-weight:600;">${curso}</strong> en IRL Estudios. No hace falta que decidas nada todavía: te dejo por aquí lo esencial para que le eches un ojo con calma.`) +
+      E.list([
+        `Cursos 100% presenciales en el ${E.link(E.SITE + '/estudio.html', 'Estudio A')}, para aplicar lo aprendido de forma práctica desde el primer día.`,
+        'Grupos reducidos de 4 personas, para adaptarnos a las necesidades y objetivos de cada alumno.',
+        `${duracion}.`,
+      ]) +
+      (info.esProduccion
+        ? E.p('Grabé un vídeo corto contándote cómo son las clases y haciendo un pequeño adelanto de un beat:') +
+          E.button('https://youtu.be/zmW5EDQQwds', 'Ver la clase de muestra') +
+          E.p(`Te dejo también la guía ${E.link(E.SITE + '/assets/blog/guia-detectar-tonalidad.pdf', 'Cómo detectar la tonalidad de una canción')}, otro adelanto de cómo trabajamos, y el ${E.link(E.SITE + '/blog.html', 'blog')}, donde vamos dando pinceladas de lo que profundizamos en clase.`)
+        : E.p(`Te invito también a echarle un vistazo al ${E.link(E.SITE + '/blog.html', 'blog')}, donde vamos dando pinceladas de lo que profundizamos en clase.`) +
+          E.button(E.SITE + '/cursos.html', 'Ver los cursos')) +
+      E.small('Si tienes cualquier duda (el nivel que hace falta, horarios o lo que sea), responde directamente a este email: lo leo yo mismo.') +
+      E.p('Nos vemos en el estudio,<br>Alex · turian boy<br><span style="color:#8a8a86;">IRL Estudios</span>', 'margin-top:26px;'),
+  });
 
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -133,7 +91,7 @@ async function sendWelcomeEmail(lead) {
         from: RESEND_FROM_EMAIL,
         to: [lead.email],
         reply_to: RESEND_REPLY_TO,
-        subject: `Aquí tienes lo que buscabas sobre ${lead.curso} 🎧`,
+        subject: `Aquí tienes lo que buscabas sobre ${lead.curso}`,
         html,
         text,
       }),

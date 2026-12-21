@@ -1,6 +1,7 @@
 // Aviso por email a la propia escuela cuando entra un lead (completo o suave).
 // Comparte cuenta y remitente de Resend con la confirmación que recibe el alumno.
 const { IS_PREVIEW } = require('./_env');
+const E = require('./_email');
 
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'IRL Estudios <inscripciones@irlestudios.com>';
 const NOTIFY_EMAIL = process.env.RESEND_NOTIFY_EMAIL || 'irlestudiosmadrid@gmail.com';
@@ -41,18 +42,10 @@ async function sendLeadNotification(lead) {
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
 
-  const rowsHtml = rows
-    .map(
-      ([k, v]) =>
-        `<tr><td style="font-weight:700;vertical-align:top;padding:4px 10px 4px 0;white-space:nowrap;">${escapeHtml(k)}</td><td style="padding:4px 0;">${escapeHtml(v)}</td></tr>`
-    )
-    .join('');
-
-  const html =
-    `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:14px;color:#232323;">` +
-    `<p style="margin:0 0 14px;font-weight:700;font-size:17px;">${esCompleto ? '📋 Nueva inscripción' : '✉️ Nuevo lead suave'}</p>` +
-    `<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${rowsHtml}</table>` +
-    `</div>`;
+  const html = E.layout({
+    title: esCompleto ? 'Nueva inscripción' : 'Nuevo lead suave',
+    body: E.rows(rows) + E.small(`Responde a ${E.esc(lead.email)} para escribir a ${E.esc(lead.nombre)}.`),
+  });
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

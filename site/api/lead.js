@@ -2,6 +2,7 @@ const { put } = require('@vercel/blob');
 const crypto = require('crypto');
 const { sendLeadNotification } = require('./_notify');
 const { IS_PREVIEW, blobPath } = require('./_env');
+const E = require('./_email');
 
 const REQUIRED_FIELDS = ['email', 'curso', 'horario', 'nombre', 'telefono', 'dni', 'autonomo'];
 const META_PIXEL_ID = '1683598329599658';
@@ -37,45 +38,19 @@ async function sendConfirmationEmail(lead) {
     `Cualquier duda puedes responder a este mail.\n\n` +
     `Alex`;
 
-  const bodyFont = "font-family:-apple-system,Helvetica,Arial,sans-serif;";
-  const monoFont = "font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,monospace;";
-
-  const html =
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000;padding:32px 16px;">` +
-    `<tr><td align="center">` +
-    `<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">` +
-
-    // Logo sobre fondo negro, como en la web.
-    `<tr><td align="center" style="padding-bottom:22px;">` +
-    `<img src="https://irlestudios.com/assets/logo-tag.png" alt="IRL Estudios" width="140" style="display:block;width:140px;">` +
-    `</td></tr>` +
-
-    // Tarjeta clara, estilo ".panel" de la web.
-    `<tr><td style="background:#eaeaea;border-radius:14px;padding:32px 30px;">` +
-    `<p style="margin:0 0 18px;${bodyFont}font-weight:700;font-size:22px;letter-spacing:-0.01em;color:#232323;">¡Inscripción confirmada!</p>` +
-
-    `<p style="margin:0 0 16px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Hola ${nombre},</p>` +
-    `<p style="margin:0 0 16px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">La inscripción está completada, ¡nos vemos pronto en el curso` +
-    ` <span style="display:inline-block;background:rgba(0,0,0,0.6);color:#eaeaea;${monoFont}font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;border-radius:6px;padding:4px 9px;">${curso}</span>!</p>` +
-
-    `<p style="margin:0 0 16px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Una vez cerremos los grupos te comunicaremos el horario que tendrá tu curso (siguiendo tus preferencias y ajustando lo que haga falta) y te daremos acceso al aula virtual de tu grupo.</p>` +
-
-    `<p style="margin:0 0 20px;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Además te enviaremos la factura del curso y el pago podrás hacerlo mediante transferencia, bizum o pasarela de pago.</p>` +
-
-    `<div style="border-top:1px solid rgba(0,0,0,0.15);margin:0 0 20px;"></div>` +
-
-    `<p style="margin:0;${bodyFont}font-size:15px;line-height:1.6;color:#232323;">Muchas gracias,<br>Cualquier duda puedes responder a este mail.</p>` +
-    `<p style="margin:14px 0 0;${bodyFont}font-size:15px;color:#232323;">Alex</p>` +
-    `</td></tr>` +
-
-    // Pie, sobre fondo negro.
-    `<tr><td align="center" style="padding-top:22px;">` +
-    `<p style="margin:0;${monoFont}font-size:11px;color:rgba(255,255,255,0.4);">IRL Estudios · Madrid</p>` +
-    `</td></tr>` +
-
-    `</table>` +
-    `</td></tr>` +
-    `</table>`;
+  const html = E.layout({
+    preheader: 'Tu inscripción está completada.',
+    title: 'Inscripción confirmada',
+    body:
+      E.p(`Hola ${nombre},`) +
+      E.p(`La inscripción está completada, ¡nos vemos pronto en <strong style="font-weight:600;">${curso}</strong>!`) +
+      E.list([
+        'Cuando cerremos los grupos te diremos el horario de tu curso (siguiendo tus preferencias y ajustando lo que haga falta) y te daremos acceso al aula virtual de tu grupo.',
+        'Te enviaremos la factura del curso. El pago lo puedes hacer por transferencia, Bizum o pasarela de pago.',
+      ]) +
+      E.small('Cualquier duda, responde a este email.') +
+      E.p('Muchas gracias,<br>Alex · turian boy<br><span style="color:#8a8a86;">IRL Estudios</span>', 'margin-top:26px;'),
+  });
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

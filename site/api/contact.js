@@ -4,6 +4,7 @@
 // En las versiones de prueba también llega el correo (solo al propio estudio), con «[Prueba]» en el asunto.
 const { put } = require('@vercel/blob');
 const { IS_PREVIEW, blobPath } = require('./_env');
+const E = require('./_email');
 
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'IRL Estudios <inscripciones@irlestudios.com>';
 const NOTIFY_EMAIL = process.env.RESEND_NOTIFY_EMAIL || 'irlestudiosmadrid' + '@' + 'gmail.com';
@@ -28,15 +29,10 @@ async function sendContactEmail(c) {
   if (c.origen) rows.push(['Desde', c.origen]);
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\n${c.mensaje}\n\n(Responde a este correo para contestar a ${c.nombre}.)`;
-  const html =
-    `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;">` +
-    `<p style="margin:0 0 14px;font-weight:600;font-size:18px;">✉️ Nuevo mensaje desde la web</p>` +
-    `<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px;">` +
-    rows.map(([k, v]) => `<tr><td style="font-weight:600;vertical-align:top;padding:3px 12px 3px 0;white-space:nowrap;">${escapeHtml(k)}</td><td style="padding:3px 0;">${escapeHtml(v)}</td></tr>`).join('') +
-    `</table>` +
-    `<div style="padding:14px 16px;background:#efeee8;white-space:pre-wrap;">${escapeHtml(c.mensaje)}</div>` +
-    `<p style="margin:14px 0 0;color:#777;font-size:13px;">Responde a este correo para contestar directamente a ${escapeHtml(c.nombre)}.</p>` +
-    `</div>`;
+  const html = E.layout({
+    title: 'Nuevo mensaje desde la web',
+    body: E.rows(rows) + E.box(E.esc(c.mensaje)) + E.small(`Responde a este correo para contestar directamente a ${E.esc(c.nombre)}.`),
+  });
 
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
