@@ -35,9 +35,9 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
   /* Barra lateral fija: nombre y ciudad arriba; logo y contacto abajo */
   .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px 48px;display:flex;flex-direction:column;overflow:auto;}
-  .side .brand{order:2;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-top:12px;align-self:flex-start;}
+  .side .brand{order:2;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-top:auto;align-self:flex-start;}
   .side .logo{order:1;display:block;width:118px;} .side .logo img{display:block;width:100%;height:auto;}
-  .side .contact{order:3;margin-top:auto;align-self:flex-start;display:flex;gap:10px;font-size:16px;color:var(--soft);}
+  .side .contact{order:3;margin-top:10px;align-self:flex-start;display:flex;gap:10px;font-size:16px;color:var(--soft);}
   .side .contact a{transition:color .25s;} .side .contact a:hover{color:var(--ink);}
 
   /* Dos columnas verticales que se reparten el ancho */
