@@ -115,7 +115,7 @@ async function sendWelcomeEmail(lead) {
     `</td></tr>` +
 
     `<tr><td align="center" style="padding-top:22px;">` +
-    `<p style="margin:0;${monoFont}font-size:11px;color:rgba(255,255,255,0.4);">IRL Estudios · Calle Lenguas 14, 28021 Madrid</p>` +
+    `<p style="margin:0;${monoFont}font-size:11px;color:rgba(255,255,255,0.4);">IRL Estudios · Madrid</p>` +
     `</td></tr>` +
 
     `</table>` +

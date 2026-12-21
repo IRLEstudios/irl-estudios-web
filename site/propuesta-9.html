@@ -62,11 +62,14 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     body{overflow:auto;}
     .side{position:static;width:auto;}
     .bands{position:static;flex-direction:column;height:110svh;padding:0 6px 6px;}
-    .side .logo{margin-top:40px;}
+    .side{align-items:center;padding:22px 18px 20px;}
+    .side .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+    .side .logo{margin-top:0;width:104px;}
+    .side .contact{margin-top:12px;justify-content:center;}
   }
 </style>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=9"></script>
+<script src="irl-imagenes.js?v=10"></script>
 </head>
 <body data-page="home" data-slide=".side,.bands">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMVVMH4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

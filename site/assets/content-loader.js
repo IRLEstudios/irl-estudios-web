@@ -253,7 +253,7 @@
       item.className = 'faq-item';
       item.innerHTML =
         '<button type="button" class="faq-item-toggle" aria-expanded="false"><span>¿Dónde se encuentra el estudio?</span><span class="faq-chevron">+</span></button>' +
-        '<div class="faq-item-body"><p>El estudio está en Calle Lenguas 14, en el barrio de Villaverde Alto (Madrid).</p></div>';
+        '<div class="faq-item-body"><p>El estudio está en el barrio de Villaverde Alto (Madrid).</p></div>';
       body.appendChild(item);
     });
   }
@@ -263,6 +263,7 @@
   fetch('/api/content?page=' + encodeURIComponent(page), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
+      try { if (data) data = JSON.parse(JSON.stringify(data).replace(/Calle Lenguas 14, en el barrio de /g,'el barrio de ').replace(/Calle Lenguas 14 · /g,'').replace(/,? ?(en )?Calle Lenguas 14,? ?(28021 )?/g,' ')); } catch (e) {}
       if (!data) return;
 
       document.querySelectorAll('[data-key]').forEach(function (el) {

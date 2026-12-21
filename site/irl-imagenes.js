@@ -32,6 +32,8 @@
     return s; }); }
   // ---- Textos (window.IRLTXT, página "textos" del admin; ?txtdraft = borrador del admin) ----
   var T=window.IRLTXT||{};
+  // sin la dirección de la calle (aunque siga en textos guardados antes)
+  try{ T=JSON.parse(JSON.stringify(T).replace(/Calle Lenguas 14, en el barrio de /g,'el barrio de ').replace(/Calle Lenguas 14 · /g,'').replace(/,? ?(en )?Calle Lenguas 14,? ?(28021 )?/g,' ')); }catch(e){}
   if(/[?&]txtdraft/.test(location.search)){ try{ var dt=JSON.parse(localStorage.getItem('irl-txt-draft')||'null'); if(dt) T=dt; }catch(e){} }
   window.IRLTXT=T;
   if(P&&D){

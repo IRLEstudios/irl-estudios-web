@@ -96,7 +96,7 @@
 
   // ---- Datos estructurados para Google (se generan con los textos reales de la página) ----
   var SITE='https://irlestudios.com/';
-  var DIR={'@type':'PostalAddress',streetAddress:'Calle Lenguas 14',postalCode:'28021',addressLocality:'Madrid',addressCountry:'ES'};
+  var DIR={'@type':'PostalAddress',postalCode:'28021',addressLocality:'Madrid',addressCountry:'ES'};
   function ld(o){ var s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(o); document.head.appendChild(s); }
   function txt(h){ var d=document.createElement('div'); d.innerHTML=h||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }
   ld({'@context':'https://schema.org','@type':'LocalBusiness',name:'IRL Estudios',

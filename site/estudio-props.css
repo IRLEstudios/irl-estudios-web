@@ -214,6 +214,7 @@
 @media (max-width:900px){
   .big{min-width:0}
   .p2 .reel{--rh:min(36svh,300px)}
+  #equipo .head p{display:none}
   .p2 .eqs .big{margin-top:22px;align-self:flex-start}
   .eq{grid-template-columns:1fr 1fr}
   .lb img{width:100vw}.lb .lp,.lb .ln{top:auto;bottom:10px;transform:none}

@@ -28,7 +28,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <!-- No pintar la página hasta que exista la rejilla de cursos: así no hay un fotograma vacío al llegar desde la portada -->
 <link rel="expect" href="#courses-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="propuestas-base.css?v=6">
+<link rel="stylesheet" href="propuestas-base.css?v=7">
 <style>
   /* Página de Cursos (versión Columnas): cuatro columnas de foto fijas, con la animación de Mosaico
      (al pasar por una, las demás se oscurecen y la foto se acerca) y la ficha en ventana que sube */
@@ -170,8 +170,8 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     </section>
 
     <footer class="footer">
-      <div class="row"><span data-txt="direccion">Calle Lenguas 14 · Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
-      <div class="word">IRL Estudios</div>
+      <div class="row"><span data-txt="direccion">Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
+      <div class="word"><img src="assets/logo-irl-blanco.png" alt="IRL Estudios" width="640" height="474" loading="lazy"></div>
     </footer>
   </main>
 
@@ -181,7 +181,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
 <script src="propuestas-paginas.js?v=21"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=9"></script>
+<script src="irl-imagenes.js?v=10"></script>
 <script src="irl-shell.js?v=8"></script>
 <script src="irl-contacto.js?v=3"></script>
 <script src="irl-analitica.js?v=4"></script>
@@ -189,7 +189,10 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   var P=IRLP, D=P.D, esc=P.esc;
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
   var grid=document.getElementById('grid'), page=document.getElementById('page'), cur=null;
-  function tags(c){ return P.TAGS[c.id].map(function(t,k){ var q='cursos.'+c.id+'.tags.'+k; return '<i'+P.E(q,'line')+' data-li="'+q+'">'+t+'</i>'; }).join(''); }
+  function tags(c){ var L=P.TAGS[c.id]||[];
+    // en el editor del admin, si se han quitado todas, queda una para escribir y volver a añadir
+    if(!L.length) return /[?&]editar/.test(location.search)?'<i'+P.E('cursos.'+c.id+'.tags.0','line')+' style="opacity:.5">+ Etiqueta</i>':'';
+    return L.map(function(t,k){ var q='cursos.'+c.id+'.tags.'+k; return '<i'+P.E(q,'line')+' data-li="'+q+'">'+t+'</i>'; }).join(''); }
   grid.innerHTML=D.COURSES.map(function(c){
     var B='cursos.'+c.id+'.';
     return '<div class="tile" data-id="'+c.id+'"><img src="'+c.img+'" data-im="curso_'+c.id+'" alt="" decoding="sync" fetchpriority="high"><span class="lab t"'+P.E(B+'title','line')+'>'+esc(c.title)+'</span>'+
@@ -211,7 +214,8 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   function shut(){ cur=null; document.body.classList.remove('pg'); document.documentElement.classList.remove('irl-lock'); }
   function close(){ if(history.state&&history.state.curso) history.back(); else { shut(); history.replaceState(null,'',location.pathname+location.search); } }
   addEventListener('popstate',function(){ if(cur) shut(); });
-  grid.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(t) open(t.dataset.id); });
+  function editando(e){ try{ var A=parent!==window&&parent.IRLEd; return !!(A&&A.modo()==='editar'&&e.target.closest('[data-ed]')); }catch(x){ return false; } }
+  grid.addEventListener('click',function(e){ if(editando(e)) return; var t=e.target.closest('.tile'); if(t) open(t.dataset.id); });
   page.addEventListener('click',function(e){ if(e.target.closest('[data-x]')){ close(); return; } var g=e.target.closest('[data-go]'); if(g){ open(g.dataset.go); page.querySelector('.sc').scrollTop=0; } });
   scrim.onclick=close;
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(); });

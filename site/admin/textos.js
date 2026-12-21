@@ -170,6 +170,7 @@
   function cargar() {
     $('#txLeft').innerHTML = '<p class="iv-help">Cargando…</p>';
     return fetch('/api/content?page=textos&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      try { d = JSON.parse(JSON.stringify(d || {}).replace(/Calle Lenguas 14, en el barrio de /g,'el barrio de ').replace(/Calle Lenguas 14 · /g,'').replace(/,? ?(en )?Calle Lenguas 14,? ?(28021 )?/g,' ')); } catch (e) {}
       cfg = d || {}; ['general', 'html', 'cursos'].forEach(function (k) { if (!cfg[k]) cfg[k] = {}; }); ['faq', 'opiniones', 'equipo'].forEach(function (k) { if (!cfg[k]) cfg[k] = []; });
       original = JSON.stringify(cfg); if (view.style.display !== 'none') pintar(true);
     }).catch(function () { $('#txLeft').innerHTML = '<p class="iv-help">No se pudieron cargar los textos. Recarga la página.</p>'; });

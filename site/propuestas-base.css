@@ -71,7 +71,7 @@ html.embed .big.float{display:none}
 /* pie, igual que la página actual */
 .footer{margin-top:20px;padding:18px var(--pad) 10px;background:var(--ink);color:#fff}
 .footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:rgba(255,255,255,.7)} .footer a:hover{color:#fff}
-.footer .word{font-weight:600;font-size:clamp(64px,13.5vw,250px);line-height:.85;letter-spacing:-.055em;margin-top:60px;white-space:nowrap}
+.footer .word{margin:56px auto 8px;display:flex;justify-content:center}.footer .word img{display:block;width:clamp(120px,14vw,200px);height:auto}
 
 @media (max-width:900px){
   :root{--pad:14px}
@@ -87,7 +87,7 @@ html.embed .big.float{display:none}
   /* botón flotante más bajo en móvil: solo la frase y la flecha */
   .big.float{padding:10px 12px 10px 16px;border-radius:14px}.big.float span{display:none}.big.float b{font-size:19px}.big.float b i{width:32px;height:32px;font-size:17px}
 }
-@media (max-width:900px){ .footer .word{font-size:min(64px,18.5vw)} }
+@media (max-width:900px){ .footer .word{margin-top:40px}.footer .word img{width:120px} }
 @media (max-width:400px){ .bar{gap:10px}.bar .brand{font-size:18px}.bar nav{gap:9px;font-size:12.5px} }
 @media (max-width:350px){ .bar .brand .es{display:none}.bar nav{gap:8px;font-size:12px} }
 /* en pantallas táctiles los campos van a 16 px: así el iPhone no amplía la página al escribir */
