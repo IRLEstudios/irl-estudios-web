@@ -25,10 +25,11 @@ module.exports = async (req, res) => {
   // Textos de la web nueva guardados desde el admin (página "textos"). Solo lo
   // guardado: los valores de fábrica ya vienen en propuestas-paginas.js y el HTML.
   let textos = {};
+  try { textos = Object.assign({}, require('../content/textos.json')); } catch (e) {}
   try {
     const live = await readBlobJson('content/textos.json');
     const prev = IS_PREVIEW ? await readBlobJson(blobPath('content/textos.json')) : null;
-    textos = Object.assign({}, live, prev);
+    textos = Object.assign(textos, live, prev);
   } catch (e) {}
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   // La CDN la guarda 30 s: tras guardar en el admin, el cambio sale en menos de un minuto.

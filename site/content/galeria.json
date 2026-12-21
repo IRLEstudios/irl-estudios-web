@@ -1,3 +1,13 @@
 {
-  "subidas": []
+  "subidas": [
+    {
+      "src": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/preview/images/1797802083724-ab67616d0000b273b7a8506c8946aa4414579201-Maeedlz7AAxOpSSywQELzagym3r3Be.jpg",
+      "min": "https://2lhfgtwghn2tb9l2.public.blob.vercel-storage.com/preview/images/1797802083724-ab67616d0000b273b7a8506c8946aa4414579201-Maeedlz7AAxOpSSywQELzagym3r3Be.jpg",
+      "nombre": "ab67616d0000b273b7a8506c8946aa4414579201",
+      "carpeta": "Subidas desde el admin",
+      "w": 640,
+      "h": 640,
+      "subida": true
+    }
+  ]
 }
