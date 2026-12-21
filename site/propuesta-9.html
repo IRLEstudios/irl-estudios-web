@@ -65,13 +65,15 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     .side{align-items:center;padding:22px 18px 20px;}
     .side .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
     .side .logo{margin-top:0;width:104px;}
-    .side .contact{margin-top:12px;justify-content:center;}
+    .side .contact{display:none;}
+    .contact-m{display:flex;justify-content:center;gap:10px;margin:0 6px 6px;padding:18px 16px;background:#fff;font-size:16px;color:var(--soft);}
   }
+  @media (min-width:721px){ .contact-m{display:none;} }
 </style>
 <script src="/api/imagenes"></script>
 <script src="irl-imagenes.js?v=10"></script>
 </head>
-<body data-page="home" data-slide=".side,.bands">
+<body data-page="home" data-slide=".side,.bands,.contact-m">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMVVMH4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <aside class="side">
     <h1 class="brand"><a href="propuesta-9.html">IRL Estudios</a></h1>
@@ -89,6 +91,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
       <span class="tag tag-top">Estudio</span>
     </a>
   </main>
+  <nav class="contact-m"><a data-mail data-contact href="#">Escríbenos</a><span>|</span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a></nav>
   <script>IRLIMGapply()</script>
 
 
