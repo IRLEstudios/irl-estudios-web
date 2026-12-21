@@ -69,9 +69,9 @@ html.embed .big.float{display:none}
 .faq2 .ansm{display:none}
 
 /* pie, igual que la página actual */
-.footer{margin-top:20px;padding:18px var(--pad) 10px;background:var(--ink);color:#fff}
-.footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:rgba(255,255,255,.7)} .footer a:hover{color:#fff}
-.footer .word{margin:56px auto 8px;display:flex;justify-content:center}.footer .word img{display:block;width:clamp(120px,14vw,200px);height:auto}
+.footer{margin-top:20px;padding:16px var(--pad) 14px;background:var(--ink);color:#fff;text-align:center}
+.footer .row{color:rgba(255,255,255,.7)} .footer a:hover{color:#fff}
+.footer .word{margin:18px auto 6px;display:flex;justify-content:center}.footer .word img{display:block;width:clamp(90px,8vw,120px);height:auto}.footer .city{color:rgba(255,255,255,.7)}
 
 @media (max-width:900px){
   :root{--pad:14px}
@@ -82,12 +82,12 @@ html.embed .big.float{display:none}
   .shots{grid-template-columns:1fr 1fr;height:auto}.shots img{aspect-ratio:4/3;height:auto}.shots img:first-child{grid-column:1/-1}
   .faq2{grid-template-columns:1fr}.faq2 .pane{display:none}
   .faq2 .ansm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}.faq2 .ansm.shown{grid-template-rows:1fr}.faq2 .ansm>div{overflow:hidden}.faq2 .ansm .bd{padding:12px 0 18px;color:#44433f}
-  .footer{padding-bottom:84px}
+  .footer{padding-bottom:16px}
   .bar{gap:12px}.bar .brand{white-space:nowrap;font-size:20px}.bar nav{gap:12px;font-size:13.5px;white-space:nowrap}
   /* botón flotante más bajo en móvil: solo la frase y la flecha */
   .big.float{padding:10px 12px 10px 16px;border-radius:14px}.big.float span{display:none}.big.float b{font-size:19px}.big.float b i{width:32px;height:32px;font-size:17px}
 }
-@media (max-width:900px){ .footer .word{margin-top:40px}.footer .word img{width:120px} }
+@media (max-width:900px){ .footer .word img{width:90px} }
 @media (max-width:400px){ .bar{gap:10px}.bar .brand{font-size:18px}.bar nav{gap:9px;font-size:12.5px} }
 @media (max-width:350px){ .bar .brand .es{display:none}.bar nav{gap:8px;font-size:12px} }
 /* en pantallas táctiles los campos van a 16 px: así el iPhone no amplía la página al escribir */

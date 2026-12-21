@@ -28,7 +28,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <!-- No pintar la página hasta que exista la rejilla de cursos: así no hay un fotograma vacío al llegar desde la portada -->
 <link rel="expect" href="#courses-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="propuestas-base.css?v=7">
+<link rel="stylesheet" href="propuestas-base.css?v=8">
 <style>
   /* Página de Cursos (versión Columnas): cuatro columnas de foto fijas, con la animación de Mosaico
      (al pasar por una, las demás se oscurecen y la foto se acerca) y la ficha en ventana que sube */
@@ -101,8 +101,6 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   .big b i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);font-size:20px;transition:transform .6s var(--ease),background .3s,color .3s}
   .big b{align-items:center}
   .big span{display:flex;align-items:center;gap:8px}
-  .big span::before{content:'';width:7px;height:7px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:live 2s infinite}
-  @keyframes live{70%{box-shadow:0 0 0 7px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
   .big:hover{background:var(--ink);transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.55)} .big:hover b i{transform:translateX(4px) rotate(-45deg)}
   .big.float{transform:translateY(14px)} .big.float.show{transform:none} .big.float.show:hover{transform:translateY(-2px)}
 
@@ -170,8 +168,9 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     </section>
 
     <footer class="footer">
-      <div class="row"><span data-txt="direccion">Villaverde Alto · Madrid</span><span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a></span><span><a href="inscripcion.html">Inscripciones</a></span></div>
+      <div class="row"><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a> · <a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></div>
       <div class="word"><img src="assets/logo-irl-blanco.png" alt="IRL Estudios" width="640" height="474" loading="lazy"></div>
+      <div class="city">Madrid</div>
     </footer>
   </main>
 
