@@ -129,10 +129,10 @@ _D.SONGS=[{"t": "por si volvemos a vernos", "a": "Farga", "p": "https://audio-ss
   };
 
   P.TAGS={
-    iniciacion:['Desde cero','Ableton','Composición','MIDI','Síntesis'],
-    avanzada:['Mezcla','Mastering','Sound selection','Procesado avanzado'],
-    diseno:['Cine y publicidad','Efectos de sonido','Audio branding','Ableton'],
-    directo:['Ableton Live','Controladores MIDI','Hardware','Racks y presets']
+    iniciacion:["Práctico", "Sound selection", "MIDI", "Efectos"],
+    avanzada:["Mezcla", "Mastering", "Procesamientos avanzados"],
+    diseno:["Cine y publicidad", "Efectos de sonido", "Audio branding"],
+    directo:["Ableton Live", "Controladores MIDI", "Racks y presets"]
   };
   P.LEVEL={iniciacion:'Sin experiencia',avanzada:'Nivel básico',diseno:'Sin experiencia',directo:'Con Ableton'};
   P.CONV='Febrero 2027';

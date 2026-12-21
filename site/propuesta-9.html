@@ -35,9 +35,9 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
   /* Barra lateral fija: nombre y ciudad arriba; logo y contacto abajo */
   .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:16px 18px 48px;display:flex;flex-direction:column;overflow:auto;}
-  .side .brand{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;}
-  .side .logo{display:block;width:118px;margin-top:auto;} .side .logo img{display:block;width:100%;height:auto;}
-  .side .contact{margin-top:18px;display:flex;gap:10px;font-size:16px;color:var(--soft);}
+  .side .brand{order:2;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-top:12px;align-self:flex-start;}
+  .side .logo{order:1;display:block;width:118px;} .side .logo img{display:block;width:100%;height:auto;}
+  .side .contact{order:3;margin-top:auto;align-self:flex-start;display:flex;gap:10px;font-size:16px;color:var(--soft);}
   .side .contact a{transition:color .25s;} .side .contact a:hover{color:var(--ink);}
 
   /* Dos columnas verticales que se reparten el ancho */
@@ -66,12 +66,13 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     .side .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
     .side .logo{margin-top:0;width:104px;}
     .side .contact{display:none;}
+    .side .brand{margin:0;}
     .contact-m{display:flex;justify-content:center;gap:10px;margin:0 6px 6px;padding:18px 16px;background:#fff;font-size:16px;color:var(--soft);}
   }
   @media (min-width:721px){ .contact-m{display:none;} }
 </style>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=10"></script>
+<script src="irl-imagenes.js?v=11"></script>
 </head>
 <body data-page="home" data-slide=".side,.bands,.contact-m">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVMVVMH4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -93,6 +94,12 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   </main>
   <nav class="contact-m"><a data-mail data-contact href="#">Escríbenos</a><span>|</span><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a></nav>
   <script>IRLIMGapply()</script>
+  <script>
+  // «IRL Estudios» del mismo ancho que «Escríbenos | Instagram» (en ordenador)
+  (function(){ var b=document.querySelector('.side .brand'), c=document.querySelector('.side .contact');
+    function ajustar(){ if(!c.offsetWidth||!b.offsetWidth) return; b.style.fontSize=''; var f=parseFloat(getComputedStyle(b).fontSize); b.style.fontSize=(f*c.offsetWidth/b.scrollWidth)+'px'; }
+    ajustar(); if(document.fonts) document.fonts.ready.then(ajustar); addEventListener('resize',ajustar); })();
+  </script>
 
 
 <script src="irl-shell.js?v=8"></script>
