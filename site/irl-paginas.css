@@ -52,9 +52,12 @@ img{max-width:100%}
 .article .list-block{margin-bottom:1em}
 .article .list-line{display:block;padding:9px 0;border-top:1px solid var(--line)}
 .article .list-line:last-child{border-bottom:1px solid var(--line)}
-.article img,.article video{display:block;width:100%;max-width:100%;height:auto;margin:1.4em 0 .6em;border-radius:0!important;border:0!important;background:var(--card)}
+/* imágenes: mismos bordes que la columna de texto (720px); las muy altas se limitan y quedan alineadas a la izquierda */
+.article img,.article video{display:block;width:100%;max-width:min(100%,720px);height:auto;margin:1.4em 0 .6em;border-radius:0!important;border:0!important}
+.article img{max-height:500px;object-fit:contain;object-position:left top}
+.article video{background:var(--card)}
 .article .img-caption,.article figcaption{font-size:13px;line-height:1.35;color:var(--soft);margin:0 0 1.6em;font-style:normal}
-.article .img-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin:1.4em 0}
+.article .img-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin:1.4em 0;max-width:500px}
 .article .img-pair figure{margin:0} .article .img-pair img{margin:0 0 8px}
 .article .checklist{list-style:none;margin-left:0}
 .article .checklist li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;margin:0}
@@ -156,7 +159,7 @@ img{max-width:100%}
   .pg-post .meta-row{grid-column:1/-1;grid-row:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:16px}
   .pg-post .meta-row .meta{flex:1 0 100%;max-width:none;margin:0}
   .pg-post .article,.pg-post .contact{grid-column:1/-1;grid-row:auto}
-  .article .img-pair{grid-template-columns:1fr}
+
   .pg-blog .intro{grid-column:1/-1}
   .post-item-head,.post-excerpt{grid-column:1/-1} .post-excerpt{margin-top:4px}
   .pg-form #formView>.side-info{grid-column:1/-1;position:static}
