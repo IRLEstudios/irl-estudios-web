@@ -98,7 +98,9 @@
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw new Error(j.error||'error'); }); })
       .then(function(){
         el.querySelector('.who').textContent=d.email; el.classList.add('done');
-        window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'contacto_enviado',tema:d.tema});
+        var ev={event:'contacto_enviado',tema:d.tema};
+        // dentro de un marco (Estudio abierto desde la portada) el aviso va a la ventana principal, donde está Tag Manager
+        if(window.IRLA) IRLA.push(ev); else { window.dataLayer=window.dataLayer||[]; window.dataLayer.push(ev); }
       })
       .catch(function(){ bad('No se ha podido enviar. Inténtalo de nuevo o escríbenos a <a href="mailto:'+MAIL+'">'+MAIL+'</a>.'); })
       .then(function(){ b.disabled=false; b.innerHTML=lbl; });
