@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Ilustraciones del artículo del blog (site/assets/blog/tonalidad-*-irl.png). Versión compacta, legible en móvil. ?i=penta | ?i=piano -->
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0}body{background:#fafaf7;width:640px}svg{display:block;width:640px}svg text{font-family:'Inter Tight',Helvetica,sans-serif}</style></head><body><svg id="s"></svg>
+<script>
+var INK='#111',ACC='#1c3566',SOFT='#6f6f6b',NOTAS=['Do','Re','Mi','Fa','Sol','La','Si','Do'],INT=['T','T','S','T','T','T','S'],o='',S=document.getElementById('s');
+function arco(x1,x2,y,t){ var s=t==='S',c=s?ACC:SOFT;
+  return '<path d="M'+(x1+6)+' '+y+'v10H'+(x2-6)+'v-10" fill="none" stroke="'+c+'" stroke-width="'+(s?3.4:1.6)+'"/><text x="'+(x1+x2)/2+'" y="'+(y+37)+'" text-anchor="middle" font-size="26" font-weight="'+(s?600:400)+'" fill="'+c+'">'+t+'</text>'; }
+if(/penta/.test(location.search)){
+  S.setAttribute('viewBox','0 0 640 266');
+  var X=function(i){return 116+i*68;};
+  for(var l=0;l<5;l++) o+='<path d="M0 '+(40+l*20)+'H640" stroke="'+INK+'" stroke-width="1.4"/>';
+  o+='<path d="M631 39.3v81.4" stroke="'+INK+'" stroke-width="1.8"/><path d="M637.5 39.3v81.4" stroke="'+INK+'" stroke-width="5"/><text x="4" y="120" style="font-family:\'Apple Symbols\'" font-size="150" fill="'+INK+'">&#x1D11E;</text>';
+  NOTAS.forEach(function(n,i){ var x=X(i),y=140-i*10,up=i<6;
+    if(!i) o+='<path d="M'+(x-22)+' 140h44" stroke="'+INK+'" stroke-width="1.4"/>';
+    o+='<ellipse cx="'+x+'" cy="'+y+'" rx="12.5" ry="8.6" transform="rotate(-20 '+x+' '+y+')" fill="'+INK+'"/><path d="M'+(up?x+11.4:x-11.4)+' '+(up?y-3:y+3)+'v'+(up?-62:62)+'" stroke="'+INK+'" stroke-width="2.2"/><text x="'+x+'" y="191" text-anchor="middle" font-size="28" font-weight="500" fill="'+INK+'">'+n+'</text>';
+    if(i<7) o+=arco(x,X(i+1),208,INT[i]); });
+}else{
+  S.setAttribute('viewBox','0 0 640 336');
+  var w=80,h=240;
+  for(var i=0;i<8;i++){ var s=[2,3,6,7].indexOf(i)>-1;
+    o+='<rect x="'+(i*w+1)+'" y="1" width="'+(w-2)+'" height="'+h+'" fill="'+(s?ACC:'#d5dbe6')+'" stroke="'+INK+'" stroke-width="1.6"/><text x="'+(i+.5)*w+'" y="'+(h-22)+'" text-anchor="middle" font-size="29" font-weight="500" fill="'+(s?'#fff':INK)+'">'+NOTAS[i]+'</text>'; }
+  [0,1,3,4,5].forEach(function(i){ o+='<rect x="'+((i+1)*w-25)+'" y="1" width="50" height="148" fill="'+INK+'"/>'; });
+  for(i=0;i<8;i++){ var x=(i+.5)*w; o+='<text x="'+x+'" y="'+(h+28)+'" text-anchor="middle" font-size="23" fill="'+SOFT+'">'+(i<7?i+1:1)+'</text>'; if(i<7) o+=arco(x,x+w,h+42,INT[i]); }
+}
+S.innerHTML=o;
+</script></body></html>
