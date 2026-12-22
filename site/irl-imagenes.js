@@ -34,6 +34,7 @@
   var T=window.IRLTXT||{};
   // sin la dirección de la calle (aunque siga en textos guardados antes)
   var ETQ_VIEJAS={"iniciacion": ["Desde cero", "Ableton", "Composición", "MIDI", "Síntesis"], "avanzada": ["Mezcla", "Mastering", "Sound selection", "Procesado avanzado"], "diseno": ["Cine y publicidad", "Efectos de sonido", "Audio branding", "Ableton"], "directo": ["Ableton Live", "Controladores MIDI", "Hardware", "Racks y presets"]},ETQ_NUEVAS={"iniciacion": ["Práctico", "Sound selection", "MIDI", "Efectos"], "avanzada": ["Mezcla", "Mastering", "Procesamientos avanzados"], "diseno": ["Cine y publicidad", "Efectos de sonido", "Audio branding"], "directo": ["Ableton Live", "Controladores MIDI", "Racks y presets"]};
+  if(T.cursos&&T.cursos.avanzada&&T.cursos.avanzada.price_full==='500€') T.cursos.avanzada.price_full='500 € IVA incluido';
   if(T.cursos) Object.keys(ETQ_VIEJAS).forEach(function(k){ var x=T.cursos[k]; if(x&&x.tags&&JSON.stringify(x.tags)===JSON.stringify(ETQ_VIEJAS[k])) x.tags=ETQ_NUEVAS[k].slice(); });
   try{ T=JSON.parse(JSON.stringify(T).replace(/Calle Lenguas 14, en el barrio de /g,'el barrio de ').replace(/Calle Lenguas 14 · /g,'').replace(/,? ?(en )?Calle Lenguas 14,? ?(28021 )?/g,' ')); }catch(e){}
   if(/[?&]txtdraft/.test(location.search)){ try{ var dt=JSON.parse(localStorage.getItem('irl-txt-draft')||'null'); if(dt) T=dt; }catch(e){} }
