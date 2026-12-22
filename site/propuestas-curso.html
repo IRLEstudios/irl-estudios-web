@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Página de prueba: solo para la vista previa. No publicar en main. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Propuestas de ficha de curso — IRL Estudios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propuestas-base.css?v=8">
+<style>
+  body{background:#8d8d89;min-height:100vh}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .ctl{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:10px 14px;background:#111;color:#fff;font-size:14px}
+  .ctl div{display:flex;gap:4px;flex-wrap:wrap}
+  .ctl button{padding:7px 12px;border-radius:99px;color:#bbb} .ctl button.on{background:#fff;color:#111}
+  .k-sheet{--p:28px;position:relative;width:min(1120px,calc(100% - 12px));margin:22px auto 60px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+  .k-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px var(--p);border-bottom:1px solid var(--line)}
+  .k-top span:first-child{padding:9px 14px;box-shadow:inset 0 0 0 1px var(--ink)} .k-top span:last-child{font-size:22px;padding:4px 12px}
+  h1{font-weight:500;font-size:clamp(36px,5vw,68px);line-height:.94;letter-spacing:-.045em}
+  h2{font-weight:500;font-size:14px;color:var(--soft)}
+  h3{font-weight:500;font-size:21px;letter-spacing:-.025em;line-height:1.15}
+  .soft{color:var(--soft)}
+  .cta{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 12px 12px 18px;border-radius:14px;background:var(--accent);color:#fff;font-size:18px;font-weight:500;letter-spacing:-.02em;transition:background .3s}
+  .cta i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--accent);font-style:normal;font-size:16px} .cta:hover{background:var(--ink)}
+  .lk{border-bottom:1px solid currentColor} .lk:hover{color:var(--accent)}
+  q{quotes:"«" "»"}
+  .av{display:flex;justify-content:space-between;align-items:center;gap:16px 30px;flex-wrap:wrap}
+  .av form{display:flex;gap:8px;flex-wrap:wrap} .av input{font:inherit;font-size:14px;width:170px;padding:11px 14px;border:0;border-radius:14px;background:none;box-shadow:inset 0 0 0 1px var(--line)} .av button{padding:11px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ink);font-size:14px}
+  .fija{display:none}
+
+  /* ---------- A · Todo a la vista ---------- */
+  .a .k-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;padding:28px var(--p) 0}
+  .a .k-hero .l{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+  .a .k-hero img{width:100%;height:330px;object-fit:cover;display:block}
+  .a .fr{font-size:clamp(20px,2vw,27px);line-height:1.2;letter-spacing:-.025em;margin-top:18px;max-width:22em}
+  .a .k-buy{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap} .a .pr{font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1} .a .pr small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:6px}
+  .a .k-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:28px var(--p) 0;padding:14px 0 0;border-top:1px solid var(--ink)}
+  .a .k-facts b{display:block;font-weight:500;font-size:21px;letter-spacing:-.025em}
+  .a .k-sec{margin:44px var(--p) 0;padding-top:12px;border-top:1px solid var(--line)}
+  .a .k-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px;margin-top:16px} .a .k-tri p{margin-top:8px}
+  .a .k-op{margin:48px 0 0;padding:44px var(--p);background:var(--accent);color:#fff} .a .k-op q{display:block;font-size:clamp(22px,2.7vw,36px);line-height:1.14;letter-spacing:-.03em;max-width:25em} .a .k-op p{margin-top:16px;opacity:.75}
+  .a .k-fin{margin:48px var(--p) 0;padding:22px 0 30px;border-top:1px solid var(--ink)}
+  .a .k-tri .cta{margin-top:0}
+
+  /* ---------- B · Decidir rápido, detalle plegado ---------- */
+  .b .k-cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;column-gap:52px;padding:28px var(--p) 40px;height:auto}
+  .b .fr{font-size:clamp(24px,2.9vw,40px);line-height:1.08;letter-spacing:-.035em;margin-top:26px}
+  .b .k-para{margin-top:20px;font-size:18px;line-height:1.4;max-width:34em}
+  .b .k-op{margin-top:34px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end} .b .k-op q{font-size:20px;line-height:1.25;letter-spacing:-.02em}
+  .b details{border-bottom:1px solid var(--line)} .b .k-op+details{margin-top:14px}
+  .b summary{display:flex;justify-content:space-between;gap:20px;padding:16px 0;cursor:pointer;list-style:none;font-size:21px;letter-spacing:-.025em;font-weight:500} .b summary::-webkit-details-marker{display:none}
+  .b summary:hover{color:var(--accent)} .b summary::after{content:"+";font-weight:400} .b details[open] summary::after{content:"–"}
+  .b details .in{padding:0 0 20px;max-width:40em} .b details .in p+p{margin-top:8px} .b .in b{font-weight:500}
+  .b .k-card{grid-column:2;grid-row:1/3;position:sticky;top:76px;align-self:start;background:var(--card)}
+  .b .k-card img{width:100%;height:190px;object-fit:cover;display:block} .b .k-card .x{padding:18px}
+  .b .pr{font-size:44px;font-weight:500;letter-spacing:-.045em;line-height:1} .b .pr small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:6px}
+  .b .k-card ul{list-style:none;margin:16px 0 18px;padding:0} .b .k-card li{padding:7px 0;border-top:1px solid var(--line)}
+  .b .k-card .cta{width:100%} .b .k-card .d{margin-top:14px;font-size:14px}
+  .b .k-fin{padding:22px var(--p) 30px;border-top:1px solid var(--line)}
+
+  @media (max-width:900px){
+    .k-sheet{--p:16px;margin-top:14px;margin-bottom:0;padding-bottom:76px} .ctl{padding:8px 10px;font-size:13px}.ctl button{padding:6px 10px}
+    .fija{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;justify-content:space-between;align-items:center;gap:14px;padding:9px 14px;background:var(--bg);border-top:1px solid var(--line)} .fija b{display:block;font-weight:500;font-size:21px;letter-spacing:-.03em;line-height:1.1} .fija small{color:var(--soft);font-size:12px} .fija .cta{font-size:16px;padding:8px 8px 8px 15px}
+    .a .k-hero{grid-template-columns:1fr;gap:20px;padding-top:20px}.a .k-hero img{height:210px;order:-1}.a .k-hero .l{gap:20px}
+    .a .k-facts{grid-template-columns:1fr 1fr;gap:14px 20px}.a .k-facts b{font-size:18px} .a .k-tri{grid-template-columns:1fr;gap:18px} .a .k-sec{margin-top:34px}.a .k-op{margin-top:38px;padding:32px var(--p)} .a .k-fin{margin-top:38px}
+    .b .k-cols{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:26px;padding-top:20px}.b .k-card{grid-column:1;grid-row:2;position:static}.b .k-card img{height:170px}.b .k-det{grid-row:3}.b .k-op{grid-template-columns:1fr;gap:8px;margin-top:0}.b .fr{margin-top:16px}
+    .av input{flex:1 1 130px;width:auto;min-width:0}.av form{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="ctl"><div id="vs"><button data-v="a">A · Todo a la vista</button><button data-v="b">B · Decidir rápido</button></div><div id="cs"></div></div>
+<main id="out"></main>
+<script>
+var CAMPUS='Campus virtual con diapositivas, materiales y foro de dudas.', PACK='Sample pack creado por turian boy, con los sonidos que usa en sus producciones.', APUNTES='Dossier de apuntes de cada materia.';
+var HOR='Un día fijo por semana: tardes de lunes a viernes (17 a 21 h) o sábados por la mañana (10:30 a 15 h). Lo cerramos entre todos cuando el grupo está completo.';
+var TRAE='Tu portátil con Ableton Live instalado y unos auriculares.';
+var C={
+ iniciacion:{n:'Iniciación',t:'Producción Musical Iniciación',img:'assets/galeria/analogicas-alejandro-v500t-3162-21.jpg',pos:'97% 53%',p:'500 €',dur:'2 meses',ses:'8 clases de 2 h',nivel:'Desde cero',
+  fr:'Aprende a producir tus propias canciones desde cero.',para:'Para quien nunca ha producido, o lleva un tiempo probando por su cuenta y no sabe por dónde seguir.',nv:'No necesitas experiencia.',
+  tem:[['Componer','Referencias, instrumentos digitales, MIDI y síntesis básica.'],['Producir en Ableton','Flujo de trabajo, samples, cortes, warping y automatizaciones.'],['Dar forma al sonido','Ecualización, delay, reverb, chorus, phaser y distorsión.']],
+  lleva:['Grabamos juntos instrumentos y voces en el estudio.',PACK,CAMPUS],op:['Los bloqueos que podía tener antes de no saber por dónde empezar a hacer cosas se han deshecho completamente.','Celia']},
+ avanzada:{n:'Avanzada',t:'Producción Musical Avanzada',img:'assets/curso-avanzada-2.jpg',pos:'50% 50%',p:'500 €',dur:'2 meses',ses:'8 clases de 2 h',nivel:'Nivel básico',
+  fr:'Da un paso más: de elegir bien los sonidos a mezclar tus temas.',para:'Para quien ya produce en Ableton y quiere que sus temas suenen mejor.',nv:'Necesitas un nivel básico de producción y de Ableton, por ejemplo, haber hecho Iniciación.',
+  tem:[['Sonido propio','Sound selection, y sonidos y presets creados por ti.'],['Procesado avanzado','Paralelo, multibanda, mid-side, saturación, clipper y limitadores.'],['Mezcla y mastering','Equilibrio frecuencial, espacio, transientes, fase y mastering básico.']],
+  lleva:[PACK,CAMPUS,APUNTES],op:['Desde las primeras clases noto que todo lo que hago por fin me suena limpio.','Jorge']},
+ diseno:{n:'Diseño sonoro',t:'Diseño Sonoro para audiovisual',img:'assets/diseno-sonoro.jpg',pos:'50% 50%',p:'250 €',dur:'1 mes',ses:'4 clases de 2 h',nivel:'Desde cero',
+  fr:'Aprende a crear el sonido de una película, un anuncio o un podcast.',para:'Para quien viene del cine, la publicidad, el diseño o el arte y quiere empezar a trabajar con el sonido.',nv:'No necesitas experiencia.',
+  tem:[['Diseño sonoro','Aplicaciones, bancos de samples y audio branding.'],['Editar en Ableton','Flujo de trabajo, cortes, warping y automatizaciones.'],['Efectos y mezcla','Ecualización, delay, reverb, distorsión, mezcla y mastering.']],
+  lleva:['Trabajamos sobre ejemplos reales.',CAMPUS,APUNTES],op:['Poner en práctica desde el primer minuto toda la teoría hace que lo entiendas 100/100.','Pablo']},
+ directo:{n:'Directo',t:'Directo en Ableton',img:'assets/galeria/analogicas-cables-pantall.jpg',pos:'69% 53%',p:'250 €',dur:'1 mes',ses:'4 clases de 2 h',nivel:'Con Ableton',
+  fr:'Lleva tu música al escenario con Ableton.',para:'Para quien hace música, canta o hace performance y quiere montar su propio directo.',nv:'Necesitas saber manejarte en Ableton Live.',
+  tem:[['Preparar el directo','Pasar tu proyecto al directo, organizarlo y optimizar la CPU.'],['Controlarlo','Controladores MIDI, mapeos, automatizaciones y dummy clips.'],['Hardware y racks','Tarjeta de sonido, ruteos, racks y presets.']],
+  lleva:['Lo adaptamos a tu proyecto y a tus objetivos.',CAMPUS,APUNTES],op:['Me ha ayudado a llevar mi directo a un punto mucho más rico y más profesional, más controlado.','Celia']}
+};
+var PROF='turian boy, productor, compositor y diseñador sonoro, en nuestro Estudio A.';
+var CTA='<a class="cta" href="#">Inscríbete <i>→</i></a>', DOS='<a class="lk" href="#">Ver el dossier</a>';
+var AV='<div class="av"><div><h3>¿Aún no lo tienes claro?</h3><p class="soft">Te avisamos antes de que se llenen las plazas.</p></div><form><input placeholder="Nombre" aria-label="Nombre"><input placeholder="Email" aria-label="Email"><button type="button">Avisadme</button></form></div>';
+var TOP='<div class="k-top"><span>← Volver a los cursos</span><span>×</span></div>';
+function fija(c){ return '<div class="fija"><div><b>'+c.p+'</b><small>Empieza en febrero de 2027</small></div>'+CTA+'</div>'; }
+var V={
+ a:function(c){ return TOP+'<div class="k-hero"><div class="l"><div><h1>'+c.t+'</h1><p class="fr">'+c.fr+'</p></div><div class="k-buy"><div class="pr">'+c.p+'<small>IVA incluido</small></div>'+CTA+DOS+'</div></div><img src="'+c.img+'" style="object-position:'+c.pos+'" alt=""></div>'+
+  '<div class="k-facts"><div><b>Febrero 2027</b><span class="soft">Próximo inicio</span></div><div><b>'+c.dur+'</b><span class="soft">'+c.ses+'</span></div><div><b>4 personas</b><span class="soft">Presencial, en Madrid</span></div><div><b>'+c.nivel+'</b><span class="soft">Nivel</span></div></div>'+
+  '<div class="k-sec"><h2>Qué vas a aprender</h2><div class="k-tri">'+c.tem.map(function(x){return '<div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>';}).join('')+'</div></div>'+
+  '<div class="k-op"><q>'+c.op[0]+'</q><p>'+c.op[1]+', sobre este curso</p></div>'+
+  '<div class="k-sec" style="border:0;margin-top:32px"><h2>Además</h2><div class="k-tri">'+c.lleva.map(function(x){return '<p style="margin:0">'+x+'</p>';}).join('')+'</div></div>'+
+  '<div class="k-sec"><h2>Antes de apuntarte</h2><div class="k-tri"><div><h3>Qué necesitas</h3><p>'+c.nv+' Trae tu portátil con Ableton Live instalado y unos auriculares.</p></div><div><h3>Horario</h3><p>'+HOR+'</p></div><div><h3>Quién lo da</h3><p>'+PROF+'</p></div></div></div>'+
+  '<div class="k-fin">'+AV+'</div>'+fija(c); },
+ b:function(c){ return TOP+'<div class="k-cols"><div class="k-cab"><h1>'+c.t+'</h1><p class="fr">'+c.fr+'</p><p class="k-para">'+c.para+'</p></div><div class="k-det">'+
+  '<div class="k-op"><q>'+c.op[0]+'</q><span class="soft">'+c.op[1]+'</span></div>'+
+  '<details open><summary>Qué vas a aprender</summary><div class="in">'+c.tem.map(function(x){return '<p><b>'+x[0]+'.</b> '+x[1]+'</p>';}).join('')+'</div></details>'+
+  '<details><summary>Qué incluye</summary><div class="in">'+c.lleva.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div></details>'+
+  '<details><summary>Qué necesitas</summary><div class="in"><p>'+c.nv+'</p><p>'+TRAE+'</p></div></details>'+
+  '<details><summary>Horarios</summary><div class="in"><p>'+HOR+'</p></div></details>'+
+  '<details><summary>Quién lo da</summary><div class="in"><p>'+PROF+'</p></div></details></div>'+
+  '<aside class="k-card"><img src="'+c.img+'" style="object-position:'+c.pos+'" alt=""><div class="x"><div class="pr">'+c.p+'<small>IVA incluido</small></div><ul><li>Empieza en febrero de 2027</li><li>'+c.dur+', '+c.ses+'</li><li>Grupo de 4, presencial en Madrid</li><li>'+c.nivel+'</li></ul>'+CTA+'<p class="d">'+DOS+'</p></div></aside></div>'+
+  '<div class="k-fin">'+AV+'</div>'+fija(c); }
+};
+var q=new URLSearchParams(location.search), v=V[q.get('v')]?q.get('v'):'a', k=C[q.get('c')]?q.get('c'):'iniciacion';
+cs.innerHTML=Object.keys(C).map(function(x){return '<button data-c="'+x+'">'+C[x].n+'</button>';}).join('');
+function pinta(){ out.innerHTML='<article class="k-sheet '+v+'">'+V[v](C[k])+'</article>';
+  document.querySelectorAll('.ctl button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v||b.dataset.c===k); });
+  history.replaceState(null,'','?v='+v+'&c='+k); }
+document.addEventListener('click',function(e){ var b=e.target.closest('.ctl button'); if(b){ if(b.dataset.v) v=b.dataset.v; else k=b.dataset.c; pinta(); scrollTo(0,0); } var a=e.target.closest('a[href="#"]'); if(a) e.preventDefault(); });
+pinta();
+</script>
+</body>
+</html>
