@@ -117,7 +117,24 @@
         "MIDI",
         "Efectos"
       ],
-      "nivel": "Sin experiencia"
+      "nivel": "Sin experiencia",
+      "lema": "Aprende a producir tus propias canciones desde cero.",
+      "para": "Para quien nunca ha producido, o lleva un tiempo probando por su cuenta y no sabe por dónde seguir.",
+      "op_texto": "Los bloqueos que podía tener antes de no saber por dónde empezar a hacer cosas se han deshecho completamente.",
+      "op_autor": "Celia",
+      "aprende": [
+        "<b>Componer.</b> Referencias, instrumentos digitales, MIDI y síntesis básica.",
+        "<b>Producir en Ableton.</b> Flujo de trabajo, samples, cortes, warping y automatizaciones.",
+        "<b>Dar forma al sonido.</b> Ecualización, delay, reverb, chorus, phaser y distorsión."
+      ],
+      "lleva": [
+        "Grabamos juntos instrumentos y voces en el estudio.",
+        "Sample pack creado por turian boy, con los sonidos que usa en sus producciones.",
+        "Campus virtual con diapositivas, materiales y foro de dudas."
+      ],
+      "necesitas": "No necesitas experiencia. Trae tu portátil con Ableton Live instalado y unos auriculares.",
+      "horario": "Un día fijo por semana: tardes de lunes a viernes (17 a 21 h) o sábados por la mañana (10:30 a 15 h). Lo cerramos entre todos cuando el grupo está completo.",
+      "quien": "turian boy, productor, compositor y diseñador sonoro, en nuestro Estudio A."
     },
     "avanzada": {
       "title": "Producción Musical Avanzada",
@@ -198,7 +215,24 @@
         "Mastering",
         "Procesamientos avanzados"
       ],
-      "nivel": "Nivel básico"
+      "nivel": "Nivel básico",
+      "lema": "Da un paso más: de elegir bien los sonidos a mezclar tus temas.",
+      "para": "Para quien ya produce en Ableton y quiere que sus temas suenen mejor.",
+      "op_texto": "Desde las primeras clases noto que todo lo que hago por fin me suena limpio.",
+      "op_autor": "Jorge",
+      "aprende": [
+        "<b>Sonido propio.</b> Sound selection, y sonidos y presets creados por ti.",
+        "<b>Procesado avanzado.</b> Paralelo, multibanda, mid-side, saturación, clipper y limitadores.",
+        "<b>Mezcla y mastering.</b> Equilibrio frecuencial, espacio, transientes, fase y mastering básico."
+      ],
+      "lleva": [
+        "Sample pack creado por turian boy, con los sonidos que usa en sus producciones.",
+        "Campus virtual con diapositivas, materiales y foro de dudas.",
+        "Dossier de apuntes de cada materia."
+      ],
+      "necesitas": "Un nivel básico de producción y de Ableton, por ejemplo, haber hecho Iniciación. Trae tu portátil con Ableton Live instalado y unos auriculares.",
+      "horario": "Un día fijo por semana: tardes de lunes a viernes (17 a 21 h) o sábados por la mañana (10:30 a 15 h). Lo cerramos entre todos cuando el grupo está completo.",
+      "quien": "turian boy, productor, compositor y diseñador sonoro, en nuestro Estudio A."
     },
     "diseno": {
       "title": "Diseño Sonoro para audiovisual",
@@ -285,7 +319,24 @@
         "Efectos de sonido",
         "Audio branding"
       ],
-      "nivel": "Sin experiencia"
+      "nivel": "Sin experiencia",
+      "lema": "Aprende a crear el sonido de una película, un anuncio o un podcast.",
+      "para": "Para quien viene del cine, la publicidad, el diseño o el arte y quiere empezar a trabajar con el sonido.",
+      "op_texto": "Poner en práctica desde el primer minuto toda la teoría hace que lo entiendas 100/100.",
+      "op_autor": "Pablo",
+      "aprende": [
+        "<b>Diseño sonoro.</b> Aplicaciones, bancos de samples y audio branding.",
+        "<b>Editar en Ableton.</b> Flujo de trabajo, cortes, warping y automatizaciones.",
+        "<b>Efectos y mezcla.</b> Ecualización, delay, reverb, distorsión, mezcla y mastering."
+      ],
+      "lleva": [
+        "Trabajamos sobre ejemplos reales.",
+        "Campus virtual con diapositivas, materiales y foro de dudas.",
+        "Dossier de apuntes de cada materia."
+      ],
+      "necesitas": "No necesitas experiencia. Trae tu portátil con Ableton Live instalado y unos auriculares.",
+      "horario": "Un día fijo por semana: tardes de lunes a viernes (17 a 21 h) o sábados por la mañana (10:30 a 15 h). Lo cerramos entre todos cuando el grupo está completo.",
+      "quien": "turian boy, productor, compositor y diseñador sonoro, en nuestro Estudio A."
     },
     "directo": {
       "title": "Directo en Ableton",
@@ -365,7 +416,24 @@
         "Controladores MIDI",
         "Racks y presets"
       ],
-      "nivel": "Con Ableton"
+      "nivel": "Con Ableton",
+      "lema": "Lleva tu música al escenario con Ableton.",
+      "para": "Para quien hace música, canta o hace performance y quiere montar su propio directo.",
+      "op_texto": "Me ha ayudado a llevar mi directo a un punto mucho más rico y más profesional, más controlado.",
+      "op_autor": "Celia",
+      "aprende": [
+        "<b>Preparar el directo.</b> Pasar tu proyecto al directo, organizarlo y optimizar la CPU.",
+        "<b>Controlarlo.</b> Controladores MIDI, mapeos, automatizaciones y dummy clips.",
+        "<b>Hardware y racks.</b> Tarjeta de sonido, ruteos, racks y presets."
+      ],
+      "lleva": [
+        "Lo adaptamos a tu proyecto y a tus objetivos.",
+        "Campus virtual con diapositivas, materiales y foro de dudas.",
+        "Dossier de apuntes de cada materia."
+      ],
+      "necesitas": "Saber manejarte en Ableton Live. Trae tu portátil con Ableton Live instalado y unos auriculares.",
+      "horario": "Un día fijo por semana: tardes de lunes a viernes (17 a 21 h) o sábados por la mañana (10:30 a 15 h). Lo cerramos entre todos cuando el grupo está completo.",
+      "quien": "turian boy, productor, compositor y diseñador sonoro, en nuestro Estudio A."
     }
   },
   "faq": [

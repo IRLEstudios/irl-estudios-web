@@ -60,6 +60,13 @@ module.exports = async (req, res) => {
         const data = Object.assign({}, fallback, blobData, previewData);
         // Los textos sueltos van dentro de "html": se combinan clave a clave por lo mismo.
         if (page === 'textos') data.html = Object.assign({}, (fallback || {}).html, (blobData || {}).html, (previewData || {}).html);
+        // Y los datos de cada curso igual: un campo nuevo de la ficha sale aunque el curso ya se hubiera guardado.
+        if (page === 'textos' && fallback) {
+          data.cursos = Object.assign({}, data.cursos);
+          Object.keys(fallback.cursos || {}).forEach((id) => {
+            data.cursos[id] = Object.assign({}, fallback.cursos[id], ((blobData || {}).cursos || {})[id], ((previewData || {}).cursos || {})[id]);
+          });
+        }
         res.status(200).json(data);
         return;
       }
