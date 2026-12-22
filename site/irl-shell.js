@@ -60,7 +60,7 @@
   function slide(url, open, push){
     var frame=frames[url], dir=OTHERS[url];
     busy=true; frame.style.opacity=''; frame.style.pointerEvents='auto'; frame.style.zIndex=81;
-    if(open){ try{ frame.contentWindow.scrollTo(0,0); }catch(e){} frame.contentWindow.postMessage('irl:coming','*'); }
+    if(open){ ownTitle=document.title; try{ frame.contentWindow.scrollTo(0,0); }catch(e){} frame.contentWindow.postMessage('irl:coming','*'); }
     else { hold(); }
     var a=open?0:-dir*100, b=open?-dir*100:0;           // esta página
     var fa=open?dir*100:0, fb=open?0:dir*100;           // la otra

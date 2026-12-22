@@ -17,17 +17,17 @@
     },
     {
       "source": "/curso-producci(.*)n-intermedio",
-      "destination": "/cursos.html#curso-avanzada",
+      "destination": "/produccion-musical-avanzada",
       "permanent": true
     },
     {
       "source": "/curso-dise(.*)o-sonoro",
-      "destination": "/cursos.html#curso-diseno",
+      "destination": "/diseno-sonoro-audiovisual",
       "permanent": true
     },
     {
       "source": "/curso-directo-en-ableton",
-      "destination": "/cursos.html#curso-directo",
+      "destination": "/directo-en-ableton",
       "permanent": true
     },
     {
@@ -41,43 +41,23 @@
       "permanent": true
     },
     {
-      "source": "/produccion-musical-iniciacion",
-      "destination": "/cursos.html#curso-iniciacion",
-      "permanent": true
-    },
-    {
       "source": "/produccion-musical-iniciacion.html",
-      "destination": "/cursos.html#curso-iniciacion",
-      "permanent": true
-    },
-    {
-      "source": "/produccion-musical-avanzada",
-      "destination": "/cursos.html#curso-avanzada",
+      "destination": "/produccion-musical-iniciacion",
       "permanent": true
     },
     {
       "source": "/produccion-musical-avanzada.html",
-      "destination": "/cursos.html#curso-avanzada",
-      "permanent": true
-    },
-    {
-      "source": "/diseno-sonoro-audiovisual",
-      "destination": "/cursos.html#curso-diseno",
+      "destination": "/produccion-musical-avanzada",
       "permanent": true
     },
     {
       "source": "/diseno-sonoro-audiovisual.html",
-      "destination": "/cursos.html#curso-diseno",
-      "permanent": true
-    },
-    {
-      "source": "/directo-en-ableton",
-      "destination": "/cursos.html#curso-directo",
+      "destination": "/diseno-sonoro-audiovisual",
       "permanent": true
     },
     {
       "source": "/directo-en-ableton.html",
-      "destination": "/cursos.html#curso-directo",
+      "destination": "/directo-en-ableton",
       "permanent": true
     },
     {
@@ -156,6 +136,22 @@
     {
       "source": "/",
       "destination": "/propuesta-9.html"
+    },
+    {
+      "source": "/produccion-musical-iniciacion",
+      "destination": "/produccion-musical-iniciacion.html"
+    },
+    {
+      "source": "/produccion-musical-avanzada",
+      "destination": "/produccion-musical-avanzada.html"
+    },
+    {
+      "source": "/diseno-sonoro-audiovisual",
+      "destination": "/diseno-sonoro-audiovisual.html"
+    },
+    {
+      "source": "/directo-en-ableton",
+      "destination": "/directo-en-ableton.html"
     }
   ]
 }

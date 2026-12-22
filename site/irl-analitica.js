@@ -105,15 +105,17 @@
     founder:{'@type':'Person',name:'turian boy'},sameAs:['https://instagram.com/irl_estudios/']});
   var P=window.IRLP, D=P&&P.D;
   if(page==='cursos'&&D&&D.COURSES){
-    D.COURSES.forEach(function(c){
+    // en la dirección propia de un curso, solo los datos de ese curso; en Cursos, los de todos
+    var propio=D.COURSES.filter(function(c){ return c.page===location.pathname.split('/').pop().replace(/\.html$/,''); });
+    (propio.length?propio:D.COURSES).forEach(function(c){
       var precio=String(c.price||'').replace(/[^\d]/g,'');
       var o={'@context':'https://schema.org','@type':'Course',name:A.nombre(c.id),description:txt(c.frase)||txt(c.lede&&c.lede[0]),
-        provider:{'@type':'Organization',name:'IRL Estudios',sameAs:SITE},url:SITE+'cursos.html#curso-'+c.id,inLanguage:'es',
+        provider:{'@type':'Organization',name:'IRL Estudios',sameAs:SITE},url:SITE+c.page,inLanguage:'es',
         hasCourseInstance:{'@type':'CourseInstance',courseMode:'Onsite',location:{'@type':'Place',name:'IRL Estudios',address:DIR}}};
       if(precio) o.offers={'@type':'Offer',category:'Paid',priceCurrency:'EUR',price:precio,url:SITE+(c.cta&&c.cta.href||'inscripcion.html')};
       ld(o);
     });
-    if(D.FAQ&&D.FAQ.length) ld({'@context':'https://schema.org','@type':'FAQPage',mainEntity:D.FAQ.map(function(f){
+    if(!propio.length&&D.FAQ&&D.FAQ.length) ld({'@context':'https://schema.org','@type':'FAQPage',mainEntity:D.FAQ.map(function(f){
       return {'@type':'Question',name:txt(f.q),acceptedAnswer:{'@type':'Answer',text:txt(f.a)}}; })});
   }
 })();
