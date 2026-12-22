@@ -190,12 +190,16 @@ _D.SONGS=[{"t": "por si volvemos a vernos", "a": "Farga", "p": "https://audio-ss
   // con fotos del estudio intercaladas; se arrastra con el ratón, con el trackpad o con los botones
   P.OPHTML='<div class="optrack" id="optrack"></div><div class="opctl"><span id="opcount"></span><span><button id="opprev">← Anterior</button> &nbsp; <button id="opnext">Siguiente →</button></span></div>';
   P.opinions=function(pics){ var tr=document.getElementById('optrack'); if(!tr) return; pics=pics||[1,6,9]; var h=[];
+    // fotos intercaladas, una cada dos opiniones: lista propia «opiniones_fotos» (admin · Imágenes) o, si no hay, fotos de la galería.
+    // Si hay más huecos que fotos se completa con otras de la galería: así cada hueco es una foto distinta y se edita por separado.
+    var F=(P.OPFOTOS&&P.OPFOTOS.length)?P.OPFOTOS.slice():pics.map(function(n){return D.GALLERY[n%D.GALLERY.length];});
+    var huecos=Math.floor(D.OPINIONES.length/2), libres=D.GALLERY.filter(function(s){return F.indexOf(s)<0;});
+    while(F.length<huecos&&(libres.length||F.length)) F.push(libres.length?libres.shift():F[F.length%3]);
+    P.OPFOTOS=F;
     D.OPINIONES.forEach(function(o,i){ var len=o.text.join(' ').length;
       var O='opiniones.'+i+'.';
       h.push('<article class="opc" data-li="opiniones.'+i+'" style="--w:'+Math.round(len*1.05)+'px"><div>'+o.text.map(function(t,k){return '<p'+P.E(O+'text.'+k,'rich')+' data-li="'+O+'text.'+k+'">'+t+'</p>';}).join('')+'</div><footer><b'+P.E(O+'name','line')+'>'+esc(o.name)+'</b><span>Curso '+P.X(O+'curso',esc(o.curso),'line')+'</span></footer></article>');
-      // fotos intercaladas: lista propia «opiniones_fotos» (admin · Imágenes); si no hay, fotos de la galería
-      var F=(P.OPFOTOS&&P.OPFOTOS.length)?P.OPFOTOS:pics.map(function(n){return D.GALLERY[n%D.GALLERY.length];});
-      if(i%2===1&&F.length){ var k=((i-1)/2)%F.length; h.push('<div class="opc ph"><img src="'+F[k]+'" data-im="opiniones_fotos.'+k+'" alt="" loading="lazy"></div>'); } });
+      if(i%2===1&&F.length){ var k=(i-1)/2; h.push('<div class="opc ph"><img src="'+F[k]+'" data-im="opiniones_fotos.'+k+'" alt="" loading="lazy"></div>'); } });
     tr.innerHTML=h.join('');
     function step(d){ var c=tr.querySelector('.opc'); tr.scrollBy({left:d*Math.max(c.offsetWidth+6,tr.clientWidth*.6),behavior:'smooth'}); }
     document.getElementById('opprev').onclick=function(){step(-1);}; document.getElementById('opnext').onclick=function(){step(1);};

@@ -18,7 +18,7 @@
       { k: 'curso_diseno', t: 'Diseño Sonoro para audiovisual', d: 'Tarjeta del curso y cabecera de su ficha.' },
       { k: 'curso_directo', t: 'Directo en Ableton', d: 'Tarjeta del curso y cabecera de su ficha.' },
       { k: 'galeria_estudio', lista: true, t: 'Galería del Estudio A', d: 'La misma lista sale en Estudio y en la tira de fotos de Cursos. Arrastra para cambiar el orden.' },
-      { k: 'opiniones_fotos', lista: true, t: 'Fotos entre las opiniones', d: 'Se van intercalando entre las opiniones de alumn@s, en este orden.' }
+      { k: 'opiniones_fotos', lista: true, t: 'Fotos entre las opiniones', d: 'Una foto cada dos opiniones, en este orden (con 8 opiniones, 4 fotos). Si faltan, se completan con fotos de la galería.' }
     ]},
     { id: 'estudio', titulo: 'Estudio', pagina: '/estudio.html', huecos: [
       { k: 'galeria_estudio', lista: true, t: 'Galería del Estudio A', d: 'Arrastra para cambiar el orden. La primera es la que se ve más grande.' },

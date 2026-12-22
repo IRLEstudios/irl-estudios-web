@@ -132,6 +132,14 @@
   addEventListener('wheel', cerrarMenu, { passive: true });
   function moverEn(arr, i, j) { j = Math.max(0, Math.min(arr.length - 1, j)); if (i === j) return false; arr.splice(j, 0, arr.splice(i, 1)[0]); return true; }
 
+  // Copia de una lista de fotos. En la de opiniones la página puede tener más huecos que fotos elegidas
+  // (los completa con la galería): se añaden aquí para que cada hueco se cambie por separado.
+  function completa(k) {
+    var L = (IRLImgUI.cfg()[k] || []).slice(), w = $('#vxFrame').contentWindow, W = k === 'opiniones_fotos' && w && w.IRLP && w.IRLP.OPFOTOS || [];
+    for (var j = L.length; j < W.length; j++) L.push(W[j]);
+    return L;
+  }
+
   // ---------- API para la capa de la página (/irl-editor.js) ----------
   window.IRLEd = {
     modo: function () { return modoAct; },
@@ -146,6 +154,7 @@
     // Arrastrar y soltar: mueve el elemento liPath a la posición «a» de su lista (textos o imágenes).
     mover: function (liPath, a) {
       var img = liPath.indexOf('img:') === 0, p = partes(img ? liPath.slice(4) : liPath), i = p.pop();
+      if (img) IRLImgUI.cfg()[p[0]] = completa(p[0]);
       var arr = img ? IRLImgUI.cfg()[p[0]] : coger(IRLTxtUI.cfg(), p.join('.'));
       if (!Array.isArray(arr) || !moverEn(arr, i, a)) return;
       botones(); recargar();
@@ -164,12 +173,11 @@
     imagen: function (slot, r) {
       if (slot.indexOf('txt:') === 0) return imagenTxt(slot.slice(4), r);
       var cfg = IRLImgUI.cfg(), p = slot.split('.'), lista = p.length > 1, i = lista ? +p[1] : -1;
-      var src = lista ? cfg[p[0]][i] : cfg[slot];
+      var L = lista ? completa(p[0]) : null, src = lista ? L[i] : cfg[slot];
       var ops = [['cambiar', 'Cambiar foto…'], ['enc', 'Encuadre…']];
       if (lista) ops = ops.concat([['antes', '← Moverla antes'], ['despues', 'Moverla después →'], ['pos', '⇢ Moverla a la posición…'], ['anadir', '＋ Añadir fotos después'], ['quitar', '✕ Quitarla']]);
-      function hecho() { botones(); recargar(); }
+      function hecho() { if (lista) cfg[p[0]] = L; botones(); recargar(); }
       menu((lista ? (p[0] === 'opiniones_fotos' ? 'Opiniones' : 'Galería') + ' · foto ' + (i + 1) : 'Foto'), ops, r, function (o) {
-        var L = lista ? cfg[p[0]] : null;
         switch (o) {
           case 'cambiar': IRLImgUI.elegir({ multiple: false, actual: [src] }, function (sel) { if (lista) L[i] = sel[0]; else cfg[slot] = sel[0]; hecho(); }); break;
           case 'enc': IRLImgUI.encuadre(src, hecho); break;
