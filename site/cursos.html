@@ -195,7 +195,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     var B='cursos.'+c.id+'.';
     return '<div class="tile" data-id="'+c.id+'"><img src="'+c.img+'" data-im="curso_'+c.id+'" alt="" decoding="sync" fetchpriority="high"><span class="lab t"'+P.E(B+'title','line')+'>'+esc(c.title)+'</span>'+
       '<div class="bot"><div class="tags glass">'+tags(c)+'</div>'+
-      '<div class="price"'+P.E(B+'price','line')+'>'+esc(c.price)+'</div><div class="facts">'+P.X(B+'dur',esc(c.dur),'line')+' · '+P.X(B+'sesiones',esc(c.sesiones),'line')+' · '+P.X(B+'formato',esc(c.formato),'line')+'</div><a class="more" href="/'+c.page+'">Ver curso →</a></div></div>';
+      '<div class="price"'+P.E(B+'price','line')+'>'+esc(c.price)+'</div><div class="facts">'+P.X(B+'dur',esc(c.dur),'line')+' · '+P.X(B+'sesiones',esc(c.sesiones),'line')+' · '+P.X(B+'formato',esc(c.formato),'line')+'</div>'+(/[?&]editar/.test(location.search)?'<span class="more">Ver curso →</span>':'<a class="more" href="/'+c.page+'">Ver curso →</a>')+'</div></div>';
   }).join('');
   grid.insertAdjacentHTML('afterend','<i id="courses-ready" hidden></i>');
   var scrim=document.getElementById('scrim');
