@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<!-- Consentimiento de cookies (Google Consent Mode v2) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+try {
+  if (localStorage.getItem('irl_consent') === 'granted') {
+    gtag('consent', 'update', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'granted',
+      'analytics_storage': 'granted'
+    });
+  }
+} catch (e) {}
+</script>
+<!-- Fin consentimiento de cookies -->
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — IRL Estudios</title>
+<meta name="description" content="Artículos sobre producción musical, diseño sonoro y directo en Ableton, por turian boy — IRL Estudios, Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IRL Estudios">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://irlestudios.com/blog.html">
+<meta property="og:title" content="Blog — IRL Estudios">
+<meta property="og:description" content="Artículos sobre producción musical, diseño sonoro y directo en Ableton, por turian boy — IRL Estudios, Madrid.">
+<meta property="og:image" content="https://irlestudios.com/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog — IRL Estudios">
+<meta name="twitter:description" content="Artículos sobre producción musical, diseño sonoro y directo en Ableton, por turian boy — IRL Estudios, Madrid.">
+<meta name="twitter:image" content="https://irlestudios.com/assets/hero.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="propuestas-base.css?v=8">
+<link rel="stylesheet" href="irl-paginas.css?v=3">
+<style>
+/* PÁGINA DE PROPUESTAS — no forma parte de la web */
+[id^="irl-cookie"]{display:none!important}
+.ph{display:block;overflow:hidden;background:var(--card)} .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.sw{position:fixed;z-index:99;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--ink)}
+.sw button{padding:9px 15px;border-radius:999px;color:#fff;font-size:14px;white-space:nowrap} .sw button.on{background:#fff;color:var(--ink)}
+
+/* A · lista con foto */
+[data-v=a] .post-item{align-items:stretch;padding:var(--g) 0}
+[data-v=a] .ph{grid-column:1/4;aspect-ratio:3/2}
+[data-v=a] .post-item-head{grid-column:4/9;align-content:flex-start;padding:4px 20px 0 10px}
+[data-v=a] .post-excerpt{grid-column:9/13;align-self:start;padding-top:6px}
+[data-v=a] .post-item:hover img{transform:scale(1.035)}
+
+/* B · lista a la izquierda y foto fija a la derecha, que cambia con cada artículo */
+.pan{display:none}
+@media (min-width:901px){
+  [data-v=b] .post-list{padding-right:14px;grid-column:1/8;grid-row:3} [data-v=b] .post-item .ph,[data-v=b] .post-item .post-excerpt{display:none}
+  [data-v=b] .post-item-head{grid-column:1/-1;transition:opacity .35s}
+  [data-v=b] .post-list:hover .post-item:not(:hover) .post-item-head{opacity:.35}
+  [data-v=b] .pan{display:block;grid-column:8/13;grid-row:3;margin-top:28px}
+  [data-v=b] .pan>div{position:sticky;top:70px} [data-v=b] .pan .marco{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--card)}
+  .pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden} .pan img.on{visibility:visible}
+  .pan p{margin-top:12px;color:#55544f;font-size:15px;line-height:1.45;max-width:52ch}
+}
+
+/* C · portada de revista: dos grandes y el resto en rejilla */
+[data-v=c] .post-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);row-gap:34px;border:0}
+[data-v=c] .post-item{display:block;grid-column:span 2;border:0;padding:0}
+[data-v=c] .post-item:nth-child(-n+2){grid-column:span 3}
+[data-v=c] .ph{aspect-ratio:3/2;margin-bottom:12px}
+[data-v=c] .post-item-head a{font-size:clamp(20px,1.6vw,27px)} [data-v=c] .post-item:nth-child(-n+2) .post-item-head a{font-size:clamp(24px,2.6vw,44px)}
+[data-v=c] .post-excerpt{display:block;margin-top:10px;max-width:46ch}
+[data-v=c] .post-item:hover img{transform:scale(1.035)}
+
+@media (max-width:900px){
+  .sw button{padding:8px 11px;font-size:13px}
+  [data-v=a] .post-item,[data-v=b] .post-item{grid-template-columns:104px minmax(0,1fr);column-gap:14px;padding:14px 0}
+  [data-v=a] .ph,[data-v=b] .ph{grid-column:1;grid-row:1;aspect-ratio:1;align-self:start}
+  [data-v=a] .post-item-head,[data-v=b] .post-item-head{grid-column:2;grid-row:1;align-content:flex-start}
+  [data-v=a] .post-excerpt{display:none}
+  [data-v=b] .post-item{grid-template-columns:minmax(0,1fr) 104px} [data-v=b] .ph{grid-column:2} [data-v=b] .post-item-head{grid-column:1} [data-v=b] .post-excerpt{grid-column:1/-1;margin-top:10px}
+  [data-v=a] .post-item-head a,[data-v=b] .post-item-head a{font-size:20px}
+  [data-v=c] .post-list{grid-template-columns:1fr} [data-v=c] .post-item,[data-v=c] .post-item:nth-child(-n+2){grid-column:1}
+}
+</style>
+</head>
+<body class="pg-blog" data-page="blog">
+
+
+
+
+<header class="bar">
+  <a class="brand" href="propuesta-9.html">IRL Estudios</a>
+  <span class="here">Blog</span>
+  <nav><a href="cursos.html">Cursos</a><a href="estudio.html">Estudio</a><a href="blog.html">Blog</a><a href="inscripcion.html">Inscríbete</a></nav>
+</header>
+
+<main>
+  <div class="pg">
+    <a class="back" href="propuesta-9.html">← Inicio</a>
+    <div class="panel">
+      <h1 data-key="title">Blog</h1>
+      <p class="intro" data-key-html="intro_html">Artículos sobre producción musical, diseño sonoro y directo en Ableton, escritos por <b>turian boy</b> a partir de lo que enseñamos en el estudio.</p>
+
+      <div class="divider"></div>
+
+      <ul class="post-list">
+        <li class="post-item" data-key-visible="post_1_visible">
+          <span class="ph"><img src="assets/blog/portadas/efectos.jpg" alt="" width="1400" height="949"></span>
+          <div class="post-item-head">
+            <a data-key="post_1_title" data-key-href="post_1_href" href="blog-efectos-de-audio.html">Efectos de audio: qué son y cómo usarlos bien</a>
+            <span class="level-badge" data-key="post_1_level">Nivel Inicial</span>
+            <span class="category-badge" data-key="post_1_category">Producción Musical</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_1_excerpt_html">Paneo, EQ, reverb, delay, compresión, distorsión, chorus, phaser y flanger — y cómo aplicarlos por inserto o por envío.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_2_visible">
+          <span class="ph"><img src="assets/blog/portadas/tonalidad.jpg" alt="" width="1400" height="933"></span>
+          <div class="post-item-head">
+            <a data-key="post_2_title" data-key-href="post_2_href" href="blog-detectar-tonalidad.html">Cómo detectar la tonalidad de una canción</a>
+            <span class="level-badge" data-key="post_2_level">Nivel Inicial</span>
+            <span class="category-badge" data-key="post_2_category">Producción Musical</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_2_excerpt_html">Un método propio, paso a paso, para averiguar de oído en qué tonalidad está cualquier canción — con guía en PDF y vídeo de ejemplo.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_3_visible">
+          <span class="ph"><img src="assets/blog/portadas/sound-selection.jpg" alt="" width="1400" height="949"></span>
+          <div class="post-item-head">
+            <a data-key="post_3_title" data-key-href="post_3_href" href="blog-sound-selection.html">Sound selection: cómo elegir el sonido correcto para tu canción</a>
+            <span class="level-badge" data-key="post_3_level">Nivel Avanzado</span>
+            <span class="category-badge" data-key="post_3_category">Producción Musical</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_3_excerpt_html">Qué es el sound selection, en qué fijarte al elegir un sonido, y cómo usar el espacio frecuencial y estéreo para que tu canción suene sólida.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_4_visible">
+          <span class="ph"><img src="assets/blog/portadas/warping.jpg" alt="" width="1400" height="944"></span>
+          <div class="post-item-head">
+            <a data-key="post_4_title" data-key-href="post_4_href" href="blog-warping-ableton.html">Warping en Ableton: qué es y cómo sacarle partido</a>
+            <span class="level-badge" data-key="post_4_level">Nivel Intermedio</span>
+            <span class="category-badge" data-key="post_4_category">Producción Musical</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_4_excerpt_html">Los 5 modos de warp de Ableton y cuándo usar cada uno, más un tip práctico para conseguir transitorios más tight en batería.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_5_visible">
+          <span class="ph"><img src="assets/blog/portadas/espacio-sonoro.jpg" alt="" width="1400" height="933"></span>
+          <div class="post-item-head">
+            <a data-key="post_5_title" data-key-href="post_5_href" href="blog-espacio-sonoro.html">Cómo generar un espacio sonoro en tu mezcla</a>
+            <span class="level-badge" data-key="post_5_level">Nivel Intermedio</span>
+            <span class="category-badge" data-key="post_5_category">Diseño Sonoro</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_5_excerpt_html">Los tres ejes del espacio sonoro y cómo intensidad, posición estéreo, ecualización y reverb dan profundidad a tu mezcla.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_6_visible">
+          <span class="ph"><img src="assets/blog/portadas/audio-branding.jpg" alt="" width="1400" height="949"></span>
+          <div class="post-item-head">
+            <a data-key="post_6_title" data-key-href="post_6_href" href="blog-audio-branding.html">Audio branding: qué es y por qué importa</a>
+            <span class="level-badge" data-key="post_6_level">Nivel Inicial</span>
+            <span class="category-badge" data-key="post_6_category">Diseño Sonoro</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_6_excerpt_html">Qué es el audio branding, sus elementos (audio logo, jingle, claim sonoro, voz de marca...) y por qué el sonido es tan importante como la imagen de una marca.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_7_visible">
+          <span class="ph"><img src="assets/blog/portadas/samples.jpg" alt="" width="1400" height="944"></span>
+          <div class="post-item-head">
+            <a data-key="post_7_title" data-key-href="post_7_href" href="blog-tipologias-samples.html">Tipologías de samples para diseño sonoro</a>
+            <span class="level-badge" data-key="post_7_level">Nivel Inicial</span>
+            <span class="category-badge" data-key="post_7_category">Diseño Sonoro</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_7_excerpt_html">Atmósferas, whooshes, foley, hard effects, seres vivos y sonidos melódicos o percusivos: los tipos de sample que forman cualquier banco de sonidos.</span>
+        </li>
+        <li class="post-item" data-key-visible="post_8_visible">
+          <span class="ph"><img src="assets/blog/portadas/mix-mastering.jpg" alt="" width="1400" height="949"></span>
+          <div class="post-item-head">
+            <a data-key="post_8_title" data-key-href="post_8_href" href="blog-mix-mastering.html">Iniciación al Mix & Mastering</a>
+            <span class="level-badge" data-key="post_8_level">Nivel Avanzado</span>
+            <span class="category-badge" data-key="post_8_category">Producción Musical</span>
+          </div>
+          <span class="post-excerpt" data-key-html="post_8_excerpt_html">Mezcla estática y dinámica, tipos de EQ, compresión y reverb, y cómo combinar limitador y clipper en mastering para ganar volumen sin perder pegada.</span>
+        </li>
+      </ul>
+
+      <p class="contact" data-key-html="contact_html">Para más info escríbenos a nuestro mail: <a href="mailto:irlestudiosmadrid@gmail.com">irlestudiosmadrid@gmail.com</a></p>
+    </div>
+  </div>
+    <div class="join"><p>Cursos de producción musical, diseño sonoro y directo en Madrid, en grupos de 4 personas. Escríbenos.</p><a data-mail></a></div>
+    <footer class="footer">
+      <div class="row"><a href="https://instagram.com/irl_estudios/" target="_blank" rel="noopener">Instagram</a> · <a href="blog.html">Blog</a> · <a data-mail>Mail</a> · <a href="https://radiorelativa.eu/resident/a-7" target="_blank" rel="noopener">Podcast A-7</a></div>
+      <div class="word"><img src="assets/logo-irl-blanco.png" alt="IRL Estudios" width="640" height="474" loading="lazy"></div>
+      <div class="city">Madrid</div>
+    </footer>
+<div class="sw"><button data-b="a">A · Lista</button><button data-b="b">B · Al pasar</button><button data-b="c">C · Revista</button></div>
+<script>(function(){var L=document.querySelector('.post-list'), I=[].slice.call(L.children), pan=document.createElement('div');
+pan.className='pan'; pan.innerHTML='<div><div class="marco">'+I.map(function(li){return '<img alt="" src="'+li.querySelector('img').getAttribute('src')+'">';}).join('')+'</div><p></p></div>'; L.after(pan);
+var F=pan.querySelectorAll('img'),T=pan.querySelector('p'); function ver(i){F.forEach(function(f,k){f.classList.toggle('on',k===i);});T.innerHTML=I[i].querySelector('.post-excerpt').innerHTML;}
+I.forEach(function(li,i){li.addEventListener('mouseenter',function(){ver(i);});li.addEventListener('focusin',function(){ver(i);});}); ver(0); setTimeout(function(){ver(0);},1500);
+var R=document.documentElement,B=document.querySelectorAll('.sw button');function v(x){R.dataset.v=x;B.forEach(function(b){b.classList.toggle('on',b.dataset.b===x);});history.replaceState(null,'','#'+x);}
+B.forEach(function(b){b.onclick=function(){v(b.dataset.b);};});v(/^#[abc]$/.test(location.hash)?location.hash[1]:'a');})();</script>
+</main>
+
+<script>(function(){var m='irlestudiosmadrid'+'@'+'gmail.com';document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+m;if(!a.textContent.trim())a.textContent=m;});})();</script>
+</body>
+<script src="assets/content-loader.js?v=2"></script>
+</html>
