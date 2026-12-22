@@ -61,8 +61,8 @@
   function textos(root){
     (root.querySelectorAll?root:document).querySelectorAll('[data-txt]').forEach(function(el){
       var v=H[el.getAttribute('data-txt')];
-      // junto a los títulos el texto gris va en una sola línea (en el editor se ve tal cual se escribió)
-      if(v!=null&&!EDITAR&&el.matches('.head p,.sub p')) v=v.replace(/\s*(<br\s*\/?>\s*)+/gi,' · ');
+      // junto a los subtítulos (Producción musical, Publicidad) el texto gris va en una sola línea (en el editor se ve tal cual se escribió)
+      if(v!=null&&!EDITAR&&el.matches('.sub p')) v=v.replace(/\s*(<br\s*\/?>\s*)+/gi,' · ');
       if(v!=null&&el.innerHTML!==v) el.innerHTML=v;
     });
   }

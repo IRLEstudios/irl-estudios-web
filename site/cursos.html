@@ -27,7 +27,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <!-- No pintar la página hasta que exista la rejilla de cursos: así no hay un fotograma vacío al llegar desde la portada -->
 <link rel="expect" href="#courses-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="propuestas-base.css?v=9">
+<link rel="stylesheet" href="propuestas-base.css?v=8">
 <style>
   /* Página de Cursos (versión Columnas): cuatro columnas de foto fijas, con la animación de Mosaico
      (al pasar por una, las demás se oscurecen y la foto se acerca) y la ficha en ventana que sube */
@@ -146,12 +146,12 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
   <main>
     <section id="cursos">
-      <div class="head first"><h2 data-txt="c_cursos_h">Cursos</h2><div class="hr"><p data-txt="c_cursos_p">100% presencial en el Estudio A · Madrid · Grupos de 4 · Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
+      <div class="head first"><h2 data-txt="c_cursos_h">Cursos</h2><div class="hr"><p data-txt="c_cursos_p">100% presencial en el Estudio A · Madrid · Grupos de 4<br>Pulsa un curso para ver toda la información.</p><a class="big" id="bigTop" href="inscripcion.html"></a></div></div>
       <div class="cols" id="grid"></div>
     </section>
 
     <section id="opiniones">
-      <div class="head"><h2 data-txt="c_op_h">Opiniones de alumn@s</h2><p data-txt="c_op_p">★★★★★ 5,0 en Google · 7 reseñas</p></div>
+      <div class="head"><h2 data-txt="c_op_h">Opiniones de alumn@s</h2><p data-txt="c_op_p">★★★★★ 5,0 en Google<br>7 reseñas</p></div>
       <div id="opw"></div>
       <div class="reel" id="reelBox" data-own-scroll><div class="tr" id="reel"></div></div>
     </section>
@@ -179,7 +179,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
 <script src="propuestas-paginas.js?v=24"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=13"></script>
+<script src="irl-imagenes.js?v=14"></script>
 <script src="irl-shell.js?v=8"></script>
 <script src="irl-contacto.js?v=4"></script>
 <script src="irl-analitica.js?v=4"></script>
