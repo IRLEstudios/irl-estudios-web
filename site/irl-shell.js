@@ -5,14 +5,12 @@
 // En el <body>: data-page="home|cursos|estudio" y data-slide="selectores de lo que se mueve".
 (function(){
   var body=document.body, html=document.documentElement;
-  var page=body.dataset.page, HOME='propuesta-9.html';
+  var page=body.dataset.page, HOME='/';
   var EMBED=window.top!==window.self && /[?&]embed/.test(location.search);
   if(EMBED) html.classList.add('embed');
   // dir 1: la otra página está debajo; -1: está encima
-  // Pruebas de diseño: propuesta-9.html?cursos=cursos-pN.html usa esa propuesta como página de Cursos
-  var me=location.pathname.split('/').pop(), alt=(location.search.match(/[?&]cursos=(cursos-p\d+\.html)/)||[])[1];
-  var CUR = page==='home' ? (alt||'cursos.html') : 'cursos.html';
-  if(page!=='home' && /^cursos-p\d+\.html$/.test(me)) HOME='propuesta-9.html?cursos='+me;
+  var CUR='cursos.html';
+  function aqui(){ return location.pathname.split('/').pop()||HOME; }
   var OTHERS = {}; if(page==='home'){ OTHERS[CUR]=1; OTHERS['estudio.html']=1; } else OTHERS[HOME]=-1;
   var SLIDE={duration:900, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'};
   var IRL=window.IRL={embed:EMBED, active:!EMBED, toOther:toOther, reset:function(){}};
@@ -47,7 +45,7 @@
   document.head.appendChild(st);
 
   function parts(){ return document.querySelectorAll(body.dataset.slide); }
-  function ready(url){ try{ var d=frames[url]&&frames[url].contentDocument; return !!d && d.URL.indexOf(url)>-1 && d.readyState!=='loading' && !!d.body; }catch(e){ return false; } }
+  function ready(url){ try{ var d=frames[url]&&frames[url].contentDocument; return !!d && d.URL!=='about:blank' && d.readyState!=='loading' && !!d.body; }catch(e){ return false; } }
 
   // se precargan en cuanto se abre la página, para que estén listas aunque se baje enseguida
   if(!EMBED) Object.keys(OTHERS).forEach(function(url){
@@ -124,7 +122,7 @@
     if(EMBED) return;
     var want=e.state&&e.state.irl;
     // un cambio de #ancla sobre la página mostrada (p. ej. escribir estudio.html#trabajos): se carga la página de verdad
-    if(!want && shown && location.pathname.split('/').pop()===shown){ location.reload(); return; }
+    if(!want && shown && aqui()===shown){ location.reload(); return; }
     if(shown && shown!==want) slide(shown,false);
     else if(!shown && want && frames[want]) slide(want,true,false);
   });

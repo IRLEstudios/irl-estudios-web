@@ -4,7 +4,7 @@
    (window.IRLTxtUI / window.IRLImgUI) y la capa /irl-editor.js de la página. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var PAGS = [['Portada', '/propuesta-9.html'], ['Cursos', '/cursos.html'], ['Estudio', '/estudio.html']];
+  var PAGS = [['Portada', '/'], ['Cursos', '/cursos.html'], ['Estudio', '/estudio.html']];
   var modoAct = 'editar', oyentes = [], ancho = 'pc', urlAct = PAGS[1][1], listoCargado = false;
 
   var css = document.createElement('style');
@@ -47,7 +47,7 @@
       : 'Modo navegar: la web funciona como la verán los visitantes. Vuelve a <b>Editar</b> para cambiar textos y fotos.';
   }
   function pintarBarra() {
-    $('#vxPags').innerHTML = PAGS.map(function (p) { return '<button data-u="' + p[1] + '"' + (urlAct.indexOf(p[1]) === 0 ? ' class="on"' : '') + '>' + p[0] + '</button>'; }).join('');
+    $('#vxPags').innerHTML = PAGS.map(function (p) { return '<button data-u="' + p[1] + '"' + ((p[1] === '/' ? /^\/([?#]|$)/.test(urlAct) : urlAct.indexOf(p[1]) === 0) ? ' class="on"' : '') + '>' + p[0] + '</button>'; }).join('');
     $('#vxPags').querySelectorAll('button').forEach(function (b) { b.onclick = function () { cargarPagina(b.dataset.u); }; });
     $('#vxModo').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === modoAct); b.onclick = function () { modoAct = b.dataset.m; pintarBarra(); oyentes.forEach(function (f) { try { f(); } catch (e) {} }); }; });
     $('#vxAncho').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.w === ancho); b.onclick = function () { ancho = b.dataset.w; $('#vxWrap').classList.toggle('movil', ancho === 'movil'); pintarBarra(); }; });

@@ -8,7 +8,7 @@
      localStorage (?imgdraft). */
 (function () {
   var SECCIONES = [
-    { id: 'portada', titulo: 'Portada', pagina: '/propuesta-9.html', huecos: [
+    { id: 'portada', titulo: 'Portada', pagina: '/', huecos: [
       { k: 'portada_cursos', t: 'Franja «Cursos»', d: 'La foto grande de la izquierda de la portada.' },
       { k: 'portada_estudio', t: 'Franja «Estudio»', d: 'La foto grande de la derecha de la portada.' }
     ]},

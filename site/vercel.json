@@ -11,6 +11,11 @@
       "permanent": false
     },
     {
+      "source": "/propuesta-9.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/espacios",
       "destination": "/estudio.html#estudio-a",
       "permanent": true
@@ -133,10 +138,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/propuesta-9.html"
-    },
     {
       "source": "/produccion-musical-iniciacion",
       "destination": "/produccion-musical-iniciacion.html"

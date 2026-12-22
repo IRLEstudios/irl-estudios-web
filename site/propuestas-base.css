@@ -1,4 +1,4 @@
-/* Base común de las propuestas de Cursos: mismo lenguaje que la portada (propuesta 9)
+/* Base común de las propuestas de Cursos: mismo lenguaje que la portada (index.html)
    Inter Tight, papel #fafaf7, márgenes de 6 px entre fotos, rótulos blancos sobre la foto, azul Polysix de acento */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#111;--soft:#9a9a96;--line:rgba(0,0,0,.12);--bg:#fafaf7;--card:#efeee8;--accent:#1c3566;--ease:cubic-bezier(.22,1,.36,1);--g:6px;--pad:18px}
