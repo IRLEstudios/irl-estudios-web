@@ -28,8 +28,8 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 <!-- No pintar la página hasta que exista la galería: así no hay un fotograma vacío al llegar desde la portada -->
 <link rel="expect" href="#estudio-ready" blocking="render">
 <script>if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="propuestas-base.css?v=8">
-<link rel="stylesheet" href="estudio-props.css?v=9">
+<link rel="stylesheet" href="propuestas-base.css?v=9">
+<link rel="stylesheet" href="estudio-props.css?v=10">
 <style>
   /* Estudio: versión «Scroll lateral» elegida (20/12/2026) */
   .big{min-width:0;max-width:300px;gap:10px;padding:12px 14px;border-radius:13px}
@@ -40,7 +40,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);white-space:nowrap;transition:background .3s,color .3s}
   .pill:hover,.pill.on{background:var(--ink);color:#fff}
   .head .hr{align-items:flex-end}
-  .head .hr p{margin:0;line-height:1.3}
+  .head .hr p{line-height:1.3}
   #eqF .eqbox{padding:24px var(--pad) 10px}
   .p2 .intro .eqs{grid-column:9/13;align-self:start;border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
   .p2 .intro .eqs p{color:var(--soft)}
@@ -69,7 +69,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
   <main>
     <section id="estudio-a">
-      <div class="head first"><h2 data-txt="e_a_h">Estudio A</h2><div class="hr"><p data-txt="e_a_p">Grabación, producción y clases<br>Villaverde Alto · Madrid</p><a class="big" id="bigTop" data-mail data-contact="Producir mis canciones" href="#"></a></div></div>
+      <div class="head first"><h2 data-txt="e_a_h">Estudio A</h2><div class="hr"><p data-txt="e_a_p">Grabación, producción y clases · Villaverde Alto · Madrid</p><a class="big" id="bigTop" data-mail data-contact="Producir mis canciones" href="#"></a></div></div>
       <div class="reel" id="reelBox" data-own-scroll><div class="tr" id="reel"></div></div>
       <div class="intro"><div class="lede" data-txt="e_intro2"><p>IRL es un estudio de producción musical y una escuela de sonido en Madrid. Producimos a artistas, ponemos sonido a marcas y proyectos audiovisuales, y enseñamos lo que aprendemos por el camino, todo en la misma sala.</p><p>Usamos equipo analógico y trabajo <i>in the box</i>, según lo que pida cada canción. Nos interesa lo que pasa entre lo underground y el pop, y acompañar a cada persona hasta que su música suene a ella.</p></div><div class="eqs"><p data-txt="e_eq_p">Microfonía, instrumentos, pedales, procesado analógico, cajas de ritmo y monitorización.</p><button class="pill" id="eqBtn" aria-expanded="false">Equipo disponible +</button></div></div>
       <div class="unfold" id="eqF"><div><div class="eqbox" id="eq"></div></div></div>
@@ -77,11 +77,11 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
     </section>
 
     <section id="trabajos">
-      <div class="head"><h2 data-txt="e_tr_h">Nuestros trabajos</h2><p>Música y sonido para artistas y marcas<br><span class="on-hover">Pasa el cursor por un trabajo para escucharlo</span><span class="on-touch">Toca un trabajo para escucharlo</span></p></div>
+      <div class="head"><h2 data-txt="e_tr_h">Nuestros trabajos</h2><p>Música y sonido para artistas y marcas · <span class="on-hover">Pasa el cursor por un trabajo para escucharlo</span><span class="on-touch">Toca un trabajo para escucharlo</span></p></div>
       <div class="sub"><h3 data-txt="e_prod_h">Producción musical</h3><p data-txt="e_prod_p2">Producción y composición para artistas</p></div>
       <div class="wk" id="rs"></div>
       <div class="ctl"><span id="rsC" hidden></span><span><button id="rsP">← Anterior</button> &nbsp; <button id="rsN">Siguiente →</button></span></div>
-      <div class="sub"><h3 data-txt="e_pub_h">Publicidad y audiovisual</h3><p data-txt="e_pub_p2">Trabajos realizados por turian boy<br>Pulsa un spot para verlo entero</p></div>
+      <div class="sub"><h3 data-txt="e_pub_h">Publicidad y audiovisual</h3><p data-txt="e_pub_p2">Trabajos realizados por turian boy · Pulsa un spot para verlo entero</p></div>
       <div class="wk" id="rp"></div>
       <div class="ctl"><span id="rpC" hidden></span><span><button id="rpP">← Anterior</button> &nbsp; <button id="rpN">Siguiente →</button></span></div>
     </section>
@@ -110,7 +110,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
 
 <script src="propuestas-paginas.js?v=24"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=12"></script>
+<script src="irl-imagenes.js?v=13"></script>
 <script src="irl-shell.js?v=8"></script>
 <script src="irl-contacto.js?v=4"></script>
 <script src="irl-analitica.js?v=4"></script>

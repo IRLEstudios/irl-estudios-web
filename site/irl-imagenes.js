@@ -57,10 +57,13 @@
     if(T.spots&&T.spots.length) D.WORKS=T.spots;
     if(T.blog&&T.blog.length) D.BLOG=T.blog;
   }
-  var H=T.html||{};
+  var H=T.html||{}, EDITAR=/[?&]editar/.test(location.search);
   function textos(root){
     (root.querySelectorAll?root:document).querySelectorAll('[data-txt]').forEach(function(el){
-      var v=H[el.getAttribute('data-txt')]; if(v!=null&&el.innerHTML!==v) el.innerHTML=v;
+      var v=H[el.getAttribute('data-txt')];
+      // junto a los títulos el texto gris va en una sola línea (en el editor se ve tal cual se escribió)
+      if(v!=null&&!EDITAR&&el.matches('.head p,.sub p')) v=v.replace(/\s*(<br\s*\/?>\s*)+/gi,' · ');
+      if(v!=null&&el.innerHTML!==v) el.innerHTML=v;
     });
   }
   // Huecos fijos en el HTML: <img data-img-slot="clave">
