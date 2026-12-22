@@ -24,6 +24,9 @@
       { k: 'galeria_estudio', lista: true, t: 'Galería del Estudio A', d: 'Arrastra para cambiar el orden. La primera es la que se ve más grande.' },
       { k: 'equipo_turian', t: 'Foto de turian boy', d: 'En «Equipo humano».' }
     ]},
+    { id: 'blog', titulo: 'Blog', pagina: '/blog.html', huecos: [
+      { k: 'blog_foto', t: 'Foto del blog', d: 'La foto fija junto a la lista de artículos.' }
+    ]},
     { id: 'biblioteca', titulo: 'Biblioteca de fotos' }
   ];
 
