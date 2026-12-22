@@ -57,7 +57,10 @@ module.exports = async (req, res) => {
         // una página ya editada alguna vez) aparece en producción sin
         // tener que volver a guardar esa página desde /admin. Lo que sí
         // se guardó en Blob para una clave concreta sigue mandando.
-        res.status(200).json(Object.assign({}, fallback, blobData, previewData));
+        const data = Object.assign({}, fallback, blobData, previewData);
+        // Los textos sueltos van dentro de "html": se combinan clave a clave por lo mismo.
+        if (page === 'textos') data.html = Object.assign({}, (fallback || {}).html, (blobData || {}).html, (previewData || {}).html);
+        res.status(200).json(data);
         return;
       }
     } catch (err) {

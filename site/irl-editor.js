@@ -11,7 +11,7 @@
   if (!A) return;
   var html = document.documentElement, activo = null, PARAMS = 'editar=1&imgdraft=1&txtdraft=1';
 
-  var LINE = /(_h|_n|_role|_small|^c_ask|^c_blog_s|^direccion)$/, BLOCK = /^(e_intro|e_tb_bio)$/;
+  var LINE = /(_h|_n|_role|_small|^c_ask|^c_blog_s|^direccion)$/, BLOCK = /^(e_intro2?|e_tb_bio)$/;
   function marcar() {
     document.querySelectorAll('[data-txt]:not([data-ed])').forEach(function (el) {
       var k = el.getAttribute('data-txt'); el.setAttribute('data-ed', 'html.' + k); el.setAttribute('data-et', LINE.test(k) ? 'line' : BLOCK.test(k) ? 'block' : 'rich');

@@ -20,7 +20,7 @@
     ['c_ask', 'Frase antes del botón «Escríbenos»', 'line'], ['c_blog_s', 'Frase junto a «Blog»', 'line'], ['direccion', 'Dirección (pie de página, también en Estudio)', 'line']
   ];
   var HTML_ESTUDIO = [
-    ['e_a_h', 'Título «Estudio A»', 'line'], ['e_a_p', 'Texto junto al título (gris)', 'rich'], ['e_intro', 'Presentación del estudio', 'block'],
+    ['e_a_h', 'Título «Estudio A»', 'line'], ['e_a_p', 'Texto junto al título (gris)', 'rich'], ['e_intro2', 'Presentación del estudio', 'block'],
     ['e_eq_p', 'Texto junto a «Equipo disponible»', 'rich'],
     ['e_tr_h', 'Título «Nuestros trabajos»', 'line'], ['e_prod_h', 'Subtítulo de producción musical', 'line'], ['e_prod_p2', 'Texto de producción musical', 'rich'],
     ['e_pub_h', 'Subtítulo de publicidad y audiovisual', 'line'], ['e_pub_p2', 'Texto de publicidad y audiovisual', 'rich'],
