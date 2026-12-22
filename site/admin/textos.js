@@ -46,7 +46,7 @@
     ['e_tr_h', 'Título «Nuestros trabajos»', 'line'], ['e_prod_h', 'Subtítulo de producción musical', 'line'], ['e_prod_p2', 'Texto de producción musical', 'rich'],
     ['e_pub_h', 'Subtítulo de publicidad y audiovisual', 'line'], ['e_pub_p2', 'Texto de publicidad y audiovisual', 'rich'],
     ['e_eqh_h', 'Título «Equipo humano»', 'line'], ['e_eqh_p', 'Texto junto al título', 'rich'],
-    ['e_tb_n', 'Nombre', 'line'], ['e_tb_role', 'Cargo', 'line'], ['e_tb_bio', 'Biografía de turian boy', 'block'],
+    ['e_tb_n', 'Nombre', 'line'], ['e_tb_role', 'Cargo', 'line'], ['e_tb_bio', 'Biografía de turian boy', 'block'], ['e_ask', 'Frase final, antes del botón «Escríbenos»', 'line'],
   ];
 
   var cfg = null, original = '', pest = 'general', curso = 'iniciacion', previaT = null;
@@ -226,7 +226,7 @@
     b = caja('Próxima convocatoria', 'Sale como «Inicio» en los datos de cada curso.');
     b.appendChild(campo('Fecha de inicio', g.conv, 'line', function (v) { g.conv = v; cambio(); }));
     L.appendChild(b);
-    b = caja('Botón azul de Estudio', 'El botón que abre el formulario de contacto en Estudio.');
+    b = caja('Botón azul de Estudio', 'El botón de arriba y el que acompaña al bajar en Estudio. Abre el formulario de contacto.');
     b.appendChild(campo('Texto grande', g.boton_estudio_t, 'line', function (v) { g.boton_estudio_t = v; cambio(); }));
     b.appendChild(campo('Texto pequeño', g.boton_estudio_s, 'line', function (v) { g.boton_estudio_s = v; cambio(); }));
     L.appendChild(b);
