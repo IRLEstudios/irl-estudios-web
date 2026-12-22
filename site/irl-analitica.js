@@ -25,18 +25,20 @@
   },true);
 
   // ---- «Avísame»: nombre + email bajo el botón de inscripción de cada ficha ----
-  A.avisameHTML=function(id){
+  // textos del aviso: los de la ficha (P.FT en propuestas-paginas.js), editables en el admin
+  function ft(k){ return window.IRLP.esc(IRLP.ft(k)); }
+  A.avisameHTML=function(id){ var G=IRLP.G;
     return '<form class="irl-avisame" data-curso="'+id+'" novalidate>'+
-      '<p class="h">¿No lo tienes claro todavía?</p>'+
-      '<p class="t">Déjanos tu nombre y email y te avisamos antes de que se acaben las plazas. También te mandamos la newsletter con tips de producción y novedades.</p>'+
+      '<p class="h">'+G('f_av_h')+'</p>'+
+      '<p class="t">'+G('f_av_t')+'</p>'+
       '<div class="f"><input name="nombre" type="text" placeholder="Nombre" autocomplete="name" required><input name="email" type="email" placeholder="Email" autocomplete="email" required></div>'+
-      '<button class="btn g" type="submit">Avisadme</button><p class="e" hidden></p></form>';
+      '<button class="btn g" type="submit">'+G('f_av_b')+'</button><p class="e" hidden></p></form>';
   };
   document.addEventListener('submit',function(e){
     var f=e.target; if(!f.classList||!f.classList.contains('irl-avisame')) return;
     e.preventDefault();
     var err=f.querySelector('.e'), btn=f.querySelector('button'), id=f.dataset.curso, nom=f.nombre.value.trim(), em=f.email.value.trim();
-    function fallo(t){ err.textContent=t; err.hidden=false; btn.disabled=false; btn.textContent='Avisadme'; }
+    function fallo(t){ err.textContent=t; err.hidden=false; btn.disabled=false; btn.textContent=IRLP.ft('f_av_b'); }
     err.hidden=true;
     if(!nom) return fallo('Escribe tu nombre.');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fallo('Revisa el email.');
@@ -47,7 +49,7 @@
       .then(function(){
         push({event:'lead_suave_completado',curso_nombre:A.nombre(id)});
         var prod=id==='iniciacion'||id==='avanzada';
-        f.innerHTML='<p class="h">¡Gracias!</p><p class="t">Te avisaremos antes de que se llenen las plazas. Mientras tanto, aquí tienes un adelanto (también te lo hemos enviado por email):</p><div class="f">'+
+        f.innerHTML='<p class="h">'+ft('f_ok_h')+'</p><p class="t">'+ft('f_ok_t')+'</p><div class="f">'+
           (prod?'<a class="btn" href="https://youtu.be/zmW5EDQQwds" target="_blank" rel="noopener">Ver clase de muestra</a>':'')+
           '<a class="btn g" href="assets/blog/guia-detectar-tonalidad.pdf" target="_blank" rel="noopener">Guía en PDF</a></div>';
       })

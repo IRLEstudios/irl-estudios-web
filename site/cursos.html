@@ -191,12 +191,12 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   <div class="page" id="page" role="dialog" aria-label="Información del curso" data-own-scroll></div>
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=25"></script>
+<script src="propuestas-paginas.js?v=26"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=15"></script>
+<script src="irl-imagenes.js?v=16"></script>
 <script src="irl-shell.js?v=9"></script>
 <script src="irl-contacto.js?v=4"></script>
-<script src="irl-analitica.js?v=5"></script>
+<script src="irl-analitica.js?v=6"></script>
 <script>
   var P=IRLP, D=P.D, esc=P.esc;
   document.getElementById('bigTop').innerHTML=document.getElementById('bigFloat').innerHTML=P.BIG;
@@ -225,18 +225,18 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   function pedido(){ var h=location.hash.match(/^#curso-(\w+)/), s=location.pathname.split('/').pop().replace(/\.html$/,'');
     if(h) return P.course(h[1])?h[1]:null; var c=D.COURSES.filter(function(x){ return x.page===s; })[0]; return c?c.id:null; }
   // desplegable de la ficha; en el editor del admin están todos abiertos para poder escribir en ellos
-  function des(t,h,on){ return '<details'+(on||/[?&]editar/.test(location.search)?' open':'')+'><summary>'+t+'</summary><div class="lst">'+h+'</div></details>'; }
+  function des(t,h,on){ return '<details'+(on||/[?&]editar/.test(location.search)?' open':'')+'><summary>'+P.G(t)+'</summary><div class="lst">'+h+'</div></details>'; }
   function open(id,push){ var first=!cur; cur=id; var c=P.course(id), x=P.parts(c);
     page.innerHTML='<div class="ph"><button class="bk" data-x>← Volver a los cursos</button><span class="c">Curso '+P.pad(x.i+1)+' / '+P.pad(x.n)+'</span><button class="x" data-x aria-label="Cerrar">×</button></div>'+
       '<div class="sc"><div class="fi"><div class="fcab"><h3'+P.E('cursos.'+c.id+'.title','line')+'>'+esc(c.title)+'</h3><p class="flema">'+x.t('lema','line')+'</p><p class="fpara">'+x.t('para')+'</p></div>'+
       '<aside class="fcaja"><img src="'+c.img+'" data-im="curso_'+c.id+'" alt=""><div><p class="fpr">'+x.precio+'</p><ul>'+x.datos.map(function(d){ return '<li>'+d.replace('%i',x.inicio)+'</li>'; }).join('')+'</ul><div class="acts">'+x.inscribir+'</div></div></aside>'+
       '<div class="fdet"><blockquote class="fop"><p>«'+x.t('op_texto','line')+'»</p><footer>'+x.t('op_autor','line')+'</footer></blockquote>'+
-      des('Qué vas a aprender',x.aprende,true)+des('Temario',x.temario+'<p class="fmas">¿Quieres más información? '+x.dossier+'</p>')+des('Qué incluye',x.lleva)+
-      des('Qué necesitas','<p>'+x.t('necesitas')+'</p>')+des('Horarios','<p>'+x.t('horario')+'</p>')+des('Quién lo da','<p>'+x.t('quien')+'</p>')+'</div></div>'+
+      des('f_aprende',x.aprende,true)+des('f_temario',x.temario+'<p class="fmas">'+P.G('f_mas')+' '+x.dossier+'</p>')+des('f_incluye',x.lleva)+
+      des('f_necesitas','<p>'+x.t('necesitas')+'</p>')+des('f_horarios','<p>'+x.t('horario')+'</p>')+des('f_quien','<p>'+x.t('quien')+'</p>')+'</div></div>'+
       (window.IRLA?'<div class="ffin">'+IRLA.avisameHTML(c.id)+'</div>':'')+
       '<div class="pf"><button data-go="'+x.prev.id+'">← Anterior: <b>'+esc(x.prev.title)+'</b></button><button data-go="'+x.next.id+'">Siguiente: <b>'+esc(x.next.title)+'</b> →</button></div></div>'+
       // en el móvil, precio e inscripción siempre a la vista
-      '<div class="fbar"><div><b>'+x.precio+'</b><span>Empieza en '+x.inicio+'</span></div><div class="acts">'+x.inscribir+'</div></div>';
+      '<div class="fbar"><div><b>'+x.precio+'</b><span>'+P.G('f_inicio')+' '+x.inicio+'</span></div><div class="acts">'+x.inscribir+'</div></div>';
     document.body.classList.add('pg'); document.documentElement.classList.add('irl-lock');
     // el botón «atrás» del navegador también cierra la ficha
     if(window.IRLA) IRLA.verCurso(id);

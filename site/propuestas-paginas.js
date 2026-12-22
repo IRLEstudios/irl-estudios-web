@@ -145,6 +145,10 @@ _D.SONGS=[{"t": "por si volvemos a vernos", "a": "Farga", "p": "https://audio-ss
   // tipo de campo (data-et: line | rich | block) y elemento de lista (data-li).
   P.E=function(path,t){ return ' data-ed="'+path+'"'+(t?' data-et="'+t+'"':''); };
   P.X=function(path,html,t){ return '<x-e'+P.E(path,t)+'>'+html+'</x-e>'; };
+  // Textos fijos de la ficha, comunes a los cuatro cursos: se guardan en «textos» (html.f_…) y se editan en el admin.
+  P.FT={"f_aprende": "Qué vas a aprender", "f_temario": "Temario", "f_incluye": "Qué incluye", "f_necesitas": "Qué necesitas", "f_horarios": "Horarios", "f_quien": "Quién lo da", "f_mas": "¿Quieres más información?", "f_dossier": "Ver el dossier completo", "f_inicio": "Empieza en", "f_dos_h": "de 2 h", "f_grupo": "Grupo de", "f_lugar": "presencial en Madrid", "f_boton": "Inscríbete", "f_av_h": "¿No lo tienes claro todavía?", "f_av_t": "Déjanos tu nombre y email y te avisamos antes de que se acaben las plazas. También te mandamos la newsletter con tips de producción y novedades.", "f_av_b": "Avisadme", "f_ok_h": "¡Gracias!", "f_ok_t": "Te avisaremos antes de que se llenen las plazas. Mientras tanto, aquí tienes un adelanto (también te lo hemos enviado por email):"};
+  P.ft=function(k){ var v=((window.IRLTXT||{}).html||{})[k]; return v==null?P.FT[k]:v; };
+  P.G=function(k){ return P.X('html.'+k,esc(P.ft(k)),'line'); };
   P.course=function(id){ return D.COURSES.filter(function(x){return x.id===id;})[0]; };
   // fotos del Estudio A que acompañan a cada curso en su ficha
   P.SHOTS={iniciacion:[3,9],avanzada:[1,7],diseno:[10,4],directo:[11,6]};
@@ -184,10 +188,10 @@ _D.SONGS=[{"t": "por si volvemos a vernos", "a": "Farga", "p": "https://audio-ss
     var pr=esc(c.price_full).replace(/^(\d[\d.,]*)\s*€\s*(.*)$/,function(_,x,r){ return x+' €'+(r?' <small>'+r+'</small>':''); });
     return { i:i, n:n, next:D.COURSES[(i+1)%n], prev:D.COURSES[(i+n-1)%n], t:t, precio:P.X(B+'price_full',pr,'line'),
       inicio:P.X('general.conv',/[?&]editar/.test(location.search)?P.CONV:P.CONV.charAt(0).toLowerCase()+P.CONV.slice(1),'line'),
-      datos:['Empieza en %i',t('dur','line')+', '+t('sesiones','line')+' de 2 h','Grupo de '+P.X(B+'grupo',esc(c.grupo||'4 personas'),'line')+', presencial en Madrid',P.X(B+'nivel',P.LEVEL[c.id],'line')],
+      datos:[P.G('f_inicio')+' %i',t('dur','line')+', '+t('sesiones','line')+' '+P.G('f_dos_h'),P.G('f_grupo')+' '+P.X(B+'grupo',esc(c.grupo||'4 personas'),'line')+', '+P.G('f_lugar'),P.X(B+'nivel',P.LEVEL[c.id],'line')],
       aprende:li(c.aprende,'aprende'), lleva:li(c.lleva,'lleva'), temario:li(c.temario,'temario',true),
-      dossier:'<a class="fdos" href="'+c.dossier+'" data-eh="'+B+'dossier" target="_blank" rel="noopener">Ver el dossier completo</a>',
-      inscribir:'<a class="btn" href="'+c.cta.href+'">Inscríbete</a>' };
+      dossier:'<a class="fdos" href="'+c.dossier+'" data-lk="'+B+'dossier:🔗 Enlace del dossier" target="_blank" rel="noopener">'+P.G('f_dossier')+'</a>',
+      inscribir:'<a class="btn" href="'+c.cta.href+'">'+P.G('f_boton')+'</a>' };
   };
   // opiniones en scroll lateral (como la página actual): tarjetas con el ancho según lo largo del texto,
   // con fotos del estudio intercaladas; se arrastra con el ratón, con el trackpad o con los botones

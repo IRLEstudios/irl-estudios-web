@@ -113,10 +113,15 @@
     if (e.key === 'Enter' && t !== 'block') { e.preventDefault(); document.execCommand('insertLineBreak'); }
     e.stopPropagation();
   }, true);
+  // Dentro de un desplegable o de un botón, el espacio solo escribe (no abre, cierra ni pulsa).
+  document.addEventListener('keyup', function (e) { if (activo && e.key === ' ' && activo.closest('summary,button')) e.preventDefault(); }, true);
   document.addEventListener('paste', function (e) {
     if (!activo) return; e.preventDefault();
     document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
   }, true);
+
+  // Un mismo texto puede salir dos veces (p. ej. el botón de la ficha y el de la barra del móvil).
+  function repetidos(path, v) { document.querySelectorAll('x-e[data-ed="' + path + '"][data-et="line"]').forEach(function (e) { if (e !== activo) e.textContent = v; }); }
 
   // Mantiene al día los datos de la página (para lo que se vuelve a pintar sin recargar, p. ej. otra ficha).
   function modelo(path, v) {
@@ -130,6 +135,7 @@
     } else if (p[0] === 'faq') { raiz = D.FAQ; p = p.slice(1); }
     else if (p[0] === 'opiniones') { raiz = D.OPINIONES; p = p.slice(1); }
     else if (p[0] === 'equipo') { raiz = D.EQUIP; p = p.slice(1); }
+    else if (p[0] === 'html') { var T = window.IRLTXT = window.IRLTXT || {}; (T.html = T.html || {})[p[1]] = v; repetidos(path, v); return; }
     else if (path === 'general.conv') { P.CONV = v; return; }
     else return;
     for (var i = 0; i < p.length - 1; i++) { raiz = raiz[/^\d+$/.test(p[i]) ? +p[i] : p[i]]; if (raiz == null) return; }

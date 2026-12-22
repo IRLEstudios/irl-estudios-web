@@ -19,6 +19,27 @@
     ['c_faq_h', 'Título de preguntas frecuentes', 'line'], ['c_faq_p', 'Texto junto a preguntas', 'rich'],
     ['c_ask', 'Frase antes del botón «Escríbenos»', 'line'], ['c_blog_s', 'Frase junto a «Blog»', 'line'], ['direccion', 'Dirección (pie de página, también en Estudio)', 'line']
   ];
+  // Textos fijos de la ficha: los mismos en los cuatro cursos
+  var HTML_FICHA = [
+    ['f_aprende', 'Título del desplegable 1', 'line'],
+    ['f_temario', 'Título del desplegable 2', 'line'],
+    ['f_incluye', 'Título del desplegable 3', 'line'],
+    ['f_necesitas', 'Título del desplegable 4', 'line'],
+    ['f_horarios', 'Título del desplegable 5', 'line'],
+    ['f_quien', 'Título del desplegable 6', 'line'],
+    ['f_mas', 'Frase antes del dossier', 'line'],
+    ['f_dossier', 'Enlace al dossier (texto)', 'line'],
+    ['f_inicio', 'Antes de la fecha de inicio', 'line'],
+    ['f_dos_h', 'Después del número de sesiones', 'line'],
+    ['f_grupo', 'Antes de «4 personas»', 'line'],
+    ['f_lugar', 'Después de «4 personas»', 'line'],
+    ['f_boton', 'Botón de inscripción', 'line'],
+    ['f_av_h', 'Aviso: título', 'line'],
+    ['f_av_t', 'Aviso: texto', 'line'],
+    ['f_av_b', 'Aviso: botón', 'line'],
+    ['f_ok_h', 'Aviso enviado: título', 'line'],
+    ['f_ok_t', 'Aviso enviado: texto', 'line']
+  ];
   var HTML_ESTUDIO = [
     ['e_a_h', 'Título «Estudio A»', 'line'], ['e_a_p', 'Texto junto al título (gris)', 'rich'], ['e_intro2', 'Presentación del estudio', 'block'],
     ['e_eq_p', 'Texto junto a «Equipo disponible»', 'rich'],
@@ -242,6 +263,7 @@
     b.appendChild(f('horario', 'Horarios', 'rich'));
     b.appendChild(f('quien', 'Quién lo da', 'rich'));
     L.appendChild(b);
+    b = caja('Textos fijos de la ficha', 'Los mismos en los cuatro cursos: si cambias uno aquí, cambia en todos.'); htmlCampos(b, HTML_FICHA); L.appendChild(b);
     b = caja('Preguntas de este curso', 'Salen dentro de la ficha del curso.');
     var faq = x.faq || (x.faq = []);
     faq.forEach(function (p, i) {

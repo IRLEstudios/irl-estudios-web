@@ -30,7 +30,25 @@
     "e_join": "Producción, composición, diseño sonoro o grabación en el Estudio A. Cuéntanos tu proyecto.",
     "e_prod_p2": "Producción y composición para artistas",
     "e_pub_h": "Publicidad y audiovisual",
-    "e_pub_p2": "Trabajos realizados por turian boy<br>Pulsa un spot para verlo entero"
+    "e_pub_p2": "Trabajos realizados por turian boy<br>Pulsa un spot para verlo entero",
+    "f_aprende": "Qué vas a aprender",
+    "f_temario": "Temario",
+    "f_incluye": "Qué incluye",
+    "f_necesitas": "Qué necesitas",
+    "f_horarios": "Horarios",
+    "f_quien": "Quién lo da",
+    "f_mas": "¿Quieres más información?",
+    "f_dossier": "Ver el dossier completo",
+    "f_inicio": "Empieza en",
+    "f_dos_h": "de 2 h",
+    "f_grupo": "Grupo de",
+    "f_lugar": "presencial en Madrid",
+    "f_boton": "Inscríbete",
+    "f_av_h": "¿No lo tienes claro todavía?",
+    "f_av_t": "Déjanos tu nombre y email y te avisamos antes de que se acaben las plazas. También te mandamos la newsletter con tips de producción y novedades.",
+    "f_av_b": "Avisadme",
+    "f_ok_h": "¡Gracias!",
+    "f_ok_t": "Te avisaremos antes de que se llenen las plazas. Mientras tanto, aquí tienes un adelanto (también te lo hemos enviado por email):"
   },
   "cursos": {
     "iniciacion": {
