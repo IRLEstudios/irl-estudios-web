@@ -80,7 +80,7 @@
 /* enlaces de la persona */
 .links{display:flex;flex-wrap:wrap;gap:6px 18px} .links a{border-bottom:1px solid currentColor;transition:color .3s} .links a:hover{color:var(--accent)}
 /* final: pregunta y botón «Escríbenos», como al final de las preguntas de Cursos */
-.join{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 18px;margin:60px var(--pad) 40px;padding-top:26px;border-top:1px solid var(--ink)}
+.join{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:60px var(--pad) 40px;padding-top:26px;border-top:1px solid var(--ink)}
 .join .ask{font-size:20px;letter-spacing:-.02em}
 .askbtn{display:inline-flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:500;font-size:17px;letter-spacing:-.015em;box-shadow:0 12px 30px -14px rgba(28,53,102,.7);transition:background .3s,transform .5s var(--ease)}
 .askbtn i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--accent);font-size:14px;transition:transform .6s var(--ease)}
