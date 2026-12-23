@@ -38,7 +38,7 @@
   // horario antiguo guardado en el admin -> el nuevo, igual en los cuatro cursos (si se escribe otro, se respeta)
   if(T.cursos) Object.keys(T.cursos).forEach(function(k){ var x=T.cursos[k]; if(x&&x.horario==='Un día fijo por semana: tardes de lunes a viernes (17 a 21 h) o sábados por la mañana (10:30 a 15 h). Lo cerramos entre todos cuando el grupo está completo.') x.horario='Un día fijo por semana: mañanas o tardes de lunes a viernes o sábados por la mañana. <br>Lo cerramos entre todos cuando el grupo está completo.'; });
   if(T.cursos) Object.keys(ETQ_VIEJAS).forEach(function(k){ var x=T.cursos[k]; if(x&&x.tags&&JSON.stringify(x.tags)===JSON.stringify(ETQ_VIEJAS[k])) x.tags=ETQ_NUEVAS[k].slice(); });
-  try{ T=JSON.parse(JSON.stringify(T).replace(/Calle Lenguas 14, en el barrio de /g,'el barrio de ').replace(/Calle Lenguas 14 · /g,'').replace(/,? ?(en )?Calle Lenguas 14,? ?(28021 )?/g,' ')); }catch(e){}
+  try{ T=JSON.parse(JSON.stringify(T).replace(/Calle Lenguas 14, en el barrio de /g,'el barrio de ').replace(/Calle Lenguas 14 · /g,'').split('entre semana por las tardes (17h-21h) o los sábados por la mañana (10:30h-15h)').join('entre semana, por la mañana o por la tarde, o los sábados por la mañana').replace(/,? ?(en )?Calle Lenguas 14,? ?(28021 )?/g,' ')); }catch(e){}
   if(/[?&]txtdraft/.test(location.search)){ try{ var dt=JSON.parse(localStorage.getItem('irl-txt-draft')||'null'); if(dt) T=dt; }catch(e){} }
   window.IRLTXT=T;
   if(P&&D){
