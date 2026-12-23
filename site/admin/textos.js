@@ -21,8 +21,8 @@
   ];
   // Textos fijos de la ficha: los mismos en los cuatro cursos
   var HTML_FICHA = [
-    ['f_clases', 'Título de «Cómo son las clases»', 'line'],
     ['f_aprende', 'Título del desplegable 1', 'line'],
+    ['f_clases', 'Título de «Cómo son las clases»', 'line'],
     ['f_temario', 'Título del desplegable 2', 'line'],
     ['f_incluye', 'Título del desplegable 3', 'line'],
     ['f_necesitas', 'Título del desplegable 4', 'line'],
@@ -258,8 +258,8 @@
     b.appendChild(f('para', 'Para quién es', 'rich'));
     b.appendChild(f('op_texto', 'Opinión destacada', 'line', 'Sin comillas: se ponen solas.'));
     b.appendChild(f('op_autor', 'Quién la firma', 'line'));
-    b.appendChild(f('clases', 'Cómo son las clases', 'rich', 'Si lo dejas vacío, el desplegable no sale en este curso.'));
     b.appendChild(lista('Qué vas a aprender', x.aprende || (x.aprende = []), 'rich', 'El resumen, en pocas líneas.'));
+    b.appendChild(f('clases', 'Cómo son las clases', 'rich', 'Si lo dejas vacío, el desplegable no sale en este curso.'));
     b.appendChild(lista('Temario', x.temario || (x.temario = []), 'rich', 'Completo, dentro de su desplegable.'));
     b.appendChild(lista('Qué incluye', x.lleva || (x.lleva = []), 'rich'));
     b.appendChild(f('necesitas', 'Qué necesitas', 'rich'));
