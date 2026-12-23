@@ -46,7 +46,7 @@
     P.BIGE='<b>'+P.X('general.boton_estudio_t',g.boton_estudio_t||'Produce tus canciones con turian boy','line')+' <i>→</i></b><span>'+P.X('general.boton_estudio_s',g.boton_estudio_s||'Escríbenos y hablamos','line')+'</span>';
     if(T.cursos&&D.COURSES) D.COURSES.forEach(function(c){
       var x=T.cursos[c.id]; if(!x) return;
-      ['title','frase','price','dur','formato','plazas','sesiones','lede','incluye','temario','metodologia','teacher','price_full','note','dossier','faq','grupo','lema','para','op_texto','op_autor','aprende','lleva','necesitas','horario','quien'].forEach(function(k){ if(x[k]!=null) c[k]=x[k]; });
+      ['title','frase','price','dur','formato','plazas','sesiones','lede','incluye','temario','metodologia','teacher','price_full','note','dossier','faq','grupo','lema','para','op_texto','op_autor','aprende','lleva','clases','necesitas','horario','quien'].forEach(function(k){ if(x[k]!=null) c[k]=x[k]; });
       if(x.cta_label&&c.cta) c.cta.label=x.cta_label;
       if(x.tags&&P.TAGS) P.TAGS[c.id]=x.tags;
       if(x.nivel&&P.LEVEL) P.LEVEL[c.id]=x.nivel;

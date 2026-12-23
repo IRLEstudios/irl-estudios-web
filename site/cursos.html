@@ -191,9 +191,9 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
   <div class="page" id="page" role="dialog" aria-label="Información del curso" data-own-scroll></div>
   <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" data-own-scroll><img alt=""><button class="lp" aria-label="Anterior">←</button><button class="ln" aria-label="Siguiente">→</button><button class="lx" aria-label="Cerrar">×</button><span class="lc"></span></div>
 
-<script src="propuestas-paginas.js?v=27"></script>
+<script src="propuestas-paginas.js?v=28"></script>
 <script src="/api/imagenes"></script>
-<script src="irl-imagenes.js?v=18"></script>
+<script src="irl-imagenes.js?v=19"></script>
 <script src="irl-shell.js?v=10"></script>
 <script src="irl-contacto.js?v=4"></script>
 <script src="irl-analitica.js?v=6"></script>
@@ -231,7 +231,7 @@ if(window.top===window.self&&!/[?&](editar|imgdraft|txtdraft|embed)/.test(locati
       '<div class="sc"><div class="fi"><div class="fcab"><h3'+P.E('cursos.'+c.id+'.title','line')+'>'+esc(c.title)+'</h3><p class="flema">'+x.t('lema','line')+'</p><p class="fpara">'+x.t('para')+'</p></div>'+
       '<aside class="fcaja"><img src="'+c.img+'" data-im="curso_'+c.id+'" alt=""><div><p class="fpr">'+x.precio+'</p><ul>'+x.datos.map(function(d){ return '<li>'+d.replace('%i',x.inicio)+'</li>'; }).join('')+'</ul><div class="acts">'+x.inscribir+'</div></div></aside>'+
       '<div class="fdet"><blockquote class="fop"><p>«'+x.t('op_texto','line')+'»</p><footer>'+x.t('op_autor','line')+'</footer></blockquote>'+
-      des('f_aprende',x.aprende,true)+des('f_temario',x.temario+'<p class="fmas">'+P.G('f_mas')+' '+x.dossier+'</p>')+des('f_incluye',x.lleva)+
+      (x.clases?des('f_clases',x.clases,true):'')+des('f_aprende',x.aprende,true)+des('f_temario',x.temario+'<p class="fmas">'+P.G('f_mas')+' '+x.dossier+'</p>')+des('f_incluye',x.lleva)+
       des('f_necesitas','<p>'+x.t('necesitas')+'</p>')+des('f_horarios','<p>'+x.t('horario')+'</p>')+des('f_quien','<p>'+x.t('quien')+'</p>')+'</div></div>'+
       (window.IRLA?'<div class="ffin">'+IRLA.avisameHTML(c.id)+'</div>':'')+
       '<div class="pf"><button data-go="'+x.prev.id+'">← Anterior: <b>'+esc(x.prev.title)+'</b></button><button data-go="'+x.next.id+'">Siguiente: <b>'+esc(x.next.title)+'</b> →</button></div></div>'+
