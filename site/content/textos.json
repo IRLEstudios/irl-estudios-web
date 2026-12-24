@@ -10,7 +10,7 @@
     "c_cursos_h": "Cursos",
     "c_cursos_p": "100% presencial nuestro estudio en Madrid<br>Pulsa un curso para ver toda la información",
     "c_op_h": "Opiniones de alumn@s",
-    "c_op_p": "★★★★★ 5,0 en Google<br>7 reseñas",
+    "c_op_p": "★★★★★ 5,0 en Google<br>8 reseñas",
     "c_faq_h": "Preguntas frecuentes",
     "c_faq_p": "Sobre los cursos de la Escuela de Sonido",
     "c_ask": "¿Te queda alguna duda?",
@@ -499,6 +499,15 @@
     }
   ],
   "opiniones": [
+    {
+      "name": "Meng",
+      "curso": "Producción Musical Iniciación y Avanzada",
+      "text": [
+        "He podido cursar ambos cursos de producción musical, el de iniciación y avanzado y nunca he estado tan agradecida de haberme topado con IRL Estudios y con un profesor como Alex.",
+        "Es un sitio en donde podrás aprender desde conceptos básicos hasta aspectos mucho más avanzados, de la mano de un profesor que te ayudará en todo el proceso. La oportunidad de poder trabajar en tus proyectos propios y ver también el de tus compañeros, es una experiencia que te ayudará mucho en el aprendizaje, tanto teóricamente como creativamente!",
+        "Si alguien está dudando de si este es el sitio correcto en donde aprender, la respuesta definitivamente sería un sí !!"
+      ]
+    },
     {
       "name": "Carlos",
       "curso": "Producción Musical Iniciación",
