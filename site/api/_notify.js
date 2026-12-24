@@ -38,6 +38,8 @@ async function sendLeadNotification(lead) {
     if (lead.direccion_fiscal) rows.push(['Dirección fiscal', lead.direccion_fiscal]);
     if (lead.comentarios) rows.push(['Comentarios', lead.comentarios]);
   }
+  if (lead.conociste) rows.push(['Cómo nos conoció', lead.conociste]);
+  if (lead.campana) rows.push(['Campaña', lead.campana]);
   if (lead.origen) rows.push(['Origen', lead.origen]);
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');

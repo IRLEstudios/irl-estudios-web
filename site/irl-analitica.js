@@ -44,7 +44,7 @@
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fallo('Revisa el email.');
     if(ADMIN) return fallo('En el editor no se envía.');
     btn.disabled=true; btn.textContent='Enviando…';
-    fetch('/api/soft-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:nom,email:em,curso:A.nombre(id),origen:(TOP||window).location.href})})
+    fetch('/api/soft-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:nom,email:em,curso:A.nombre(id),origen:(TOP||window).location.href,campana:window.IRLOrigen?IRLOrigen.campana():''})})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(!r.ok) throw new Error(d.error||'Error'); }); })
       .then(function(){
         push({event:'lead_suave_completado',curso_nombre:A.nombre(id)});

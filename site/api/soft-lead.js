@@ -135,6 +135,7 @@ module.exports = async (req, res) => {
     nombre: String(body.nombre).trim(),
     email: String(body.email).trim(),
     curso: String(body.curso).trim(),
+    campana: body.campana ? String(body.campana).trim().slice(0, 60) : '',
     origen: body.origen ? String(body.origen).trim() : '',
     fecha: new Date().toISOString(),
   };

@@ -170,6 +170,8 @@ module.exports = async (req, res) => {
     autonomo: String(body.autonomo).trim(),
     direccion_fiscal: esAutonomo ? String(body.direccion_fiscal).trim() : '',
     comentarios: body.comentarios ? String(body.comentarios).trim() : '',
+    conociste: body.conociste ? String(body.conociste).trim().slice(0, 160) : '',
+    campana: body.campana ? String(body.campana).trim().slice(0, 60) : '',
     origen: body.origen ? String(body.origen).trim() : '',
     fecha: new Date().toISOString(),
   };

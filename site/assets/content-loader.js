@@ -3,6 +3,13 @@
 // Si la llamada falla (por ejemplo, en local sin backend), la página
 // se queda tal cual con el texto que ya tiene escrito en el HTML.
 (function () {
+  // De dónde viene la visita (código de campaña). Inscripción ya lo carga por su cuenta.
+  if (!window.IRLOrigen) {
+    var origenScript = document.createElement('script');
+    origenScript.src = '/irl-origen.js?v=1';
+    document.head.appendChild(origenScript);
+  }
+
   // Fundido suave para todas las imágenes de la página: evitan el
   // "pop-in" brusco al terminar de cargar (independiente de si la
   // página tiene o no contenido editable).
